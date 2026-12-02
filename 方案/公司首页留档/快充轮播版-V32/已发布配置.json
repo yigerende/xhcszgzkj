@@ -1,0 +1,836 @@
+{
+  "id": "3efd873f-ec36-48b8-aee7-908d0c9b0fdf",
+  "releaseVersion": 32,
+  "categoryId": "deacc8c6-0a65-4040-957e-ac092d4a1289",
+  "configuration": {
+    "gap": 12,
+    "name": "公司门户",
+    "pages": [
+      {
+        "id": "main",
+        "title": "公司首页",
+        "scopeEnabled": false
+      }
+    ],
+    "theme": "blue",
+    "banner": {
+      "note": "电源方案 · 企业协作",
+      "title": "公司门户",
+      "motion": true,
+      "density": "slim",
+      "eyebrow": "XINHUACHAO · COMPANY WORKPLACE",
+      "visible": false,
+      "subtitle": "",
+      "textColor": "#ffffff",
+      "decoration": "circuit",
+      "showGreeting": false,
+      "backgroundEnd": "#3a77d1",
+      "backgroundStart": "#193d79"
+    },
+    "columns": 12,
+    "padding": 12,
+    "widgets": [
+      {
+        "id": "campus_hero",
+        "mode": "",
+        "span": 12,
+        "tone": "card",
+        "type": "carousel",
+        "query": "样品，选型，培训",
+        "title": "企业影像",
+        "blocks": [],
+        "height": 218,
+        "pageId": "main",
+        "slides": [
+          {
+            "style": "powerDesign",
+            "title": "快充电源\n方案设计",
+            "menuId": "",
+            "eyebrow": "USB POWER DELIVERY",
+            "imageId": "",
+            "subtitle": "20 W　 /　 30 W　 /　 65 W"
+          },
+          {
+            "style": "blue",
+            "title": "PD20W 快充方案",
+            "menuId": "",
+            "eyebrow": "研发手记",
+            "imageId": "c5d70b2d-afd9-4e03-8c31-b8ad6b9380df",
+            "noticeId": "6b0f34a7-48cb-4167-bee7-63f0dbe12e60",
+            "subtitle": "从协议握手到满载温升，看一块样板如何完成验证。"
+          },
+          {
+            "style": "blue",
+            "title": "连接多元电源应用",
+            "menuId": "",
+            "eyebrow": "POWER APPLICATIONS",
+            "imageId": "78273171-5d17-4813-a0e6-a7c918f82512",
+            "subtitle": "快充、照明与电源应用，从方案走向落地"
+          },
+          {
+            "style": "blue",
+            "title": "让研发协同更进一步",
+            "menuId": "",
+            "eyebrow": "RESEARCH & COLLABORATION",
+            "imageId": "bd9492bf-5d6c-497f-8787-fab0de06592b",
+            "subtitle": "连接需求、研发与验证，让每一次交付有据可循"
+          },
+          {
+            "style": "blue",
+            "title": "连接业务，协同向前",
+            "menuId": "",
+            "eyebrow": "CONNECTED WORKPLACE",
+            "imageId": "f236b9d4-c785-450c-8344-d109fe3a3e8a",
+            "subtitle": "让客户、研发与供应链，在同一工作空间紧密协作"
+          }
+        ],
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "autoplay": true,
+        "interval": 10,
+        "sourceId": "",
+        "showHeader": false,
+        "mobileOrder": 0,
+        "showPlayback": false,
+        "mobileVisible": false,
+        "desktopVisible": true,
+        "paginationStyle": "triangles"
+      },
+      {
+        "id": "campus_centers",
+        "mode": "",
+        "span": 12,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "业务中心",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:custom:69d345eb717a42b98c8b0fb4c2e5ecb5",
+          "menu:crm:overview",
+          "menu:custom:d4df9c48e86e4923a21a1bcb235955d4",
+          "menu:custom:c3c2d42bb5844291a8478600882fc00e",
+          "menu:knowledge:library",
+          "menu:custom:dd18d09bd55d4cfeb2170d48e60fd128"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "menuIcons": {
+            "menu:crm:overview": "users",
+            "menu:knowledge:library": "bookOpen",
+            "menu:custom:69d345eb717a42b98c8b0fb4c2e5ecb5": "chip",
+            "menu:custom:c3c2d42bb5844291a8478600882fc00e": "shield",
+            "menu:custom:d4df9c48e86e4923a21a1bcb235955d4": "boxes",
+            "menu:custom:dd18d09bd55d4cfeb2170d48e60fd128": "addressBook"
+          },
+          "appsLayout": "centers",
+          "menuTitles": {
+            "menu:crm:overview": "客户中心",
+            "menu:knowledge:library": "知识中心",
+            "menu:custom:69d345eb717a42b98c8b0fb4c2e5ecb5": "研发中心",
+            "menu:custom:c3c2d42bb5844291a8478600882fc00e": "品质中心",
+            "menu:custom:d4df9c48e86e4923a21a1bcb235955d4": "采购中心",
+            "menu:custom:dd18d09bd55d4cfeb2170d48e60fd128": "员工服务"
+          },
+          "appsColumns": 6,
+          "menuCaptions": {
+            "menu:crm:overview": "客户与样品跟进",
+            "menu:knowledge:library": "产品手册与规范",
+            "menu:custom:69d345eb717a42b98c8b0fb4c2e5ecb5": "芯片验证与评审",
+            "menu:custom:c3c2d42bb5844291a8478600882fc00e": "检验与质量标准",
+            "menu:custom:d4df9c48e86e4923a21a1bcb235955d4": "到料与交付协同",
+            "menu:custom:dd18d09bd55d4cfeb2170d48e60fd128": "办公与人事服务"
+          },
+          "shortcutOrder": "selected"
+        },
+        "showHeader": false,
+        "mobileOrder": 2,
+        "mobileVisible": false,
+        "desktopVisible": true
+      },
+      {
+        "id": "campus_notices",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "notices",
+        "query": "",
+        "title": "通知公告",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "98c21633-b2f7-4f5b-b140-26e542c50aaa",
+        "appearance": {
+          "icon": "bell",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard",
+          "emptyState": "compact",
+          "noticeLayout": "list",
+          "mobilePreviewLimit": 5
+        },
+        "showHeader": true,
+        "mobileOrder": 1,
+        "mobileVisible": false,
+        "desktopVisible": true
+      },
+      {
+        "id": "campus_updates",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "notices",
+        "query": "",
+        "title": "业务动态",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "slides": [
+          {
+            "imageId": "4ce32d7c-7bc4-457c-99c5-2909194f4d84"
+          },
+          {
+            "imageId": "b15cb8f4-6572-47ad-a0a4-2db78b66905d"
+          },
+          {
+            "imageId": "fe260a11-8dfd-4d13-86f2-7f53771ab89c"
+          }
+        ],
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "57dba528-a940-4597-ade6-75dbfbc37ca5",
+        "appearance": {
+          "icon": "file",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard",
+          "emptyState": "compact",
+          "noticeLayout": "list",
+          "mobilePreviewLimit": 5
+        },
+        "showHeader": true,
+        "mobileOrder": 3,
+        "mobileVisible": false,
+        "desktopVisible": true
+      },
+      {
+        "id": "campus_operations",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "kpi",
+        "query": "",
+        "title": "运营数据",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "analysis": {
+          "chart": "line",
+          "accent": "#a77539",
+          "metrics": [
+            {
+              "id": "projects",
+              "icon": "flask",
+              "unit": "项",
+              "label": "研发项目",
+              "domain": "research",
+              "target": null,
+              "filters": [],
+              "warning": null,
+              "currency": "CNY",
+              "sourceId": "rd_project",
+              "statuses": [],
+              "timeMode": "snapshot",
+              "dateField": "@created",
+              "direction": "higher",
+              "precision": 0,
+              "scopeNote": "项目按研发负责人归属，不等同所有参与人。",
+              "sourceType": "model",
+              "valueField": "",
+              "aggregation": "count",
+              "description": "授权范围内登记的研发项目",
+              "formulaNote": "授权范围内登记的研发项目",
+              "secondField": "",
+              "snapshotMode": "all",
+              "versionScope": "compatible",
+              "schemaVersion": 5,
+              "scopePersonField": "",
+              "snapshotGroupField": "",
+              "scopeDepartmentField": ""
+            },
+            {
+              "id": "inbound",
+              "icon": "truck",
+              "unit": "项",
+              "label": "采购催交",
+              "domain": "research",
+              "target": null,
+              "filters": [
+                {
+                  "field": "status",
+                  "value": "催交中"
+                }
+              ],
+              "warning": null,
+              "currency": "CNY",
+              "sourceId": "sc_delivery",
+              "statuses": [],
+              "timeMode": "snapshot",
+              "dateField": "@created",
+              "direction": "higher",
+              "precision": 0,
+              "scopeNote": "项目按研发负责人归属，不等同所有参与人。",
+              "sourceType": "model",
+              "valueField": "",
+              "aggregation": "count",
+              "description": "供应商交期处于催交中的记录",
+              "formulaNote": "供应商交期处于催交中的记录",
+              "secondField": "",
+              "snapshotMode": "all",
+              "versionScope": "compatible",
+              "schemaVersion": 2,
+              "scopePersonField": "",
+              "snapshotGroupField": "",
+              "scopeDepartmentField": ""
+            },
+            {
+              "id": "outbound",
+              "icon": "package",
+              "unit": "笔",
+              "label": "待发订单",
+              "domain": "sales",
+              "target": null,
+              "filters": [],
+              "warning": null,
+              "currency": "CNY",
+              "sourceId": "orders",
+              "statuses": [
+                "待交付",
+                "部分交付"
+              ],
+              "timeMode": "snapshot",
+              "dateField": "@created",
+              "direction": "higher",
+              "precision": 0,
+              "scopeNote": "",
+              "sourceType": "crm",
+              "valueField": "",
+              "aggregation": "count",
+              "description": "待交付及部分交付的销售订单",
+              "formulaNote": "待交付及部分交付的销售订单",
+              "secondField": "",
+              "snapshotMode": "all",
+              "versionScope": "exact",
+              "schemaVersion": 0,
+              "scopePersonField": "",
+              "snapshotGroupField": "",
+              "scopeDepartmentField": ""
+            },
+            {
+              "id": "delivery",
+              "icon": "clipboardCheck",
+              "unit": "项",
+              "label": "期间交付",
+              "domain": "research",
+              "target": null,
+              "filters": [],
+              "warning": null,
+              "currency": "CNY",
+              "sourceId": "rd_delivery",
+              "statuses": [],
+              "timeMode": "period",
+              "dateField": "delivered_on",
+              "direction": "higher",
+              "precision": 0,
+              "scopeNote": "项目按研发负责人归属，不等同所有参与人。",
+              "sourceType": "model",
+              "valueField": "",
+              "aggregation": "count",
+              "description": "按实际交付日期统计的研发交付物",
+              "formulaNote": "按实际交付日期统计的研发交付物",
+              "secondField": "",
+              "snapshotMode": "all",
+              "versionScope": "compatible",
+              "schemaVersion": 3,
+              "scopePersonField": "",
+              "snapshotGroupField": "",
+              "scopeDepartmentField": ""
+            }
+          ],
+          "dimension": "@status",
+          "kpiLayout": "cards",
+          "stageOrder": []
+        },
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "chart",
+          "accent": "#3479d9",
+          "density": "compact"
+        },
+        "showHeader": true,
+        "mobileOrder": 0,
+        "mobileVisible": false,
+        "desktopVisible": true
+      },
+      {
+        "id": "campus_services",
+        "mode": "",
+        "span": 12,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "服务专区",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:crm:products",
+          "menu:custom:ccded8bd088f41958d5f28ae4498c26b",
+          "menu:custom:7d7eb7ce4d994235a9cb186eeb3b577e",
+          "menu:home:documents"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "menuIcons": {
+            "menu:crm:products": "chip",
+            "menu:home:documents": "folder",
+            "menu:custom:7d7eb7ce4d994235a9cb186eeb3b577e": "mail",
+            "menu:custom:ccded8bd088f41958d5f28ae4498c26b": "truck"
+          },
+          "appsLayout": "services",
+          "menuTitles": {
+            "menu:crm:products": "产品选型",
+            "menu:home:documents": "资料中心",
+            "menu:custom:7d7eb7ce4d994235a9cb186eeb3b577e": "技术支持",
+            "menu:custom:ccded8bd088f41958d5f28ae4498c26b": "样品服务"
+          },
+          "appsColumns": 4,
+          "menuCaptions": {
+            "menu:crm:products": "产品目录与价格",
+            "menu:home:documents": "文件与协作文档",
+            "menu:custom:7d7eb7ce4d994235a9cb186eeb3b577e": "查看客户技术需求",
+            "menu:custom:ccded8bd088f41958d5f28ae4498c26b": "样品寄送与跟踪"
+          },
+          "shortcutOrder": "selected"
+        },
+        "showHeader": false,
+        "mobileOrder": 2,
+        "mobileVisible": false,
+        "desktopVisible": true
+      },
+      {
+        "id": "company_hero",
+        "mode": "",
+        "span": 8,
+        "tone": "card",
+        "type": "carousel",
+        "query": "",
+        "title": "企业影像",
+        "blocks": [],
+        "height": 260,
+        "pageId": "main",
+        "slides": [
+          {
+            "style": "blue",
+            "title": "PD20W 快充方案",
+            "menuId": "",
+            "eyebrow": "研发手记",
+            "imageId": "c5d70b2d-afd9-4e03-8c31-b8ad6b9380df",
+            "noticeId": "6b0f34a7-48cb-4167-bee7-63f0dbe12e60",
+            "subtitle": "从协议握手到满载温升，看一块样板如何完成验证。"
+          },
+          {
+            "style": "blue",
+            "title": "连接多元电源应用",
+            "menuId": "",
+            "eyebrow": "POWER APPLICATIONS",
+            "imageId": "78273171-5d17-4813-a0e6-a7c918f82512",
+            "subtitle": "快充、照明与电源应用，从方案走向落地"
+          },
+          {
+            "style": "blue",
+            "title": "让研发协同更进一步",
+            "menuId": "",
+            "eyebrow": "RESEARCH & COLLABORATION",
+            "imageId": "bd9492bf-5d6c-497f-8787-fab0de06592b",
+            "subtitle": "连接需求、研发与验证，让每一次交付有据可循"
+          },
+          {
+            "style": "blue",
+            "title": "连接业务，协同向前",
+            "menuId": "",
+            "eyebrow": "CONNECTED WORKPLACE",
+            "imageId": "f236b9d4-c785-450c-8344-d109fe3a3e8a",
+            "subtitle": "让客户、研发与供应链，在同一工作空间紧密协作"
+          }
+        ],
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "autoplay": true,
+        "interval": 7,
+        "sourceId": "",
+        "showHeader": false,
+        "mobileOrder": 0,
+        "showPlayback": false,
+        "mobileVisible": true,
+        "desktopVisible": false,
+        "paginationStyle": "lightning"
+      },
+      {
+        "id": "services",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "快捷操作",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:workflow:start",
+          "menu:workflow:tasks",
+          "menu:custom:0ea5054edf9f480fb7ca55bc5959b175",
+          "menu:home:calendar",
+          "menu:custom:b046767cb9ac42709efed3d7e8fe2ee3",
+          "menu:custom:ee5dbf93b9a9458984a4ef2eb97f6337",
+          "menu:custom:5478f09d650545ee8d7a380a52a90e72",
+          "menu:home:documents"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "grid",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard",
+          "menuIcons": {
+            "menu:custom:0ea5054edf9f480fb7ca55bc5959b175": "receipt",
+            "menu:custom:5478f09d650545ee8d7a380a52a90e72": "graduation",
+            "menu:custom:b046767cb9ac42709efed3d7e8fe2ee3": "calendar",
+            "menu:custom:ee5dbf93b9a9458984a4ef2eb97f6337": "wallet"
+          },
+          "appsLayout": "panel",
+          "appsColumns": 4,
+          "shortcutOrder": "selected",
+          "mobileMenuLimit": 8
+        },
+        "showHeader": true,
+        "mobileOrder": 2,
+        "mobileVisible": true,
+        "desktopVisible": false
+      },
+      {
+        "id": "company_news",
+        "mode": "",
+        "span": 7,
+        "tone": "card",
+        "type": "notices",
+        "query": "",
+        "title": "公司新闻",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "slides": [
+          {
+            "imageId": "4ce32d7c-7bc4-457c-99c5-2909194f4d84"
+          },
+          {
+            "imageId": "b15cb8f4-6572-47ad-a0a4-2db78b66905d"
+          },
+          {
+            "imageId": "fe260a11-8dfd-4d13-86f2-7f53771ab89c"
+          }
+        ],
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "57dba528-a940-4597-ade6-75dbfbc37ca5",
+        "appearance": {
+          "icon": "file",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard",
+          "noticeLayout": "cards",
+          "mobilePreviewLimit": 3
+        },
+        "showHeader": true,
+        "mobileOrder": 3,
+        "mobileVisible": true,
+        "desktopVisible": false
+      },
+      {
+        "id": "announcements",
+        "mode": "",
+        "span": 5,
+        "tone": "card",
+        "type": "notices",
+        "query": "",
+        "title": "公司公告",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "98c21633-b2f7-4f5b-b140-26e542c50aaa",
+        "appearance": {
+          "icon": "bell",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard",
+          "noticeLayout": "bulletin",
+          "mobilePreviewLimit": 3
+        },
+        "showHeader": true,
+        "mobileOrder": 1,
+        "mobileVisible": true,
+        "desktopVisible": false
+      },
+      {
+        "id": "company_journey",
+        "mode": "",
+        "span": 12,
+        "tone": "card",
+        "type": "timeline",
+        "query": "",
+        "title": "发展历程",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "accent": "#6176bb",
+          "caption": ""
+        },
+        "milestones": [
+          {
+            "date": "2012",
+            "title": "公司成立",
+            "featured": true,
+            "description": ""
+          },
+          {
+            "date": "2014",
+            "title": "战略合作",
+            "featured": false,
+            "description": "与东科、士兰微建立战略合作"
+          },
+          {
+            "date": "2016",
+            "title": "成立中稀源实业（深圳）有限公司",
+            "featured": false,
+            "description": ""
+          },
+          {
+            "date": "2018",
+            "title": "战略合作",
+            "featured": true,
+            "description": "与晶源微、富满、德普建立战略合作"
+          },
+          {
+            "date": "2020",
+            "title": "成立芯华超汕头、中山分公司",
+            "featured": false,
+            "description": ""
+          },
+          {
+            "date": "2021",
+            "title": "公司与区域布局拓展",
+            "featured": false,
+            "description": "成立广东芯美利（东莞）\n成立芯华超广州、潮州分公司"
+          },
+          {
+            "date": "2022",
+            "title": "成立浙江芯车新能源技术有限公司",
+            "featured": true,
+            "description": ""
+          },
+          {
+            "date": "2023",
+            "title": "战略合作",
+            "featured": true,
+            "description": "与华源、芯潭微达成战略合作"
+          }
+        ],
+        "showHeader": true,
+        "mobileOrder": 4,
+        "mobileVisible": true,
+        "timelineStyle": "milestones",
+        "desktopVisible": false
+      },
+      {
+        "id": "company_policies",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "notices",
+        "query": "",
+        "title": "制度与办事指南",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "f5eb250c-b556-4709-82a3-aa16f9cc5a86",
+        "appearance": {
+          "icon": "file",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard",
+          "noticeLayout": "brief",
+          "mobilePreviewLimit": 2
+        },
+        "showHeader": true,
+        "mobileOrder": 5,
+        "mobileVisible": true,
+        "desktopVisible": false
+      },
+      {
+        "id": "learning",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "学习与成长",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "hr_course",
+        "appearance": {
+          "icon": "graduation",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard",
+          "mobilePreviewLimit": 2
+        },
+        "showHeader": true,
+        "mobileOrder": 6,
+        "mobileVisible": true,
+        "desktopVisible": false
+      },
+      {
+        "id": "company_activities",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "notices",
+        "query": "",
+        "title": "员工活动",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "69a7a040-56cf-49eb-bb35-e7dd211b6b25",
+        "appearance": {
+          "icon": "calendar",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard",
+          "noticeLayout": "brief",
+          "mobilePreviewLimit": 2
+        },
+        "showHeader": true,
+        "mobileOrder": 7,
+        "mobileVisible": true,
+        "desktopVisible": false
+      },
+      {
+        "id": "company_resources",
+        "mode": "",
+        "span": 12,
+        "tone": "card",
+        "type": "links",
+        "query": "",
+        "title": "企业资源",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:custom:1c4c36fbeba24562909383b4723745a5",
+          "menu:home:documents",
+          "menu:knowledge:library",
+          "menu:custom:dd18d09bd55d4cfeb2170d48e60fd128"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "grid",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 8,
+        "mobileVisible": true,
+        "desktopVisible": false
+      }
+    ],
+    "audience": [
+      {
+        "id": "*",
+        "type": "ALL",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      }
+    ],
+    "maxWidth": 1600,
+    "priority": 0,
+    "dashboard": {
+      "enabled": false,
+      "defaultPeriod": "month"
+    },
+    "isDefault": true,
+    "autoAssign": true,
+    "background": "#f4f7fc",
+    "navigation": {
+      "icon": "monitor",
+      "featured": true,
+      "placement": "sidebar",
+      "sortOrder": 1,
+      "standalone": true,
+      "description": "公司资讯、企业历程与公共服务",
+      "showEntries": false
+    },
+    "layoutStyle": "workplace",
+    "contentStyle": "campus",
+    "mobileLayout": "company"
+  }
+}

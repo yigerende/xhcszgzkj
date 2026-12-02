@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>芯华超新系统建设方案 · 模块范围、优先级与开发顺序</title>
+<style>
+:root{
+  --ink:#1b2036;--ink2:#3d4462;--muted:#767d97;--line:#e6e8f0;--canvas:#f7f8fc;
+  --brand:#5b4bd6;--brand2:#6554d9;--brand-bg:#f1eeff;--brand-line:#ddd6ff;
+  --red:#c94a5c;--red-bg:#fdeef1;--amber:#a8752a;--amber-bg:#fdf5e7;
+  --green:#12836a;--green-bg:#e8f6f1;--blue:#3f6fb5;--blue-bg:#eef4fc;--gray:#6f768e;--gray-bg:#f1f2f6;
+  --navy:#141a30;--radius:14px;
+  font-family:Inter,"Segoe UI","Microsoft YaHei","PingFang SC",-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font-size:14px;line-height:1.78;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1{font-size:33px;line-height:1.4;letter-spacing:-1px;font-weight:680}
+h2{font-size:25px;letter-spacing:-.6px;font-weight:660}
+h3{font-size:17px;font-weight:650;line-height:1.42}
+h4{font-size:13.5px;font-weight:650}
+a{color:var(--brand);text-decoration:none}
+code{font-family:Consolas,"JetBrains Mono",monospace;font-size:12px;background:var(--canvas);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink2)}
+table{border-collapse:collapse;width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+/* ---------- cover ---------- */
+.cover{background:linear-gradient(160deg,#141a30 0%,#232a4d 55%,#2f2a58 100%);color:#fff;padding:62px 0 50px;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:56px 56px}
+.cover:after{content:"";position:absolute;width:740px;height:740px;right:-220px;top:-320px;border-radius:50%;background:radial-gradient(circle,rgba(120,105,240,.34),transparent 62%)}
+.cover .wrap{position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:2.6px;font-weight:660;color:#a99ff5;text-transform:uppercase;margin-bottom:18px}
+.cover p.lede{color:#adb3cd;font-size:14px;line-height:1.98;margin-top:16px;max-width:830px}
+.cover-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cover-meta span{font-size:11.5px;color:#c9cee6;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:6px 14px}
+.cover-meta span b{color:#fff;font-weight:640}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.13);padding-top:24px}
+.cover-stats div{padding-right:20px}
+.cover-stats strong{display:block;font-size:29px;font-weight:680;letter-spacing:-1px;color:#fff}
+.cover-stats small{font-size:11px;color:#9aa1bd;line-height:1.6;display:block;margin-top:4px}
+
+/* ---------- nav ---------- */
+.toc{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:3px;overflow:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
+.toc .wrap::-webkit-scrollbar{display:none}
+.toc a{font-size:12px;color:var(--ink2);padding:7px 11px;border-radius:8px;white-space:nowrap;font-weight:520}
+.toc a:hover{background:var(--brand-bg);color:var(--brand)}
+
+/* ---------- sections ---------- */
+section{padding:50px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--canvas)}
+.sec-head{margin-bottom:24px;max-width:910px}
+.sec-head .kicker{font-size:10px;letter-spacing:2.2px;font-weight:660;color:var(--brand);margin-bottom:9px}
+.sec-head p{color:var(--muted);font-size:13.5px;margin-top:9px}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:640;border-radius:5px;padding:2.5px 8px;line-height:1.7;white-space:nowrap}
+.p0{color:var(--red);background:var(--red-bg)}
+.p1{color:var(--amber);background:var(--amber-bg)}
+.p2{color:var(--blue);background:var(--blue-bg)}
+.p3{color:var(--gray);background:var(--gray-bg)}
+.ok{color:var(--green);background:var(--green-bg)}
+.br{color:var(--brand);background:var(--brand-bg)}
+
+.tbl{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.tbl th{background:var(--canvas);font-size:11.5px;color:var(--ink2);font-weight:650;text-align:left;padding:11px 15px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{font-size:12.5px;padding:11px 15px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.75}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b{color:var(--ink);font-weight:620}
+
+.callout{border-left:3px solid var(--brand);background:var(--brand-bg);border-radius:0 10px 10px 0;padding:14px 18px;font-size:13px;color:var(--ink2);line-height:1.85}
+.callout.warn{border-color:var(--amber);background:var(--amber-bg)}
+.callout.danger{border-color:var(--red);background:var(--red-bg)}
+.callout.ok{border-color:var(--green);background:var(--green-bg)}
+.callout b{color:var(--ink)}
+
+/* ---------- 决策清单 ---------- */
+.decision{counter-reset:dc;display:flex;flex-direction:column;gap:12px}
+.decision .item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px 18px}
+.decision .item:before{counter-increment:dc;content:counter(dc);width:26px;height:26px;border-radius:8px;background:var(--brand-bg);border:1px solid var(--brand-line);color:var(--brand);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.decision .item h4{margin-bottom:3px}
+.decision .item p{font-size:12.5px;color:var(--muted)}
+.decision .item .who{font-size:11px;color:var(--muted);white-space:nowrap;padding-top:3px}
+
+/* ---------- 架构图 ---------- */
+.arch{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.layer{border:1px solid var(--line);border-radius:11px;padding:13px 16px;margin-bottom:10px;background:#fcfcff}
+.layer .lt{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.layer .lt b{font-size:12.5px;letter-spacing:.3px}
+.layer .lt small{font-size:11px;color:var(--muted)}
+.layer .boxes{display:flex;gap:8px;flex-wrap:wrap}
+.layer .box{font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--ink2);line-height:1.6}
+.layer .box b{display:block;color:var(--ink);font-size:12px;font-weight:620}
+.layer.hl{border-color:var(--brand-line);background:var(--brand-bg)}
+.layer.hl .box{border-color:var(--brand-line)}
+.arrow{text-align:center;color:#c3c6d8;font-size:13px;line-height:1;margin:-3px 0 6px}
+.arch-note{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* ---------- 模块卡 ---------- */
+.mod{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;margin-bottom:16px}
+.mod-head{display:flex;align-items:flex-start;gap:15px;padding:18px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fcfcff,#fff)}
+.mod-no{width:36px;height:36px;flex-shrink:0;border-radius:10px;background:var(--brand-bg);border:1px solid var(--brand-line);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mod-head .t{flex:1;min-width:0}
+.mod-head h3{margin-bottom:2px}
+.mod-head .t>p{font-size:12.5px;color:var(--muted)}
+.mod-tags{display:flex;gap:6px;flex-wrap:wrap}
+.mod-body{display:grid;grid-template-columns:1.3fr 1fr}
+.mod-col{padding:16px 0}
+.mod-col:first-child{padding-left:22px;padding-right:24px;border-right:1px solid var(--line)}
+.mod-col:last-child{padding-left:24px;padding-right:22px}
+.mod-col h4{font-size:10.5px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase;margin:13px 0 7px}
+.mod-col h4:first-child{margin-top:0}
+ul.li{list-style:none;padding:0;margin:0}
+ul.li li{position:relative;padding-left:15px;font-size:12.5px;color:var(--ink2);margin-bottom:5px;line-height:1.8}
+ul.li li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--brand);opacity:.5}
+ul.no li:before{background:var(--red);opacity:.55}
+ul.ent li:before{background:var(--blue);opacity:.6}
+.meta-row{display:flex;gap:7px;font-size:12px;color:var(--ink2);margin-bottom:6px;line-height:1.75}
+.meta-row b{flex-shrink:0;color:var(--muted);font-weight:600;font-size:11px;min-width:52px}
+
+/* ---------- 时间线 ---------- */
+.tl{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tl-row{display:grid;grid-template-columns:195px 1fr;border-bottom:1px solid var(--line)}
+.tl-row:last-child{border-bottom:0}
+.tl-left{padding:20px 24px 20px 22px;border-right:1px solid var(--line)}
+.tl-left .ph{font-size:10px;letter-spacing:1.6px;color:var(--brand);font-weight:660;margin-bottom:5px}
+.tl-left h3{font-size:15.5px;margin-bottom:5px}
+.tl-left .wk{font-size:11.5px;color:var(--muted)}
+.bar{height:6px;border-radius:4px;background:var(--brand);opacity:.8;margin-top:8px}
+.tl-right{padding:20px 22px}
+.tl-right>p{font-size:12.5px;color:var(--ink2);margin:0}
+.deliv{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.deliv span{font-size:11px;color:var(--ink2);background:var(--canvas);border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+.gate{margin-top:10px;font-size:12.5px;background:var(--green-bg);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:9px 13px;color:var(--ink2)}
+.gate b{color:var(--green)}
+
+/* ---------- 矩阵 ---------- */
+.matrix{display:grid;grid-template-columns:100px repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.matrix>div{background:#fff;padding:12px 14px;font-size:12px;color:var(--ink2)}
+.matrix .h{background:var(--canvas);font-weight:650;font-size:11px;text-align:center}
+.matrix .rh{background:var(--canvas);font-weight:650;font-size:11.5px;display:flex;align-items:center}
+.matrix b{color:var(--ink)}
+.matrix small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+
+footer{padding:32px 0 56px;color:var(--muted);font-size:11.5px}
+footer b{color:var(--ink2)}
+
+@media(max-width:900px){
+  .wrap{padding:0 22px}
+  .cover{padding:42px 0 36px}
+  h1{font-size:25px}h2{font-size:20px}
+  .cover-stats{grid-template-columns:1fr 1fr;gap:16px 0}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .mod-body{grid-template-columns:1fr}
+  .mod-col:first-child{border-right:0;border-bottom:1px solid var(--line);padding:16px 20px}
+  .mod-col:last-child{padding:16px 20px}
+  .tl-row{grid-template-columns:1fr}
+  .tl-left{border-right:0;border-bottom:1px dashed var(--line)}
+  .decision .item{grid-template-columns:auto 1fr}
+  .decision .item .who{grid-column:2;padding-top:0}
+  .tbl th,.tbl td{padding:9px 11px;font-size:11.5px}
+}
+@media print{
+  .toc{display:none}
+  .cover{background:#141a30!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{padding:22px 0;break-inside:avoid}
+  .mod,.tl,.card{break-inside:avoid}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="eyebrow">芯华超 · 新系统建设方案 v1.0</div>
+    <h1>新系统建设方案：模块范围、优先级与开发顺序</h1>
+    <p class="lede">
+      本方案回答三件事：新系统替代泛微之后<strong style="color:#fff">到底由哪些模块组成</strong>、
+      每个模块<strong style="color:#fff">做什么与不做什么</strong>、以及按什么<strong style="color:#fff">顺序去做</strong>。
+      替代方式为按模块逐个迁移、泛微只读退出，不做一次性切换。
+    </p>
+    <div class="cover-meta">
+      <span>版本 <b>v1.0</b></span>
+      <span>日期 <b>2026-10-12</b></span>
+      <span>范围 <b>8 个模块 · 5 期</b></span>
+      <span>编制 <b>IT</b></span>
+      <span>状态 <b>待评审</b></span>
+    </div>
+    <div class="cover-stats">
+      <div><strong>8</strong><small>功能模块<br>2 个地基 + 6 个业务</small></div>
+      <div><strong>5</strong><small>建设期次<br>每期可独立停下</small></div>
+      <div><strong>3</strong><small>先决条件核实项<br>金蝶 / 飞书 / 泛微</small></div>
+      <div><strong>1</strong><small>可用人力<br>IT 一人承担</small></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#decision">开工前要拍板</a>
+    <a href="#goal">目标与定位</a>
+    <a href="#arch">总体架构</a>
+    <a href="#modules">八模块功能范围</a>
+    <a href="#priority">优先级依据</a>
+    <a href="#order">开发顺序与里程碑</a>
+    <a href="#boundary">系统边界与分工</a>
+    <a href="#auth">权限与数据隔离</a>
+    <a href="#integration">集成方案</a>
+    <a href="#agent">Agent 接入</a>
+    <a href="#risk">风险与应对</a>
+    <a href="#discipline">工程纪律</a>
+    <a href="#verify">开工前核实清单</a>
+  </div>
+</nav>
+
+<!-- ==================================================================== -->
+<section id="decision">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">DECISIONS</div>
+      <h2>开工前要拍板的六件事</h2>
+      <p>下面每一条都会影响架构或排期，且都在"事后改代价最大"的位置上。建议在方案评审会上一次性定下来。</p>
+    </div>
+
+    <div class="decision">
+      <div class="item">
+        <div>
+          <h4>新系统与泛微的关系定为「逐个模块迁移、双轨运行、旧入口下掉」</h4>
+          <p>不做一次性切换。同一类单据在任一时刻<b>只能有一个系统可写</b>，另一个只读或关闭。退出标准：新模块连续运行 4 周无阻断。</p>
+        </div>
+        <div class="who">需业务负责人确认</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>交易与账务仍归金蝶，新系统只做经营管理层</h4>
+          <p>采购、库存账、财务凭证、应收应付的账务金额一律以金蝶为准；新系统只做台账、跟催与看板，<b>不重复记账</b>。</p>
+        </div>
+        <div class="who">需财务确认</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>先做地基（组织架构 + 权限管理），再做业务模块</h4>
+          <p>顺序不能颠倒。跳过地基直接做业务，等于把权限判断写死在每个模块里，后面必然返工。</p>
+        </div>
+        <div class="who">技术决策</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>第一个上线的流程要选「高频、低风险、无金额」的</h4>
+          <p>建议从用车申请或样机借出切入。第一条流程要的是把引擎跑通、把员工习惯养起来，不是一上来就碰报销。</p>
+        </div>
+        <div class="who">需业务负责人确认</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>组织与人员主数据以新系统为准，飞书同步</h4>
+          <p>权限、审批路由、绩效归属都锚定在新系统的组织树上。飞书通讯录作为消费方同步，不作为主数据源。</p>
+        </div>
+        <div class="who">需 HR 确认</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>AI 只能作为被授权的调用方，不设专用后门</h4>
+          <p>Agent 使用独立服务账号，权限最小化、可单独吊销；写操作必须过审批；每次调用记录"AI 身份 + 代哪个员工"。</p>
+        </div>
+        <div class="who">技术决策</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="goal" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">OBJECTIVE</div>
+      <h2>目标与定位</h2>
+      <p>一句话：新系统是公司经营管理的中枢，承接全部非账务的经营管理动作，并把它们变成可被 AI 调用的能力。</p>
+    </div>
+
+    <div class="grid3" style="margin-bottom:16px">
+      <div class="card">
+        <span class="pill br">业务目标</span>
+        <h3 style="margin:11px 0 8px">替代泛微，统一入口</h3>
+        <ul class="li">
+          <li>员工一个入口完成审批、查询、单据填报</li>
+          <li>按模块迁移，业务不中断</li>
+          <li>历史数据归档可查，不迁在途流程</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill br">管理目标</span>
+        <h3 style="margin:11px 0 8px">口径统一，过程可查</h3>
+        <ul class="li">
+          <li>每个经营数字带来源与时点</li>
+          <li>过程数据沉淀为绩效证据</li>
+          <li>关键动作全链路留痕</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill br">能力目标</span>
+        <h3 style="margin:11px 0 8px">为 AI 提供可控能力面</h3>
+        <ul class="li">
+          <li>业务能力以接口形式对外暴露</li>
+          <li>权限与审计对 AI 同样生效</li>
+          <li>写操作纳入审批，不做黑盒</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>不做什么（同等重要）：</b>不替代金蝶做交易与账务；不替代飞书做消息与文档协作；
+      不做通用低代码平台；不做完整 BI 平台。这四条边界写在方案里，是为了让后续每次"顺手加个功能"都有依据可挡。
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="arch">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">ARCHITECTURE</div>
+      <h2>总体架构：四层 + 一个暴露面</h2>
+      <p>分层的目的不是好看，而是把"改一处影响全部"的范围压到最小：接入口换了不影响业务逻辑，集成方式换了不影响到业务模块。</p>
+    </div>
+
+    <div class="arch">
+      <div class="layer">
+        <div class="lt"><b>① 接入口层</b><small>员工与 AI 从这里进来，只有两个口</small></div>
+        <div class="boxes">
+          <div class="box"><b>Web 工作台</b>日常操作主入口</div>
+          <div class="box"><b>飞书</b>待办卡片 / 消息触达</div>
+          <div class="box"><b>Agent 入口</b>Hermes 统一问答与代办</div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="layer hl">
+        <div class="lt"><b>② 应用层（业务模块）</b><small>八个模块，按依赖分期建设</small></div>
+        <div class="boxes">
+          <div class="box"><b>组织架构</b>P0</div>
+          <div class="box"><b>权限管理</b>P0</div>
+          <div class="box"><b>流程管理</b>P1</div>
+          <div class="box"><b>CRM 管理</b>P1</div>
+          <div class="box"><b>科研管理</b>P2</div>
+          <div class="box"><b>绩效管理</b>P2</div>
+          <div class="box"><b>CEO 驾驶舱</b>P3</div>
+          <div class="box"><b>建模管理</b>P3</div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="layer">
+        <div class="lt"><b>③ 公共能力层</b><small>每个模块都要用，且只实现一次</small></div>
+        <div class="boxes">
+          <div class="box"><b>统一身份与鉴权</b>登录 / 令牌 / 角色</div>
+          <div class="box"><b>数据范围</b>五档部门可见性</div>
+          <div class="box"><b>审计</b>谁在何时做了什么</div>
+          <div class="box"><b>流程引擎</b>审批与状态</div>
+          <div class="box"><b>消息中心</b>飞书卡片推送</div>
+          <div class="box"><b>字典与编号</b>统一口径</div>
+          <div class="box"><b>附件与文件索引</b>本体放飞书</div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="layer">
+        <div class="lt"><b>④ 数据与集成层</b><small>主数据自持，账务与外部数据只读</small></div>
+        <div class="boxes">
+          <div class="box"><b>业务库</b>新系统自有的经营数据</div>
+          <div class="box"><b>集成适配层</b>金蝶 / 飞书 / 泛微只读</div>
+          <div class="box"><b>经营数据仓</b>驾驶舱的指标快照</div>
+          <div class="box"><b>审计库</b>只增不改</div>
+        </div>
+      </div>
+
+      <div class="arrow" style="margin-top:12px">▲ 对外能力面 ▲</div>
+      <div class="layer hl">
+        <div class="lt"><b>⑤ 能力暴露面</b><small>Agent 与外部系统唯一的合法通道</small></div>
+        <div class="boxes">
+          <div class="box"><b>业务 API</b>与员工用同一套，同一套权限</div>
+          <div class="box"><b>MCP 工具清单</b>按角色过滤后的能力面</div>
+          <div class="box"><b>写操作审批</b>Agent 侧 ACP 卡口</div>
+        </div>
+      </div>
+
+      <div class="arch-note">
+        <b>一个关键约束：</b>第 ⑤ 层不是"另开一套接口给 AI 用"，而是把第 ② 层已有能力<b>按权限过滤后列出来</b>。
+        任何 Agent 能做的事，同一个员工用自己的账号登进来也一定能做；任何员工做不了的事，Agent 也做不了。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="modules" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">MODULE SCOPE</div>
+      <h2>八个模块的功能范围</h2>
+      <p>
+        每个模块给出四件事：做什么、<b>明确不做什么</b>、关键数据对象、依赖与验收标准。
+        "不做什么"和"做什么"同等重要 —— 一个人做项目，输在范围失控，不是输在技术。
+      </p>
+    </div>
+
+    <!-- 01 -->
+    <article class="mod">
+      <div class="mod-head">
+        <div class="mod-no">01</div>
+        <div class="t">
+          <h3>组织架构</h3>
+          <p>公司与人的主数据，一切权限与统计口径的锚点。</p>
+        </div>
+        <div class="mod-tags"><span class="pill p0">P0 地基</span><span class="pill ok">第 0 期</span></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-col">
+          <h4>功能范围</h4>
+          <ul class="li">
+            <li>多层级部门树（公司 / 中心 / 部门 / 组），支持调整与排序</li>
+            <li>岗位与职级维护，岗位挂在部门下</li>
+            <li>员工档案：工号、姓名、部门、岗位、直属上级、入职离职日期、联系方式</li>
+            <li>汇报关系与部门负责人、代理人设置（审批路由与绩效归属都用它）</li>
+            <li>组织变更历史：谁在什么时候把谁调到了哪里，不可篡改</li>
+            <li>与飞书通讯录映射：新系统为准，变更推送飞书</li>
+          </ul>
+          <h4>明确不做什么</h4>
+          <ul class="li no">
+            <li>不做考勤打卡、排班、请假额度核算</li>
+            <li>不做算薪、个税、社保明细</li>
+            <li>不做招聘与入职电子签（一期用流程管理承载）</li>
+            <li>不做多法人合并报表的法人主体建模（一期单法人）</li>
+          </ul>
+        </div>
+        <div class="mod-col">
+          <h4>关键数据对象</h4>
+          <ul class="li ent">
+            <li>部门（上级、祖级路径、负责人、状态）</li>
+            <li>岗位（编码、归属部门、序号）</li>
+            <li>员工（工号、部门、岗位、上级、在职状态）</li>
+            <li>组织变更历史</li>
+          </ul>
+          <h4>依赖</h4>
+          <div class="meta-row"><b>上游</b><span>无，本模块是根</span></div>
+          <div class="meta-row"><b>下游</b><span>全部模块：权限的数据范围、流程的审批路由、绩效的归属、驾驶舱的人效口径都读它</span></div>
+          <h4>验收标准</h4>
+          <ul class="li">
+            <li>全部在职人员录入完毕，部门树与真实组织一致</li>
+            <li>调整某人部门后，其可见数据范围与审批路由自动跟随变化</li>
+            <li>组织变更在审计日志中可查，飞书通讯录同步成功</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="mod">
+      <div class="mod-head">
+        <div class="mod-no">02</div>
+        <div class="t">
+          <h3>权限管理</h3>
+          <p>功能权限 + 数据权限 + 审计。Agent 也必须走这一套。</p>
+        </div>
+        <div class="mod-tags"><span class="pill p0">P0 地基</span><span class="pill ok">第 0 期</span></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-col">
+          <h4>功能范围</h4>
+          <ul class="li">
+            <li>用户账号体系：账号与员工绑定，密码策略、锁定、重置</li>
+            <li>登录方式：账号密码 + 飞书扫码免登（不重复建账号）</li>
+            <li>角色管理：可继承，支持岗位型角色与临时授权</li>
+            <li>菜单与按钮级权限：接口级校验，前端菜单由后端下发</li>
+            <li>数据范围五档：全部 / 自定义部门 / 本部门 / 本部门及以下 / 仅本人</li>
+            <li>令牌与会话：签发、过期、强制下线</li>
+            <li>操作审计：操作人、时间、IP、接口、参数、耗时、结果</li>
+            <li>服务账号（Agent 专用）：独立身份、独立授权、可单独吊销</li>
+          </ul>
+          <h4>明确不做什么</h4>
+          <ul class="li no">
+            <li>不自建统一身份认证，不替代飞书扫码</li>
+            <li>不做字段级动态脱敏规则引擎（一期做接口级）</li>
+            <li>不做字段级按钮权限（用流程节点权限替代）</li>
+            <li>一期不做多租户自助开通（表结构预留 tenant_id）</li>
+          </ul>
+        </div>
+        <div class="mod-col">
+          <h4>关键数据对象</h4>
+          <ul class="li ent">
+            <li>角色（编码、数据范围、状态）</li>
+            <li>菜单与权限点（目录 / 页面 / 按钮）</li>
+            <li>用户-角色、角色-权限点、角色-自定义部门</li>
+            <li>操作审计日志</li>
+          </ul>
+          <h4>依赖</h4>
+          <div class="meta-row"><b>上游</b><span>组织架构</span></div>
+          <div class="meta-row"><b>下游</b><span>全部模块；Agent 的工具白名单直接由角色权限派生</span></div>
+          <h4>验收标准</h4>
+          <ul class="li">
+            <li>普通员工只看到自己的菜单，调未授权接口返回 403 并被记录</li>
+            <li>数据范围切到"本部门及以下"后，列表与详情都只能看到范围内数据</li>
+            <li>Agent 服务账号按最小权限授予，可一条命令吊销</li>
+            <li>任一数据修改都能在审计日志中还原出操作人、时间与变更内容</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="mod">
+      <div class="mod-head">
+        <div class="mod-no">03</div>
+        <div class="t">
+          <h3>流程管理</h3>
+          <p>泛微的真正替代品，其他业务模块单据的审批载体。</p>
+        </div>
+        <div class="mod-tags"><span class="pill p1">P1 核心</span><span class="pill ok">第 1 期</span></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-col">
+          <h4>功能范围</h4>
+          <ul class="li">
+            <li>表单定义：基于字段模板的配置（文本 / 数字 / 下拉 / 日期 / 金额 / 附件 / 子表）</li>
+            <li>流程定义：串行、并行、条件分支、会签、或签、驳回、撤回、加签、转办、代理</li>
+            <li>审批路由来源：直属上级、部门负责人、角色、指定人、发起人自选</li>
+            <li>待办 / 已办 / 我发起的 / 抄送我的 四类工作台视图</li>
+            <li>飞书待办卡片推送：卡片上直接同意、驳回、查看详情</li>
+            <li>超时催办、自动跳转、审批意见与附件留痕</li>
+            <li>与业务单据双向绑定：单据状态唯一归属，谁主办谁改状态</li>
+            <li>流程版本管理：改流程不影响在途单据</li>
+          </ul>
+          <h4>明确不做什么</h4>
+          <ul class="li no">
+            <li>不做完全自由拖拽的流程图形设计器（一期用受控配置）</li>
+            <li>不自建 CA 电子签章（对接第三方或飞书）</li>
+            <li>不做流程挖掘与仿真</li>
+            <li>不迁移泛微历史在途单据（时点切分，历史只读归档）</li>
+          </ul>
+        </div>
+        <div class="mod-col">
+          <h4>关键数据对象</h4>
+          <ul class="li ent">
+            <li>表单定义与字段</li>
+            <li>流程定义（版本 / 节点 / 条件）</li>
+            <li>流程实例（绑定业务单据 / 当前状态）</li>
+            <li>流程任务（待办 / 已办 / 审批意见 / 耗时）</li>
+            <li>抄送记录</li>
+          </ul>
+          <h4>依赖</h4>
+          <div class="meta-row"><b>上游</b><span>组织架构（审批人来源）、权限管理（谁能发起与审批）</span></div>
+          <div class="meta-row"><b>下游</b><span>CRM、科研、绩效、以及全部人事行政类流程</span></div>
+          <h4>验收标准</h4>
+          <ul class="li">
+            <li>一条真实流程在飞书内完成完整审批闭环</li>
+            <li>驳回、撤回、加签、代理四个动作状态正确，不产生脏待办</li>
+            <li>每个节点有明确的审批人、时间与意见，全链路可追溯</li>
+            <li>流程版本升级后，在途单据仍按旧版本跑完</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="mod">
+      <div class="mod-head">
+        <div class="mod-no">04</div>
+        <div class="t">
+          <h3>CRM 管理</h3>
+          <p>客户、商机、报价、合同台账与回款跟催。业务价值最快可见。</p>
+        </div>
+        <div class="mod-tags"><span class="pill p1">P1 核心</span><span class="pill ok">第 2 期</span></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-col">
+          <h4>功能范围</h4>
+          <ul class="li">
+            <li>客户主数据：名称、统一社会信用代码、行业、区域、信用等级、结算方式；<b>录入即查重</b></li>
+            <li>联系人、客户归属（销售负责人 + 协作人）、公海与领取规则</li>
+            <li>商机与销售阶段漏斗（线索 → 商机 → 方案 → 报价 → 送样 → 中标 → 订单）</li>
+            <li>跟进记录：文字 + 图片 + 语音；图片自动录单（识别结果必须人工确认后才入库）</li>
+            <li>报价：多产品组合、阶梯价、折扣审批、毛利试算（成本来自金蝶只读）</li>
+            <li>样品 / 送样 / 借出还回台账</li>
+            <li>合同台账（非财务）：编号、金额、账期、交付节点，与金蝶销售订单做关联键</li>
+            <li>回款计划与应收跟催台账：只做跟催动作与责任人，账务金额以金蝶为准</li>
+            <li>出货审批：与流程管理打通，支持图片录单后转审批</li>
+          </ul>
+          <h4>明确不做什么</h4>
+          <ul class="li no">
+            <li>不做开票、记账、应收账龄计算</li>
+            <li>不做呼叫中心、短信 / 邮件营销平台</li>
+            <li>不做电商订单与在线支付</li>
+            <li>一期不做客户自助门户</li>
+            <li>不做通用 BI 式多维分析</li>
+          </ul>
+        </div>
+        <div class="mod-col">
+          <h4>关键数据对象</h4>
+          <ul class="li ent">
+            <li>客户（含查重键：信用代码 + 名称归一化）</li>
+            <li>联系人、商机</li>
+            <li>跟进记录（附件、识别结果、确认状态）</li>
+            <li>报价与明细</li>
+            <li>合同台账、回款计划</li>
+            <li>样品借出</li>
+          </ul>
+          <h4>依赖</h4>
+          <div class="meta-row"><b>上游</b><span>组织架构、权限管理；审批挂流程管理；成本与销售订单读金蝶</span></div>
+          <div class="meta-row"><b>下游</b><span>绩效（销售指标证据）、CEO 驾驶舱（营收 / 毛利 / 回款口径）</span></div>
+          <h4>验收标准</h4>
+          <ul class="li">
+            <li>销售在系统内完成 客户 → 商机 → 报价 → 跟进 → 签约 全流程，不留 Excel</li>
+            <li>重复客户在录入时被拦住或合并，客户主数据无重复</li>
+            <li>图片录单必须人工确认后才生成单据，误识别可追溯修正</li>
+            <li>报价毛利与金蝶成本口径一致，差异可解释</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="mod">
+      <div class="mod-head">
+        <div class="mod-no">05</div>
+        <div class="t">
+          <h3>科研管理</h3>
+          <p>研发从立项到转量产的台账化，与 CRM 同属一条业务主线。</p>
+        </div>
+        <div class="mod-tags"><span class="pill p2">P2 业务</span><span class="pill ok">第 2 期</span></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-col">
+          <h4>功能范围</h4>
+          <ul class="li">
+            <li>项目立项：预研 / 新品 / 派生 / 客制，立项审批与编号</li>
+            <li>阶段门管理：概念 → 方案 → 样机 → 验证 → 小批 → 转量产，每道门有交付物清单与评审记录</li>
+            <li>里程碑与任务分解，责任人来自组织架构，可产生研发工时</li>
+            <li>物料与 BOM 版本台账（与金蝶物料编码关联，不重复建物料）</li>
+            <li>样机与测试记录：样机编号、测试项、结论、失败原因</li>
+            <li>技术文档与版本索引（文件本体可放飞书云文档，系统只存索引与版本关系）</li>
+            <li>研发成本归集：材料、委外、试制工时（金额口径与金蝶对齐）</li>
+            <li>知识产权台账：专利、软著、技术秘密</li>
+            <li>转量产评审，与 CRM 的"研发方案转订单"共用一条主线</li>
+          </ul>
+          <h4>明确不做什么</h4>
+          <ul class="li no">
+            <li>不做 EDA / 仿真 / PLM 工具的替代，只做台账与文件索引</li>
+            <li>不做测试设备 IoT 自动采集（一期人工录入 + 模板导入）</li>
+            <li>一期不做完整配置管理</li>
+            <li>不做实验室资产与耗材的精细库存（走金蝶）</li>
+          </ul>
+        </div>
+        <div class="mod-col">
+          <h4>关键数据对象</h4>
+          <ul class="li ent">
+            <li>项目、阶段门</li>
+            <li>里程碑、研发任务与工时</li>
+            <li>BOM 版本、样机</li>
+            <li>测试记录</li>
+            <li>文档索引、知识产权</li>
+            <li>研发成本归集</li>
+          </ul>
+          <h4>依赖</h4>
+          <div class="meta-row"><b>上游</b><span>组织架构、流程管理；金蝶物料与成本只读</span></div>
+          <div class="meta-row"><b>下游</b><span>绩效（研发人员指标证据）、CEO 驾驶舱（在研项目与研发投入）</span></div>
+          <h4>验收标准</h4>
+          <ul class="li">
+            <li>所有在研项目可见，每个项目当前阶段门与下一道门明确</li>
+            <li>立项与门评审有完整审批留痕，评审结论与交付物一一对应</li>
+            <li>某项目转量产时，可一键看到关联的客户、报价与订单线索</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06 -->
+    <article class="mod">
+      <div class="mod-head">
+        <div class="mod-no">06</div>
+        <div class="t">
+          <h3>绩效管理</h3>
+          <p>指标与过程的闭环，证据来自系统真实数据而不是手工填报。</p>
+        </div>
+        <div class="mod-tags"><span class="pill p2">P2 业务</span><span class="pill ok">第 3 期</span></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-col">
+          <h4>功能范围</h4>
+          <ul class="li">
+            <li>绩效周期管理（月 / 季 / 半年），周期开放与封存</li>
+            <li>指标模板：KPI + OKR 混合，按部门 / 岗位套用，支持权重与目标值</li>
+            <li>目标设定与对齐：上级目标向下分解，员工确认</li>
+            <li>过程证据自动取数：CRM 跟进与签约、科研里程碑、流程办理时效、工作报告</li>
+            <li>自评 → 上级评 → 隔级校准 → 结果确认 → 申诉，五步留痕</li>
+            <li>强制分布 / 校准会记录（可选开关）</li>
+            <li>结果输出：绩效等级与系数（<b>只输出系数</b>，算薪在金蝶人事）</li>
+            <li>绩效面谈记录与改进计划</li>
+          </ul>
+          <h4>明确不做什么</h4>
+          <ul class="li no">
+            <li>不做算薪、个税、社保、工资条发放</li>
+            <li>一期不做 360 全景评估的复杂问卷引擎（只做上级评 + 隔级校准）</li>
+            <li>不做能力素质模型的完整测评体系</li>
+            <li>不做跨法人跨 BU 的矩阵汇报考核</li>
+          </ul>
+        </div>
+        <div class="mod-col">
+          <h4>关键数据对象</h4>
+          <ul class="li ent">
+            <li>绩效周期</li>
+            <li>指标模板与指标项</li>
+            <li>员工绩效目标</li>
+            <li>过程证据（含来源模块与来源单据）</li>
+            <li>评价记录、申诉</li>
+            <li>结果与系数（对外输出）</li>
+          </ul>
+          <h4>依赖</h4>
+          <div class="meta-row"><b>上游</b><span>组织架构（考核关系）、流程管理（评价走审批）、CRM 与科研（证据来源）</span></div>
+          <div class="meta-row"><b>下游</b><span>金蝶人事（系数）</span></div>
+          <h4>验收标准</h4>
+          <ul class="li">
+            <li>一个完整绩效周期在系统内跑完，无人用 Excel 传递</li>
+            <li>至少 60% 的指标证据由系统自动取数，可点击跳转到来源单据</li>
+            <li>评价结果不可事后无痕修改，修改必须走申诉或校准留痕</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 07 -->
+    <article class="mod">
+      <div class="mod-head">
+        <div class="mod-no">07</div>
+        <div class="t">
+          <h3>CEO 驾驶舱大屏</h3>
+          <p>定版经营看板：每个数字都带来源与时点，可下钻到单据。</p>
+        </div>
+        <div class="mod-tags"><span class="pill p3">P3 决策</span><span class="pill ok">第 4 期</span></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-col">
+          <h4>功能范围</h4>
+          <ul class="li">
+            <li>经营总览：营收、贡献毛利、毛利率、回款额、应收余额、库存占用</li>
+            <li>业务漏斗：线索 → 商机 → 报价 → 中标 → 订单 → 出货</li>
+            <li>研发视图：在研项目数、各阶段门通过率、转量产周期</li>
+            <li>资源视图：人效、部门负荷、委外占比</li>
+            <li>风险清单：逾期应收、低毛利订单、滞销库存、停滞项目、卡住的审批</li>
+            <li><b>口径字典</b>：每个指标标注 数据来源 + 统计时点 + 计算公式</li>
+            <li>下钻：从指标 → 部门 → 单据明细，一路可追</li>
+            <li>大屏模式（电视墙投放）+ 每日经营简报推送到飞书</li>
+            <li>定时快照：留存历史版本，指标变化可回溯</li>
+          </ul>
+          <h4>明确不做什么</h4>
+          <ul class="li no">
+            <li>不自研完整 BI 平台（不做拖拽式自助多维分析）</li>
+            <li>不做临时取数工具（临时分析走金蝶报表或交给 Agent）</li>
+            <li>不做预测模型的训练平台</li>
+            <li>不做对外披露口径的报表（属于财务）</li>
+          </ul>
+        </div>
+        <div class="mod-col">
+          <h4>关键数据对象</h4>
+          <ul class="li ent">
+            <li>指标定义（口径 / 来源 / 公式 / 时点）</li>
+            <li>指标快照（按周期落库）</li>
+            <li>下钻规则（指标 → 明细接口）</li>
+            <li>风险规则与预警清单</li>
+          </ul>
+          <h4>依赖</h4>
+          <div class="meta-row"><b>上游</b><span>CRM、科研、绩效、流程 + 金蝶只读数据同步</span></div>
+          <div class="meta-row"><b>下游</b><span>无，纯消费方</span></div>
+          <h4>验收标准</h4>
+          <ul class="li">
+            <li>驾驶舱核心指标与金蝶财务口径对得上，差异能一句话解释清楚</li>
+            <li>每个数字可下钻到具体单据，且能看到它的统计时点</li>
+            <li>老板在早会上用大屏做决策，不再额外要 Excel 报表</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 08 -->
+    <article class="mod">
+      <div class="mod-head">
+        <div class="mod-no">08</div>
+        <div class="t">
+          <h3>建模管理</h3>
+          <p>元数据与动态表单引擎，也是 Agent 理解"系统里有什么"的语义来源。</p>
+        </div>
+        <div class="mod-tags"><span class="pill p3">P3 加速</span><span class="pill ok">第 4 期</span></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-col">
+          <h4>功能范围</h4>
+          <ul class="li">
+            <li>业务对象建模：对象定义、字段定义、字段类型与校验规则</li>
+            <li>数据字典管理（下拉选项统一来源，全系统复用）</li>
+            <li>动态表单：由对象定义自动生成增删改查页面</li>
+            <li>列表视图配置：默认列、筛选器、排序、导出</li>
+            <li>编号规则引擎（合同号、项目号、单据号统一生成）</li>
+            <li>权限点自动注册：新建对象时自动生成增删改查权限点</li>
+            <li><b>语义描述</b>：每个对象与字段带业务含义说明，供 Agent 与工具自描述使用</li>
+            <li>对象变更审计与版本记录</li>
+          </ul>
+          <h4>明确不做什么</h4>
+          <ul class="li no">
+            <li>不做页面自由拖拽编排器（一期只做"表单 + 列表"两种固定布局）</li>
+            <li>不做流程图形设计器（流程定义仍在流程管理模块内受控配置）</li>
+            <li>不做多租户 SaaS 化的模型隔离</li>
+            <li>不允许用建模管理建核心业务对象（CRM / 科研 / 绩效仍手写代码，保证可维护与性能）</li>
+          </ul>
+        </div>
+        <div class="mod-col">
+          <h4>关键数据对象</h4>
+          <ul class="li ent">
+            <li>业务对象与字段定义</li>
+            <li>数据字典与字典项</li>
+            <li>列表视图配置</li>
+            <li>编号规则</li>
+            <li>动态对象数据</li>
+          </ul>
+          <h4>依赖</h4>
+          <div class="meta-row"><b>上游</b><span>权限管理（权限点注册）；需至少 2 个业务模块已稳定，才能抽象出正确的模型</span></div>
+          <div class="meta-row"><b>下游</b><span>新增的边缘业务对象（固定资产、车辆、培训记录等）；Agent 的能力清单</span></div>
+          <h4>验收标准</h4>
+          <ul class="li">
+            <li>一个非线性业务对象（如车辆台账）能在半小时内配出来并可用</li>
+            <li>新建对象后权限点自动出现在角色配置界面，无需改代码</li>
+            <li>对象与字段的语义描述能被 Agent 读取，准确回答"这个字段是什么意思"</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="priority">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">PRIORITY</div>
+      <h2>优先级判定依据</h2>
+      <p>优先级不是按"急不急"排，而是三个维度叠加：<b>业务价值</b>、<b>被依赖度</b>、<b>返工风险</b>。返工风险高的必须先做，哪怕当下看不出价值。</p>
+    </div>
+
+    <div class="matrix" style="margin-bottom:18px">
+      <div class="h"></div><div class="h">被其他模块依赖度高</div><div class="h">被依赖度中</div><div class="h">被依赖度低</div>
+
+      <div class="rh">返工风险高</div>
+      <div><b>组织架构 / 权限管理</b><span class="pill p0">P0 · 第 0 期</span><small>不做则全部模块返工</small></div>
+      <div><b>流程管理</b><span class="pill p1">P1 · 第 1 期</span><small>单据状态与留痕的底座</small></div>
+      <div><b>建模管理</b><span class="pill p3">P3 · 第 4 期</span><small>要等对象稳定，否则白抽象</small></div>
+
+      <div class="rh">返工风险中</div>
+      <div><b>CRM 管理</b><span class="pill p1">P1 · 第 2 期</span><small>客户主数据会外溢到驾驶舱与绩效</small></div>
+      <div><b>科研管理</b><span class="pill p2">P2 · 第 2 期</span><small>与 CRM 同主线，可并行推进</small></div>
+      <div><b>CEO 驾驶舱</b><span class="pill p3">P3 · 第 4 期</span><small>纯消费方，不产生主数据</small></div>
+
+      <div class="rh">返工风险低</div>
+      <div><b>—</b><small>无此象限组合</small></div>
+      <div><b>绩效管理</b><span class="pill p2">P2 · 第 3 期</span><small>可后期调整算法，不伤主数据</small></div>
+      <div><b>—</b><small>无此象限组合</small></div>
+    </div>
+
+    <div class="grid4">
+      <div class="card">
+        <span class="pill p0">P0 · 地基</span>
+        <h4 style="margin:9px 0 6px">不做就返工</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">组织架构、权限管理。它们的接口形状决定了所有模块怎么写。</p>
+      </div>
+      <div class="card">
+        <span class="pill p1">P1 · 核心</span>
+        <h4 style="margin:9px 0 6px">替代泛微 + 业务见效</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">流程管理解决"系统真被用起来"，CRM 解决"老板看得见价值"。</p>
+      </div>
+      <div class="card">
+        <span class="pill p2">P2 · 业务</span>
+        <h4 style="margin:9px 0 6px">依赖过程数据</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">科研、绩效。必须前面有真实数据，否则只能靠手工填报，等于白做。</p>
+      </div>
+      <div class="card">
+        <span class="pill p3">P3 · 决策与加速</span>
+        <h4 style="margin:9px 0 6px">消费侧与平台化</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">驾驶舱是消费方，建模是稳定之后的抽象。两者都不能提前。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="order" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">ROADMAP</div>
+      <h2>开发顺序与里程碑</h2>
+      <p>
+        顺序依据是依赖链，不是价值大小。每期都有独立验收关卡 —— 过不了关卡就不进下一期，
+        避免同时铺开八个半成品。工作量以"IT 一人投入"为口径。
+      </p>
+    </div>
+
+    <div class="tl" style="margin-bottom:16px">
+      <div class="tl-row">
+        <div class="tl-left">
+          <div class="ph">第 0 期 · 地基</div>
+          <h3>组织架构 + 权限管理</h3>
+          <div class="wk">相对工作量 3～4 周</div>
+          <div class="bar" style="width:20%"></div>
+        </div>
+        <div class="tl-right">
+          <p>统一入口、登录与鉴权、角色与权限点、数据范围五档、操作审计、组织树与岗位。这一期不产生业务价值，但决定了后面每一期是"填空"还是"返工"。</p>
+          <div class="deliv"><span>统一登录</span><span>部门/岗位/员工</span><span>角色与权限点</span><span>数据范围</span><span>审计日志</span></div>
+          <div class="gate"><b>关卡：</b>全部在职员工录入完毕；非授权用户调接口返回 403 且有审计记录；调整部门后数据范围与审批路由自动跟随。</div>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-left">
+          <div class="ph">第 1 期 · 核心</div>
+          <h3>流程管理 + 飞书待办</h3>
+          <div class="wk">相对工作量 4～5 周</div>
+          <div class="bar" style="width:26%"></div>
+        </div>
+        <div class="tl-right">
+          <p>表单定义、流程定义与版本、待办与已办、会签驳加签撤、飞书卡片审批。选 1～2 条真实高频流程迁移上线，把引擎跑通、把习惯养起来。</p>
+          <div class="deliv"><span>表单定义</span><span>流程引擎</span><span>待办工作台</span><span>飞书卡片审批</span><span>用车 / 样机借出流程</span></div>
+          <div class="gate"><b>关卡：</b>一条真实流程在飞书内跑通完整闭环；驳回、撤回、加签、代理状态全部正确；不产生脏待办。</div>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-left">
+          <div class="ph">第 2 期 · 业务</div>
+          <h3>CRM 管理 + 科研管理</h3>
+          <div class="wk">相对工作量 6～8 周</div>
+          <div class="bar" style="width:36%"></div>
+        </div>
+        <div class="tl-right">
+          <p>客户与商机、跟进与图片录单、多产品组合报价、合同与回款跟催、出货审批；研发立项、阶段门、样机测试、转量产评审。两个模块同属一条业务主线，可并行推进。</p>
+          <div class="deliv"><span>客户主数据与查重</span><span>商机漏斗</span><span>报价与毛利试算</span><span>图片自动录单</span><span>项目立项与阶段门</span><span>金蝶只读接入</span></div>
+          <div class="gate"><b>关卡：</b>销售与研发的主流程在系统内跑完且不留 Excel；报价毛利与金蝶口径一致；重复客户被拦住。</div>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-left">
+          <div class="ph">第 3 期 · 经营</div>
+          <h3>绩效管理 + 过程数据打通</h3>
+          <div class="wk">相对工作量 4～5 周</div>
+          <div class="bar" style="width:24%"></div>
+        </div>
+        <div class="tl-right">
+          <p>绩效周期、指标模板、目标对齐、证据自动取数、多级评价与校准、结果系数输出。放在这一期，是因为证据必须来自前两期已经产生的真实过程数据。</p>
+          <div class="deliv"><span>指标模板</span><span>证据自动取数</span><span>多级评价</span><span>校准与申诉</span><span>系数输出</span></div>
+          <div class="gate"><b>关卡：</b>一个完整绩效周期在系统内跑完；≥60% 指标证据为自动取数且可跳转来源单据。</div>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-left">
+          <div class="ph">第 4 期 · 决策与加速</div>
+          <h3>CEO 驾驶舱 + 建模管理 + Agent 接入</h3>
+          <div class="wk">相对工作量 4～6 周</div>
+          <div class="bar" style="width:28%"></div>
+        </div>
+        <div class="tl-right">
+          <p>定版经营看板与口径字典、下钻与风险清单、大屏与飞书简报；元数据与动态表单引擎；把业务能力封装为工具清单接入 Hermes Agent。</p>
+          <div class="deliv"><span>口径字典</span><span>指标看板与下钻</span><span>风险预警</span><span>大屏模式</span><span>对象建模引擎</span><span>Agent 服务账号与工具清单</span></div>
+          <div class="gate"><b>关卡：</b>驾驶舱指标与金蝶对账一致；Agent 以最小权限服务账号完成一次"查客户 → 查库存 → 起草报价"的完整链路，全程有审计。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <b>关于工期的诚实说明：</b>上表是<b>相对工作量</b>，不是承诺工期。它是"IT 一人、不接其他项目、外部依赖零等待"的理想口径。
+      现实中还要叠加：飞书应用审核等待、金蝶接口与授权核实、泛微历史数据核对、以及每天都会发生的日常运维。
+      如果只能投入一半精力，把总量按 2 倍估；如果期间还要兼顾泛微与金蝶的日常运维，建议按 8～12 个月规划，
+      并且<b>每完成一期就重新评估一次是否继续</b>。
+    </div>
+
+    <div class="callout ok" style="margin-top:14px">
+      <b>如果只能做三件事：</b>做完第 0 期（组织 + 权限）、再做流程管理、然后做 CRM。
+      这三件做完，公司就有了一个能替代泛微核心审批、并且业务价值看得见的系统；
+      科研、绩效、驾驶舱、建模都可以后面再逐步补，且不会推倒重来。
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="boundary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">BOUNDARY</div>
+      <h2>系统边界与分工</h2>
+      <p>公司现在同时有泛微、金蝶云星空、飞书、Hermes Agent、WorkBuddy。不给每套系统划死边界，做出来一定是重复建设。</p>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th style="width:180px">能力</th><th style="width:130px">归属系统</th><th>边界说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>组织与人员主数据</b></td><td><span class="pill br">新系统</span></td><td>以新系统为准。权限、审批路由、绩效归属全部锚定在这里；飞书通讯录作为消费方同步。</td></tr>
+          <tr><td><b>审批流与待办</b></td><td><span class="pill br">新系统</span></td><td>泛微在此项上退出。迁移期同一流程只能有一个系统可写，另一个只读。</td></tr>
+          <tr><td><b>客户、商机、报价、合同台账</b></td><td><span class="pill br">新系统</span></td><td>只做台账与跟催，不做账务。与金蝶销售订单用关联键打通，不复制单据。</td></tr>
+          <tr><td><b>研发项目与阶段门</b></td><td><span class="pill br">新系统</span></td><td>物料与 BOM 只做版本台账，物料主数据仍归金蝶，避免两边各建一套编码。</td></tr>
+          <tr><td><b>绩效指标与评价</b></td><td><span class="pill br">新系统</span></td><td>只输出绩效系数，算薪与发放留在金蝶人事。</td></tr>
+          <tr><td><b>采购、库存账、财务凭证</b></td><td><span class="pill p2">金蝶云星空</span></td><td>交易与账务底座。新系统只读其经营结果，<b>不直接写库</b>；写操作一律走金蝶开放接口并配审批。</td></tr>
+          <tr><td><b>成本与库存数据</b></td><td><span class="pill p2">金蝶云星空</span></td><td>报价毛利试算、库存占用看板的成本口径来自金蝶，需先核实接口与授权范围。</td></tr>
+          <tr><td><b>消息、文档、会议、日历</b></td><td><span class="pill p3">飞书</span></td><td>协同层。新系统的审批提醒以飞书卡片推送；技术文档本体可放飞书云文档，系统只存索引。</td></tr>
+          <tr><td><b>全员 AI 入口</b></td><td><span class="pill p3">Hermes Agent</span></td><td>统一问答与代办入口，通过能力暴露面操作新系统、金蝶、飞书。不直连数据库、不绕过权限。</td></tr>
+          <tr><td><b>IT 个人助手与桌面执行</b></td><td><span class="pill p3">WorkBuddy</span></td><td>IT 本人使用：查日志、查配置、生成报表、辅助排障；不做员工业务代操作。</td></tr>
+          <tr><td><b>历史流程与历史单据</b></td><td><span class="pill p3">泛微（只读）</span></td><td>归档不迁移。提供一个只读查询入口保证可查，不把历史数据洗进新库。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout danger" style="margin-top:16px">
+      <b>三条不能破的边界：</b>
+      ① 新系统不做财务记账与库存账 —— 那是金蝶的地盘；
+      ② 新系统不做聊天与文档协作 —— 那是飞书的地盘；
+      ③ AI 永远是被授权的调用方，不是系统管理员 —— 所有写操作必须能追溯到某个真实员工的身份与审批。
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="auth" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">FOUNDATION SPEC</div>
+      <h2>权限与数据隔离的做法（地基规格）</h2>
+      <p>这两件事所有模块都要用，所以必须先定义清楚。下面五条是地基的规格，也是第 0 期验收的对象。</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h4 style="color:var(--brand);margin-bottom:9px">1. 权限点：接口级，一处登记</h4>
+        <p style="font-size:12.5px;color:var(--ink2);margin:0;line-height:1.9">
+          每个接口对应一个权限标识（<code>模块:对象:动作</code>，例如 <code>org:dept:add</code>），
+          业务代码在方法上声明所需权限。权限点是全系统唯一的"可授权项"，角色配置界面直接读它。
+          <b>没有登记权限点的接口等于没有门锁</b>，评审时按这条卡。
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--brand);margin-bottom:9px">2. 数据范围：五档，统一翻译</h4>
+        <p style="font-size:12.5px;color:var(--ink2);margin:0;line-height:1.9">
+          角色上配置 全部 / 自定义部门 / 本部门 / 本部门及以下 / 仅本人，
+          由一个统一组件翻译成"可见部门 ID 集合"，所有列表与详情接口都必须用它过滤。
+          员工有多个角色时取<b>最宽</b>的一档。<b>禁止各模块自己判断数据范围</b>，那是串号的根源。
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--brand);margin-bottom:9px">3. 组织路径：一个类独占维护</h4>
+        <p style="font-size:12.5px;color:var(--ink2);margin:0;line-height:1.9">
+          部门表保存祖级路径，用于快速判定子树。"本部门及以下"就从这里来。
+          路径的读写只允许出现在组织架构模块的 service 里，部门调整时统一重算整棵子树，
+          其它模块一律不得直接改这个字段 —— 组织树是全部权限与统计的锚点，它错了全错。
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--brand);margin-bottom:9px">4. 审计：只增不改不删</h4>
+        <p style="font-size:12.5px;color:var(--ink2);margin:0;line-height:1.9">
+          所有写操作自动记录：操作人、时间、IP、接口、参数（敏感字段脱敏）、耗时、成功失败。
+          审计日志<b>不提供修改与删除入口</b>，清理只能由 DBA 在库层面按合规要求归档。
+          改权限、改组织这类高危操作也必须留痕。
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--brand);margin-bottom:9px">5. 服务账号：AI 的独立身份</h4>
+        <p style="font-size:12.5px;color:var(--ink2);margin:0;line-height:1.9">
+          Agent 不使用任何人的账号，而是拥有独立的服务账号：权限最小化、与员工账号在审计中可区分、
+          可一条命令吊销。它代员工操作时必须带上"代谁操作"的标识，使审计能回答
+          "这次操作是 AI 干的，代表哪个员工"。
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--brand);margin-bottom:9px">6. 多租户：先预留不启用</h4>
+        <p style="font-size:12.5px;color:var(--ink2);margin:0;line-height:1.9">
+          所有业务表预留租户字段，第 0 期固定为单租户。这样将来若需要分公司数据隔离，
+          改动范围是加条件而不是改表结构。<b>不要一开始就做多租户</b>，那是用复杂度换一个可能永远不来的需求。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="integration">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">INTEGRATION</div>
+      <h2>集成方案</h2>
+      <p>三件事：泛微怎么退、金蝶怎么接、飞书怎么连。共同原则是<b>先只读、先认账、不直连生产库</b>。</p>
+    </div>
+
+    <div class="grid3" style="margin-bottom:16px">
+      <div class="card">
+        <span class="pill p1">泛微退出</span>
+        <h3 style="margin:11px 0 8px">按模块迁移，只读收尾</h3>
+        <ul class="li">
+          <li>排迁移清单：按"使用频率 × 风险"排序</li>
+          <li>高频低风险先走（用车、借出、公告）</li>
+          <li>双轨期同一单据只有一个系统可写</li>
+          <li>历史在途不迁移，时点切分</li>
+          <li>退出标准：连续 4 周无阻断后下掉旧入口</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill p2">金蝶接入</span>
+        <h3 style="margin:11px 0 8px">只读起步，写走接口</h3>
+        <ul class="li">
+          <li>先核实版本、开放接口清单、集成账号权限与限流</li>
+          <li>创建专用集成账号，不用 Administrator</li>
+          <li>第一阶段只读：物料成本、库存、销售订单、应收余额</li>
+          <li>无接口时先做受控报表交换，<b>不直连生产数据库</b></li>
+          <li>写操作只在有明确审批与回执核对后开放</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill p3">飞书接入</span>
+        <h3 style="margin:11px 0 8px">卡片触达 + 通讯录同步</h3>
+        <ul class="li">
+          <li>自建应用：机器人 + 事件订阅</li>
+          <li>审批待办以卡片推送，卡上直接同意 / 驳回</li>
+          <li>组织变更单向同步到飞书通讯录</li>
+          <li>扫码免登（第二阶段，先账号密码）</li>
+          <li>回调地址走 HTTPS 白名单并验签</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <b>集成的三条纪律：</b>
+      ① 任何对外集成<b>默认只读</b>，开放写能力必须逐项评审；
+      ② 不直连对方生产数据库，只走对方官方接口或受控交换文件；
+      ③ 每个集成点都要有<b>失败可重试、结果可核对</b>的机制，不允许"点了没反应也不知道成没成"。
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="agent" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">AGENT</div>
+      <h2>Agent 接入方案</h2>
+      <p>这是"AI 能操作公司系统"的唯一入口。核心是一句话：<b>Agent 与员工用同一套接口、同一套权限</b>，绝不为 AI 开专用后门。</p>
+    </div>
+
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="card">
+        <h4 style="color:var(--brand);margin-bottom:9px">四条铁律</h4>
+        <ul class="li">
+          <li><b>同一套鉴权：</b>Agent 使用独立服务账号，权限由权限管理分配，可单独吊销</li>
+          <li><b>写操作必留审批：</b>查询类可直接执行；新增 / 修改 / 删除 / 审批类必须过审批后才落库</li>
+          <li><b>最小权限白名单：</b>每个模块明确列出可暴露的能力，默认不暴露</li>
+          <li><b>全链路审计：</b>每次调用记录 AI 标识 + 发起人 + 会话，与人工操作同样可追</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--brand);margin-bottom:9px">按模块划分的能力面</h4>
+        <ul class="li">
+          <li><b>组织架构</b>：查部门树、查人员、按角色找人（只读）</li>
+          <li><b>权限管理</b>：查我的权限，让 AI 先知道自己能做什么（只读）</li>
+          <li><b>流程管理</b>：查待办、起草、撤回（写操作走审批）</li>
+          <li><b>CRM</b>：查客户与商机、起草跟进、试算报价（写操作走审批）</li>
+          <li><b>科研</b>：查项目、阶段门、里程碑（只读为主）</li>
+          <li><b>绩效</b>：查我的指标与证据（严格限本人）</li>
+          <li><b>驾驶舱</b>：查指标与明细（只读，按数据范围）</li>
+          <li><b>建模</b>：查对象与字段语义，让 AI 知道自己能操作什么</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th style="width:150px">接入方</th><th style="width:170px">身份</th><th>可用能力</th><th style="width:190px">约束</th></tr></thead>
+        <tbody>
+          <tr><td><b>Hermes Agent</b></td><td>服务账号 + 发起人身份穿透</td><td>全员统一入口：查业务数据、起草单据、提交审批、查待办</td><td>写操作必须带"代哪个员工"，且过审批</td></tr>
+          <tr><td><b>WorkBuddy</b></td><td>IT 个人账号（本人）</td><td>IT 工作助手：查日志、查配置、生成报表、辅助排障</td><td>仅 IT 管理员身份，不做员工业务代操作</td></tr>
+          <tr><td><b>金蝶云星空</b></td><td>系统间集成账号</td><td>只读：物料成本、库存、销售订单、应收余额</td><td>单向读；写操作只走金蝶官方接口</td></tr>
+          <tr><td><b>飞书</b></td><td>自建应用（机器人 + 事件订阅）</td><td>推送待办卡片、同步组织通讯录、接收卡片回调</td><td>事件回调验签，回调地址走 HTTPS 白名单</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top:16px">
+      <b>落地路径：</b>第 0 期就把"能力清单"接口做出来（按登录者权限过滤后的能力面），
+      并让每个写操作自带"是否需要审批"的标记。第 4 期接入 Hermes 时，
+      直接把这份清单映射为 MCP 工具白名单即可，不需要另写一套描述、也不会出现"文档说能做、系统其实做不了"。
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="risk">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">RISK</div>
+      <h2>风险与应对</h2>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th style="width:210px">风险</th><th style="width:90px">影响</th><th>应对</th></tr></thead>
+        <tbody>
+          <tr><td><b>一人精力被日常运维吃光</b></td><td><span class="pill p0">高</span></td><td>地基期就把脚手架与自动化做好；每期可独立停下；把"日常运维"和"新系统开发"固定分配到不同时段，不混着做</td></tr>
+          <tr><td><b>范围失控（想一次做完全部）</b></td><td><span class="pill p0">高</span></td><td>以本方案每个模块的"明确不做什么"为硬约束；任何新增需求先问"属于哪个模块的哪一条、不加会怎样"</td></tr>
+          <tr><td><b>Agent 越权或误操作</b></td><td><span class="pill p0">高</span></td><td>服务账号最小权限 + 写操作走审批 + 默认不暴露 + 可独立吊销；上线前专门做一轮越权测试</td></tr>
+          <tr><td><b>数据权限写浅导致串号</b></td><td><span class="pill p0">高</span></td><td>数据范围校验放在统一组件里而不是各模块手写；上线前用多角色账号交叉验证列表与详情</td></tr>
+          <tr><td><b>泛微双轨期数据不一致</b></td><td><span class="pill p1">中</span></td><td>按模块逐个迁移，同一单据唯一归属；切换前必须明确"这个时点之后只在哪个系统里改"</td></tr>
+          <tr><td><b>金蝶接口能力与授权受限</b></td><td><span class="pill p1">中</span></td><td>第一件事就是核实版本、接口清单、集成账号权限与限流；无接口时先做受控报表交换，不直连生产库</td></tr>
+          <tr><td><b>飞书应用审核周期</b></td><td><span class="pill p1">中</span></td><td>第 0 期就提交应用审核，不要等到第 1 期要用的时候才申请</td></tr>
+          <tr><td><b>绩效模块推行阻力</b></td><td><span class="pill p2">中</span></td><td>先在一个部门试点一个周期；证据以自动取数为主减少填报负担；结果先作参考，不直接挂钩薪酬</td></tr>
+          <tr><td><b>工期被乐观情绪拖垮</b></td><td><span class="pill p2">中</span></td><td>每期结束做一次真实的"还剩多少"复盘；宁可砍模块，不可降验收关卡</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="discipline" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">DISCIPLINE</div>
+      <h2>一人运维的工程纪律</h2>
+      <p>下面每条都是为了"停得下、接得上、查得到"。</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <span class="pill br">01</span>
+        <h4 style="margin:9px 0 6px">脚手架即规范</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">目录与命名一次定死，按业务模块分包，模块之间只通过服务接口调用。新增模块是复制骨架，不是重新设计。</p>
+      </div>
+      <div class="card">
+        <span class="pill br">02</span>
+        <h4 style="margin:9px 0 6px">模块可插拔</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">导航、路线图、Agent 能力清单都读同一份模块清单。新增模块在一个地方登记，三处同时出现。</p>
+      </div>
+      <div class="card">
+        <span class="pill br">03</span>
+        <h4 style="margin:9px 0 6px">借轮子，不造轮子</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">权限用成熟框架，流程用成熟引擎，表格用成熟组件，文件放飞书。你只写业务规则与集成适配。</p>
+      </div>
+      <div class="card">
+        <span class="pill br">04</span>
+        <h4 style="margin:9px 0 6px">环境可切换</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">开发环境零依赖启动，生产切正式数据库。同一份代码切换配置，不靠改代码区分环境。</p>
+      </div>
+      <div class="card">
+        <span class="pill br">05</span>
+        <h4 style="margin:9px 0 6px">审计默认开启</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">写操作用注解式审计，新接口忘了记录的概率为零。审计写入失败不能影响主业务。</p>
+      </div>
+      <div class="card">
+        <span class="pill br">06</span>
+        <h4 style="margin:9px 0 6px">先只读后写</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">对外集成一律只读起步；金蝶与 AI 的写能力，在跑满一个业务周期且有人工复核前不开放。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================================== -->
+<section id="verify">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">PRE-CHECK</div>
+      <h2>开工前必须核实的事项</h2>
+      <p>这三块只要有一块结论与预期不符，第 2 期之后的排期就要重排。建议在方案评审后一周内完成核实。</p>
+    </div>
+
+    <div class="grid3" style="margin-bottom:16px">
+      <div class="card">
+        <span class="pill p2">金蝶云星空</span>
+        <h4 style="margin:10px 0 8px">接口与授权边界</h4>
+        <ul class="li">
+          <li>具体版本与已购模块清单</li>
+          <li>开放接口清单：物料、库存、销售订单、应收余额是否都能取</li>
+          <li>集成账号的权限范围与调用限流</li>
+          <li>是否允许新建专用集成账号（不用 Administrator）</li>
+          <li>是否支持回写（写操作）及其审批要求</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill p3">飞书</span>
+        <h4 style="margin:10px 0 8px">应用与权限</h4>
+        <ul class="li">
+          <li>自建应用是否已创建，管理员审批周期多长</li>
+          <li>消息卡片、通讯录读写、扫码免登各需要哪些权限</li>
+          <li>回调地址是否有公网 HTTPS 与域名白名单要求</li>
+          <li>通讯录的组织结构与本方案的部门层级是否对得上</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill p1">泛微</span>
+        <h4 style="margin:10px 0 8px">迁移清单与数据</h4>
+        <ul class="li">
+          <li>在用流程清单与各自月均单据量</li>
+          <li>每条流程的表单字段与审批节点现状</li>
+          <li>历史数据的保留要求与查询要求</li>
+          <li>泛微的组织数据是否与 HR 的正式组织一致</li>
+          <li>当前有无在途单据、时点切分点选在哪天</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>本方案的下一步：</b>
+      ① 组织一次评审，把"开工前要拍板的六件事"逐条定下来；
+      ② 用一周完成上表三块核实，把结论回填进本方案；
+      ③ 给出第 0 期的具体排期与验收时间点，再开工。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>芯华超新系统建设方案 v1.0</b> ｜ 2026-10-12 ｜ 编制：IT ｜ 状态：待评审</p>
+    <p style="margin-top:6px">
+      本方案中模块范围由"做什么"与"明确不做什么"共同界定；任何范围变更须同步修订本文件。
+      涉及金蝶云星空、飞书、泛微、Hermes 的能力与授权，均以实际版本与合同核验结果为准。
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

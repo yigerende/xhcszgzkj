@@ -1,0 +1,33 @@
+<script setup lang="ts">
+import {computed,ref,watch} from 'vue'
+import {api} from '../../../../packages/shared/api'
+import Icon from '../../../../packages/shared/Icon.vue'
+import IconPicker from './IconPicker.vue'
+import CollaborationPicker from '../../../../packages/shared/CollaborationPicker.vue'
+const props=defineProps<{widget:any}>(),sources=ref<any[]>([]),error=ref('')
+const appearance=computed(()=>props.widget.appearance??={})
+const selected=computed<any[]>(()=>(props.widget.menuIds||[]).map((id:string)=>sources.value.find(m=>m.id===id)||{id,name:'菜单已失效或正在读取',icon:'grid'}))
+watch(()=>[props.widget.id,...(props.widget.menuIds||[])],async(_,__,cleanup)=>{
+ const ctrl=new AbortController();cleanup(()=>ctrl.abort());error.value=''
+ const ids=props.widget.menuIds||[]
+ if(!ids.length){sources.value=[];return}
+ try{const r=await api('/admin/portals/sources?'+new URLSearchParams({kind:'MENU',ids:ids.join(','),pageSize:'50'}),{signal:ctrl.signal});sources.value=r.items}catch(e){if(!ctrl.signal.aborted)error.value=(e as Error).message}
+},{immediate:true})
+function icon(id:string,value:string){appearance.value.menuIcons={...appearance.value.menuIcons,[id]:value}}
+function mobileLabel(id:string,value:string){appearance.value.mobileMenuLabels={...appearance.value.mobileMenuLabels,[id]:value}}
+function toggleScan(id:string,on:boolean){const ids=new Set<string>(appearance.value.scanMenuIds||[]);if(on)ids.add(id);else ids.delete(id);appearance.value.scanMenuIds=[...ids]}
+function reset(id:string){if(appearance.value.menuIcons)delete appearance.value.menuIcons[id]}
+function move(index:number,offset:number){const ids=props.widget.menuIds;ids.splice(index+offset,0,ids.splice(index,1)[0]);appearance.value.shortcutOrder='selected'}
+watch(()=>props.widget.menuIds?.join(','),()=>{if(appearance.value.scanMenuIds)appearance.value.scanMenuIds=appearance.value.scanMenuIds.filter((id:string)=>props.widget.menuIds.includes(id));for(const id of Object.keys(appearance.value.menuIcons||{}))if(!props.widget.menuIds.includes(id))reset(id);for(const key of ['mobileMenuLabels','menuTitles','menuCaptions'])for(const id of Object.keys(appearance.value[key]||{}))if(!props.widget.menuIds.includes(id))delete appearance.value[key][id]})
+</script>
+<template><section class="shortcut-properties">
+ <CollaborationPicker v-model="widget.menuIds" :initial="sources.map(m=>({id:m.id,label:m.name}))" endpoint="/admin/portals/sources?kind=MENU" label="选择菜单或链接"/>
+ <label class="cw-field"><span>入口排列</span><select v-model="appearance.appsLayout" aria-label="入口排列"><option :value="undefined">网格卡片（默认）</option><option value="grid">网格卡片</option><option value="strip">横向服务栏</option><option value="panel">独立服务面板</option><option value="centers">业务中心入口</option><option value="services">服务专区卡片</option></select></label>
+ <label v-if="['panel','centers','services'].includes(appearance.appsLayout)" class="cw-field"><span>电脑每行入口数</span><select :value="appearance.appsColumns||4" aria-label="电脑每行入口数" @change="appearance.appsColumns=Number(($event.target as HTMLSelectElement).value)"><option v-for="n in [2,3,4,5,6]" :key="n" :value="n">{{n}} 列</option></select></label>
+ <label class="cw-field"><span>手机默认显示入口数</span><select :value="appearance.mobileMenuLimit||0" aria-label="手机默认显示入口数" @change="appearance.mobileMenuLimit=Number(($event.target as HTMLSelectElement).value)"><option :value="0">全部显示</option><option :value="4">4 个（一行）</option><option :value="8">8 个（两行）</option><option :value="12">12 个（三行）</option></select><small>其余入口可展开查看，电脑端仍显示完整配置。</small></label>
+ <label class="cw-field"><span>入口顺序</span><select v-model="appearance.shortcutOrder" aria-label="入口顺序"><option :value="undefined">跟随菜单（默认）</option><option value="menu">跟随菜单</option><option value="selected">按本组件设置</option></select></label>
+ <p class="cw-note">这里设置的图标和顺序只用于当前门户组件，不修改全局菜单。</p><p v-if="error" class="cw-error">{{error}}</p>
+ <div class="shortcut-preview" :class="{strip:appearance.appsLayout==='strip'}" :style="appearance.appsLayout==='panel'?{gridTemplateColumns:`repeat(${appearance.appsColumns||4},minmax(0,1fr))`}:undefined" aria-label="快捷入口样式预览"><div v-for="m in selected" :key="m.id"><Icon :name="appearance.menuIcons?.[m.id]||m.icon||'grid'"/><small>{{m.name}}</small></div></div>
+ <div v-for="(m,i) in selected" :key="m.id" class="shortcut-item" :data-menu-id="m.id"><label v-if="/^\/(ledger|model-view)\//.test(m.path||'')||appearance.scanMenuIds?.includes(m.id)"><input type="checkbox" :checked="appearance.scanMenuIds?.includes(m.id)" @change="toggleScan(m.id,($event.target as HTMLInputElement).checked)"> 打开扫码新增表单</label><header><b>{{m.name}}</b><button type="button" :aria-label="m.name+'上移'" :disabled="i===0" @click="move(i,-1)">↑</button><button type="button" :aria-label="m.name+'下移'" :disabled="i===selected.length-1" @click="move(i,1)">↓</button></header><template v-if="['centers','services'].includes(appearance.appsLayout)"><label class="cw-field"><span>电脑显示名称</span><input :value="appearance.menuTitles?.[m.id]||''" maxlength="24" :placeholder="m.name" @input="(appearance.menuTitles??={})[m.id]=($event.target as HTMLInputElement).value"></label><label class="cw-field"><span>入口说明</span><input :value="appearance.menuCaptions?.[m.id]||''" maxlength="60" @input="(appearance.menuCaptions??={})[m.id]=($event.target as HTMLInputElement).value"></label></template><label class="cw-field"><span>手机短名称（选填）</span><input :value="appearance.mobileMenuLabels?.[m.id]||''" :aria-label="m.name+'手机短名称'" :placeholder="m.name" maxlength="16" @input="mobileLabel(m.id,($event.target as HTMLInputElement).value)"><small>建议 2–5 个字；留空使用完整菜单名，电脑端保持原名。</small></label><IconPicker :model-value="appearance.menuIcons?.[m.id]||m.icon||'grid'" save-hint="发布当前门户后生效" @select="icon(m.id,$event)"/><button v-if="appearance.menuIcons?.[m.id]" type="button" class="cw-link" @click="reset(m.id)">恢复菜单图标</button></div>
+</section></template>
+<style scoped>.shortcut-properties{margin-top:18px}.shortcut-item{border-top:1px solid #e6edf7;padding:12px 0}.shortcut-item header{display:flex;align-items:center;gap:5px;margin-bottom:8px}.shortcut-item b{flex:1;font-weight:500}.shortcut-item header button{border:1px solid #dce5f1;border-radius:4px;background:#fff;color:#597596;cursor:pointer}.shortcut-item button:disabled{opacity:.35}.shortcut-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#f5f8fe;padding:12px;border-radius:8px;margin-bottom:15px}.shortcut-preview.strip{display:flex;overflow:auto}.shortcut-preview>div{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:60px;color:#5c85cd}.shortcut-preview small{font-size:10px;max-width:70px;text-align:center}.shortcut-preview svg{width:22px;height:22px}</style>

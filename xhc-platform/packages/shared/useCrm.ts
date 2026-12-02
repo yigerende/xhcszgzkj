@@ -1,0 +1,53 @@
+import {openExport} from './export-center'
+import {ref,computed,watch,onBeforeUnmount} from 'vue'
+import {useRoute,useRouter,onBeforeRouteLeave,onBeforeRouteUpdate} from 'vue-router'
+import {setWorkspaceCaption} from './workspace-page'
+import {useUnsavedChanges} from './useUnsavedChanges'
+import {useMobileListState} from './mobile-list-state'
+import {api,download} from './api'
+import {useAuth} from './auth'
+import {usePagedList} from './usePagedList'
+import {crmNames,crmPost,crmLocked,type CrmObject,type CrmRecord} from './crm-api'
+
+export function useCrm(confirm:(text:string)=>Promise<boolean>,notify:(text:string)=>void){
+ const auth=useAuth(),route=useRoute(),router=useRouter(),catalog=ref<CrmObject[]>([]),error=ref(''),busy=ref(false),detailError=ref('')
+ const section=computed(()=>String(route.params.section||'overview')),kind=computed(()=>section.value==='pool'?'customers':section.value),isSummary=computed(()=>['overview','analytics'].includes(section.value))
+ const meta=computed(()=>catalog.value.find(c=>c.key===kind.value)),name=computed(()=>crmNames[section.value]||'客户管理')
+ const level=ref(''),stats=ref<any>(null),q=ref(''),status=ref(''),tab=ref('all'),archived=ref(false),summary=ref<any>({counts:[],stages:[],amounts:[]})
+ const list=usePagedList<CrmRecord>(()=>crmNames[section.value]&&!isSummary.value?'/crm/records/'+kind.value:'',()=>({q:q.value,status:status.value,level:level.value,tab:section.value==='pool'?'pool':tab.value,archived:String(archived.value)}))
+ const detailLoading=ref(false),relatedActive=ref(false),opened=ref(false),editing=ref(false),record=ref<CrmRecord|null>(null),form=ref<any>({name:'',customerId:null,securityLevel:0,data:{}}),requestId=ref(''),uploading=ref(false)
+ const baseline=ref('')
+ const dirty=computed(()=>opened.value&&editing.value&&!detailLoading.value&&JSON.stringify(form.value)!==baseline.value)
+ const {leave}=useUnsavedChanges(()=>dirty.value,confirm)
+ const listState=useMobileListState(true,()=>({q:q.value,status:status.value,level:level.value,tab:tab.value,archived:archived.value,page:list.page.value,pageSize:list.pageSize.value}),s=>list.restore(()=>{q.value=s.q||'';status.value=s.status||'';level.value=s.level||'';tab.value=s.tab||'all';archived.value=!!s.archived;list.page.value=s.page||1;list.pageSize.value=s.pageSize||10}))
+ onBeforeRouteLeave(()=>listState.save())
+ onBeforeRouteUpdate((to,from)=>{if(to.path!==from.path)listState.save()})
+ watch(list.busy,b=>{if(!b&&!opened.value)void listState.restore()})
+ const relatedKind=ref('contacts'),relatedQ=ref('')
+ const related=usePagedList<CrmRecord>(()=>relatedActive.value&&opened.value&&!editing.value&&record.value?.kind==='customers'&&relatedKind.value&&!record.value.poolRestricted?'/crm/records/'+relatedKind.value:'',()=>({customerId:record.value?.id||'',q:relatedQ.value}))
+ let detailSeq=0,refreshSeq=0
+ let detailController:AbortController|undefined,refreshController:AbortController|undefined
+ const can=(action:string)=>!!meta.value?.actions.includes(action)
+ async function refresh(reloadList:boolean|Event=true){const n=++refreshSeq,currentKind=kind.value,currentSection=section.value;refreshController?.abort();refreshController=new AbortController();const signal=refreshController.signal;error.value='';try{const catalogue=api<CrmObject[]>('/crm/catalog',{signal}).then(value=>{if(n===refreshSeq)catalog.value=value});const extra=isSummary.value?api('/crm/summary',{signal}).then(value=>{if(n===refreshSeq)summary.value=value}):currentKind==='customers'?api('/crm/records/customers/stats?pool='+String(currentSection==='pool'),{signal}).then(value=>{if(n===refreshSeq)stats.value=value}):Promise.resolve();const results=await Promise.allSettled([catalogue,extra,...(reloadList&&!isSummary.value?[list.load()]:[])]);if(n!==refreshSeq)return;for(const result of results)if(result.status==='rejected')throw result.reason;if(route.query.record&&meta.value)await view({id:String(route.query.record),kind:currentKind} as CrmRecord)}catch(e){if(n===refreshSeq)error.value=(e as Error).message}}
+ watch(()=>[section.value,route.query.record,route.query.tab],(next,prev)=>{opened.value=false;detailSeq++;detailController?.abort();detailLoading.value=false;busy.value=false;relatedActive.value=false;catalog.value=[];summary.value={counts:[],stages:[],amounts:[]};stats.value=null;if(!prev||next[0]!==prev[0]){q.value='';status.value='';level.value='';tab.value='all';archived.value=false;listState.activate()}if(route.query.tab)tab.value=['all','mine','shared','overdue','due','unfollowed','incomplete','myFollowDue','myCollectionDue'].includes(String(route.query.tab))?String(route.query.tab):'all';void refresh(false)},{immediate:true})
+ function fresh(){const data:Record<string,any>={};for(const f of meta.value?.fields||[])if(!f.readOnly){if(f.type==='files'||f.type==='items')data[f.key]=[];else if(f.key==='currency')data[f.key]='CNY';else if(f.key==='level'&&kind.value==='customers')data[f.key]='B 重点客户'}return data}
+ function create(){listState.save();detailSeq++;detailController?.abort();detailLoading.value=false;busy.value=false;relatedActive.value=false;record.value=null;form.value={name:'',customerId:null,securityLevel:0,data:fresh()};requestId.value=crypto.randomUUID();detailError.value='';baseline.value=JSON.stringify(form.value);editing.value=true;opened.value=true}
+ function openRecord(row:CrmRecord){return router.push({path:route.path,query:{...route.query,record:row.id}})}
+ async function view(row:CrmRecord,edit=false){if(!opened.value)listState.save();const n=++detailSeq;detailController?.abort();detailController=new AbortController();detailError.value='';busy.value=true;detailLoading.value=true;relatedActive.value=false;record.value=null;form.value={name:'',customerId:null,securityLevel:0,data:{}};editing.value=edit;opened.value=true;try{const r=await api<CrmRecord>('/crm/records/'+row.kind+'/'+row.id,{signal:detailController.signal});if(n!==detailSeq)return;record.value=r;if(route.query.record===r.id)setWorkspaceCaption(auth.user?.username,route,r.name);form.value={name:r.name,customerId:r.customer_id,securityLevel:r.security_level,data:JSON.parse(JSON.stringify(r.data))};baseline.value=JSON.stringify(form.value);requestId.value=crypto.randomUUID();relatedKind.value=catalog.value.find(c=>c.customerRequired&&c.key!=='customers')?.key||''}catch(e){if(n===detailSeq){detailError.value=(e as Error).message;editing.value=false}}finally{if(n===detailSeq){busy.value=false;detailLoading.value=false}}}
+ async function save(){if(busy.value||uploading.value)return;busy.value=true;detailError.value='';try{const data=Object.fromEntries(Object.entries(form.value.data).filter(([k])=>!meta.value?.fields.find(f=>f.key===k)?.readOnly));const r=await api<CrmRecord>('/crm/records/'+kind.value+(record.value?'/'+record.value.id:''),{method:record.value?'PUT':'POST',body:JSON.stringify({...form.value,data,requestId:requestId.value,version:record.value?.version})});record.value=r;form.value={name:r.name,customerId:r.customer_id,securityLevel:r.security_level,data:JSON.parse(JSON.stringify(r.data))};editing.value=false;notify('已保存');await list.load();if(kind.value==='customers')stats.value=await api('/crm/records/customers/stats')}catch(e){detailError.value=(e as Error).message}finally{busy.value=false}}
+ async function close(){
+  if(route.query.record){
+   const result=await router.push({path:route.path,query:{...route.query,record:undefined}})
+   if(result)return false
+  }else if(!await leave())return false
+  opened.value=false;detailSeq++;detailController?.abort();if(detailLoading.value)busy.value=false;detailLoading.value=false;listState.prepareReturn();void listState.restore();return true}
+ async function command(action:string,extra:Record<string,any>={}){if(!record.value||busy.value)return;busy.value=true;detailError.value='';const r=record.value;try{let path='records/'+r.kind+'/'+r.id+'/'+action;if(['claim','ownership'].includes(action))path='customers/'+r.id+'/'+action;if(action==='convert')path='leads/'+r.id+'/convert';if(action==='version')path='quotes/'+r.id+'/version';const result=await crmPost(path,{version:r.version,requestId:crypto.randomUUID(),...extra});notify('操作已完成');await list.load();if(['ownership','archive','convert'].includes(action))opened.value=false;else {const id=result.id||r.id;record.value=await api('/crm/records/'+r.kind+'/'+id);form.value={...form.value,data:JSON.parse(JSON.stringify(record.value!.data))}}}catch(e){detailError.value=(e as Error).message}finally{busy.value=false}}
+ async function archive(){if(await confirm('归档后将保留业务历史，关联业务未处理时系统会阻止归档。是否继续？'))await command('archive')}
+ function exportPage(){openExport(name.value,{source:'CRM',id:kind.value,q:q.value,status:status.value,level:level.value,archived:archived.value,tab:section.value==='pool'?'pool':tab.value,page:list.page.value,pageSize:list.pageSize.value})}
+ async function generate(target:string){if(!record.value||busy.value||!await confirm('根据当前已确认业务生成'+crmNames[target]+'草稿，是否继续？'))return;busy.value=true;detailError.value='';try{const r=await crmPost('records/'+record.value.kind+'/'+record.value.id+'/generate/'+target,{version:record.value.version,requestId:crypto.randomUUID()});opened.value=false;await router.push('/crm/'+target+'?record='+r.id);notify('已生成业务草稿，请核对后提交')}catch(e){detailError.value=(e as Error).message}finally{busy.value=false}}
+ async function cancelApproval(){if(!record.value)return;const approval=record.value.approvals?.[0];if(!approval)return;if(!await confirm('终止退回申请后可修改 CRM 单据并重新提交新的审批快照。是否继续？'))return;busy.value=true;detailError.value='';try{const run=await api('/flows/runs/'+approval.run_id);await api('/flows/runs/'+approval.run_id+'/cancel-returned',{method:'POST',body:JSON.stringify({version:run.version,recordVersion:run.recordVersion,reason:'申请人终止退回单据，返回 CRM 修改'})});record.value=await api('/crm/records/'+record.value.kind+'/'+record.value.id);await list.load();notify('已终止退回审批，可重新修改提交')}catch(e){detailError.value=(e as Error).message}finally{busy.value=false}}
+ const relatedObjects=computed(()=>catalog.value.filter(c=>c.customerRequired||c.key==='leads'))
+ const editable=computed(()=>record.value?.canEdit&&can('edit')&&!crmLocked(record.value))
+ onBeforeUnmount(()=>{detailSeq++;refreshSeq++;detailController?.abort();refreshController?.abort()})
+ return {detailLoading,relatedActive,level,stats,auth,catalog,error,busy,detailError,section,kind,isSummary,meta,name,q,status,tab,archived,summary,list,opened,editing,record,form,uploading,relatedKind,relatedQ,related,relatedObjects,editable,can,refresh,create,openRecord,view,save,close,command,archive,exportPage,cancelApproval,generate}
+}

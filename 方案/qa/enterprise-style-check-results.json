@@ -1,0 +1,162 @@
+[
+  {
+    "name": "employee header has no administration menu",
+    "passed": true
+  },
+  {
+    "name": "employee portal default sales identity",
+    "passed": true
+  },
+  {
+    "name": "executive has a distinct portal",
+    "passed": true
+  },
+  {
+    "name": "research has a distinct portal",
+    "passed": true
+  },
+  {
+    "name": "employee has a distinct portal",
+    "passed": true
+  },
+  {
+    "name": "front route workflows",
+    "passed": true
+  },
+  {
+    "name": "front route applications",
+    "passed": true
+  },
+  {
+    "name": "front route knowledge",
+    "passed": true
+  },
+  {
+    "name": "front route assistant",
+    "passed": true
+  },
+  {
+    "name": "front route crm",
+    "passed": true
+  },
+  {
+    "name": "front route projects",
+    "passed": true
+  },
+  {
+    "name": "front route analytics",
+    "passed": true
+  },
+  {
+    "name": "independent administration shell",
+    "passed": true
+  },
+  {
+    "name": "portal preview is shown",
+    "passed": true
+  },
+  {
+    "name": "regular dialog width restored after preview",
+    "passed": true
+  },
+  {
+    "name": "draft does not overwrite published portal",
+    "passed": true
+  },
+  {
+    "name": "published configuration visible across separate HTML entries",
+    "passed": true
+  },
+  {
+    "name": "other employee template unaffected",
+    "passed": true
+  },
+  {
+    "name": "admin route organization",
+    "passed": true
+  },
+  {
+    "name": "admin route permissions",
+    "passed": true
+  },
+  {
+    "name": "admin route flow-list",
+    "passed": true
+  },
+  {
+    "name": "admin route designer",
+    "passed": true
+  },
+  {
+    "name": "admin route model-list",
+    "passed": true
+  },
+  {
+    "name": "admin route modeler",
+    "passed": true
+  },
+  {
+    "name": "admin route navigation",
+    "passed": true
+  },
+  {
+    "name": "admin route integration",
+    "passed": true
+  },
+  {
+    "name": "admin route auditpage",
+    "passed": true
+  },
+  {
+    "name": "admin route settings",
+    "passed": true
+  },
+  {
+    "name": "portal dashboard viewport 1440",
+    "passed": true
+  },
+  {
+    "name": "portal dashboard viewport 900",
+    "passed": true
+  },
+  {
+    "name": "portal dashboard viewport 390",
+    "passed": true
+  },
+  {
+    "name": "portal workflows viewport 1440",
+    "passed": true
+  },
+  {
+    "name": "portal workflows viewport 900",
+    "passed": true
+  },
+  {
+    "name": "portal workflows viewport 390",
+    "passed": true
+  },
+  {
+    "name": "admin portals viewport 1440",
+    "passed": true
+  },
+  {
+    "name": "admin portals viewport 900",
+    "passed": true
+  },
+  {
+    "name": "admin portals viewport 390",
+    "passed": true
+  },
+  {
+    "name": "admin organization viewport 1440",
+    "passed": true
+  },
+  {
+    "name": "admin organization viewport 900",
+    "passed": true
+  },
+  {
+    "name": "admin organization viewport 390",
+    "passed": true
+  }
+]

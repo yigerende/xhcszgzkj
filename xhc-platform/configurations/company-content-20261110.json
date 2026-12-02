@@ -1,0 +1,396 @@
+{
+  "gap": 18,
+  "name": "公司门户",
+  "pages": [
+    {
+      "id": "main",
+      "title": "公司首页",
+      "scopeEnabled": false
+    }
+  ],
+  "theme": "blue",
+  "banner": {
+    "note": "电源方案 · 企业协作",
+    "title": "公司门户",
+    "motion": true,
+    "density": "slim",
+    "eyebrow": "XINHUACHAO · COMPANY WORKPLACE",
+    "visible": false,
+    "subtitle": "",
+    "textColor": "#ffffff",
+    "decoration": "circuit",
+    "showGreeting": false,
+    "backgroundEnd": "#3a77d1",
+    "backgroundStart": "#193d79"
+  },
+  "columns": 12,
+  "padding": 0,
+  "widgets": [
+    {
+      "id": "company_hero",
+      "mode": "",
+      "span": 8,
+      "tone": "card",
+      "type": "carousel",
+      "query": "",
+      "title": "企业影像",
+      "blocks": [],
+      "height": 420,
+      "pageId": "main",
+      "slides": [
+        {
+          "style": "blue",
+          "title": "以芯为源，驱动前行",
+          "menuId": "",
+          "eyebrow": "POWER SOLUTIONS",
+          "imageId": "7dac380e-d8be-4760-8d6a-79ae3848ba57",
+          "subtitle": "电源方案 · 芯片选型 · 应用支持"
+        },
+        {
+          "style": "blue",
+          "title": "连接多元电源应用",
+          "menuId": "",
+          "eyebrow": "POWER APPLICATIONS",
+          "imageId": "78273171-5d17-4813-a0e6-a7c918f82512",
+          "subtitle": "快充、照明与电源应用，从方案走向落地"
+        },
+        {
+          "style": "blue",
+          "title": "让研发协同更进一步",
+          "menuId": "",
+          "eyebrow": "RESEARCH & COLLABORATION",
+          "imageId": "bd9492bf-5d6c-497f-8787-fab0de06592b",
+          "subtitle": "连接需求、研发与验证，让每一次交付有据可循"
+        },
+        {
+          "style": "blue",
+          "title": "连接业务，协同向前",
+          "menuId": "",
+          "eyebrow": "CONNECTED WORKPLACE",
+          "imageId": "f236b9d4-c785-450c-8344-d109fe3a3e8a",
+          "subtitle": "让客户、研发与供应链，在同一工作空间紧密协作"
+        }
+      ],
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "autoplay": true,
+      "interval": 7,
+      "sourceId": "",
+      "showHeader": false,
+      "mobileOrder": 1,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "services",
+      "mode": "",
+      "span": 4,
+      "tone": "card",
+      "type": "apps",
+      "query": "",
+      "title": "快捷操作",
+      "blocks": [],
+      "height": 420,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [
+        "menu:workflow:start",
+        "menu:workflow:tasks",
+        "menu:home:documents",
+        "menu:home:calendar",
+        "menu:custom:b046767cb9ac42709efed3d7e8fe2ee3",
+        "menu:custom:0ea5054edf9f480fb7ca55bc5959b175",
+        "menu:custom:ee5dbf93b9a9458984a4ef2eb97f6337",
+        "menu:custom:5478f09d650545ee8d7a380a52a90e72"
+      ],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "icon": "grid",
+        "accent": "#3567bd",
+        "caption": "常用服务 · 一键直达",
+        "density": "compact",
+        "emphasis": "standard",
+        "menuIcons": {
+          "menu:custom:0ea5054edf9f480fb7ca55bc5959b175": "receipt",
+          "menu:custom:5478f09d650545ee8d7a380a52a90e72": "graduation",
+          "menu:custom:b046767cb9ac42709efed3d7e8fe2ee3": "calendar",
+          "menu:custom:ee5dbf93b9a9458984a4ef2eb97f6337": "wallet"
+        },
+        "appsLayout": "panel",
+        "appsColumns": 4,
+        "shortcutOrder": "selected",
+        "mobileMenuLimit": 4
+      },
+      "showHeader": true,
+      "mobileOrder": 0,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "company_news",
+      "mode": "",
+      "span": 6,
+      "tone": "card",
+      "type": "notices",
+      "query": "",
+      "title": "公司新闻",
+      "blocks": [],
+      "height": 300,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "57dba528-a940-4597-ade6-75dbfbc37ca5",
+      "appearance": {
+        "icon": "file",
+        "accent": "#3567bd",
+        "caption": "公司动态 · 团队风采",
+        "density": "compact",
+        "emphasis": "standard"
+      },
+      "showHeader": true,
+      "mobileOrder": 3,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "announcements",
+      "mode": "",
+      "span": 6,
+      "tone": "card",
+      "type": "notices",
+      "query": "",
+      "title": "公司公告",
+      "blocks": [],
+      "height": 300,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "98c21633-b2f7-4f5b-b140-26e542c50aaa",
+      "appearance": {
+        "icon": "bell",
+        "accent": "#3567bd",
+        "caption": "重要通知 · 制度发布",
+        "density": "compact",
+        "emphasis": "standard"
+      },
+      "showHeader": true,
+      "mobileOrder": 2,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "company_journey",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "timeline",
+      "query": "",
+      "title": "发展历程",
+      "blocks": [],
+      "height": 340,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "accent": "#3567bd",
+        "caption": "记录芯华超的每一步成长"
+      },
+      "milestones": [
+        {
+          "date": "2023",
+          "title": "战略合作",
+          "description": "与华源、芯潭微达成战略合作"
+        },
+        {
+          "date": "2022",
+          "title": "成立浙江芯车新能源技术有限公司",
+          "description": ""
+        },
+        {
+          "date": "2021",
+          "title": "公司与区域布局拓展",
+          "description": "成立广东芯美利（东莞）\n成立芯华超广州、潮州分公司"
+        },
+        {
+          "date": "2020",
+          "title": "成立芯华超汕头、中山分公司",
+          "description": ""
+        },
+        {
+          "date": "2018",
+          "title": "战略合作",
+          "description": "与晶源微、富满、德普建立战略合作"
+        },
+        {
+          "date": "2016",
+          "title": "成立中稀源实业（深圳）有限公司",
+          "description": ""
+        },
+        {
+          "date": "2014",
+          "title": "战略合作",
+          "description": "与东科、士兰微建立战略合作"
+        },
+        {
+          "date": "2012",
+          "title": "公司成立",
+          "description": ""
+        }
+      ],
+      "showHeader": true,
+      "mobileOrder": 8,
+      "mobileVisible": true,
+      "timelineStyle": "story",
+      "desktopVisible": true
+    },
+    {
+      "id": "company_policies",
+      "mode": "",
+      "span": 4,
+      "tone": "card",
+      "type": "notices",
+      "query": "",
+      "title": "制度与办事指南",
+      "blocks": [],
+      "height": 300,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "f5eb250c-b556-4709-82a3-aa16f9cc5a86",
+      "appearance": {
+        "icon": "file",
+        "accent": "#3567bd",
+        "caption": "规章制度 · 办事指引",
+        "density": "compact",
+        "emphasis": "standard"
+      },
+      "showHeader": true,
+      "mobileOrder": 6,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "company_activities",
+      "mode": "",
+      "span": 4,
+      "tone": "card",
+      "type": "notices",
+      "query": "",
+      "title": "员工活动",
+      "blocks": [],
+      "height": 300,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "69a7a040-56cf-49eb-bb35-e7dd211b6b25",
+      "appearance": {
+        "icon": "calendar",
+        "accent": "#3567bd",
+        "caption": "企业活动 · 文化交流",
+        "density": "compact",
+        "emphasis": "standard"
+      },
+      "showHeader": true,
+      "mobileOrder": 5,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "learning",
+      "mode": "",
+      "span": 4,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "学习与成长",
+      "blocks": [],
+      "height": 300,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "hr_course",
+      "appearance": {
+        "icon": "graduation",
+        "accent": "#3567bd",
+        "caption": "培训课程与学习资料",
+        "density": "compact",
+        "emphasis": "standard"
+      },
+      "showHeader": true,
+      "mobileOrder": 7,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "company_resources",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "links",
+      "query": "",
+      "title": "企业资源",
+      "blocks": [],
+      "height": 180,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [
+        "menu:custom:1c4c36fbeba24562909383b4723745a5",
+        "menu:home:documents",
+        "menu:knowledge:library",
+        "menu:custom:dd18d09bd55d4cfeb2170d48e60fd128"
+      ],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "icon": "grid",
+        "accent": "#3567bd",
+        "caption": "找同事 · 查文档 · 学知识 · 办服务",
+        "density": "compact",
+        "emphasis": "standard"
+      },
+      "showHeader": true,
+      "mobileOrder": 4,
+      "mobileVisible": true,
+      "desktopVisible": true
+    }
+  ],
+  "audience": [
+    {
+      "id": "*",
+      "type": "ALL",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    }
+  ],
+  "maxWidth": 1600,
+  "priority": 0,
+  "dashboard": {
+    "enabled": false,
+    "defaultPeriod": "year"
+  },
+  "isDefault": true,
+  "autoAssign": true,
+  "background": "#f4f6fa",
+  "navigation": {
+    "icon": "monitor",
+    "featured": true,
+    "placement": "sidebar",
+    "sortOrder": 1,
+    "standalone": true,
+    "description": "公司资讯、企业历程与公共服务",
+    "showEntries": false
+  },
+  "layoutStyle": "workplace",
+  "contentStyle": "focus",
+  "mobileLayout": "company"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "finance",
+  "name": "财务管理",
+  "description": "核算、发放与对账，及时完成财务事项。",
+  "icon": "layers",
+  "menuId": "menu:custom:aaf21a6427174383b755867f915a6f84",
+  "portalId": "39131bd5-1c39-42ef-a62c-2ab6f4773279",
+  "mode": "WORKBENCH",
+  "targetMenuId": null,
+  "enabled": true,
+  "sortOrder": 70,
+  "version": 1
+}

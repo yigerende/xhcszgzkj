@@ -1,0 +1,4939 @@
+{
+  "version": 1,
+  "application": "人事全生命周期配置套件",
+  "models": [
+    {
+      "id": "hr_private_profile",
+      "name": "个人资料",
+      "group": "员工档案",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "legal_name",
+            "label": "证件姓名",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "birth_date",
+            "label": "出生日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "identity_type",
+            "label": "证件类型",
+            "type": "select",
+            "required": false,
+            "width": 1,
+            "options": [
+              "居民身份证",
+              "护照",
+              "其他"
+            ]
+          },
+          {
+            "key": "identity_no",
+            "label": "证件号码",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "personal_phone",
+            "label": "私人电话",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "personal_email",
+            "label": "私人邮箱",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "address",
+            "label": "联系地址",
+            "type": "text",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "emergency_name",
+            "label": "紧急联系人",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "emergency_relation",
+            "label": "联系人关系",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "emergency_phone",
+            "label": "紧急联系电话",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "education",
+            "label": "最高学历",
+            "type": "select",
+            "required": false,
+            "width": 1,
+            "options": [
+              "高中及以下",
+              "大专",
+              "本科",
+              "硕士",
+              "博士",
+              "其他"
+            ]
+          },
+          {
+            "key": "school",
+            "label": "毕业院校",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "major",
+            "label": "专业",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "graduation",
+            "label": "毕业日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "note",
+            "label": "说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "legal_name",
+              "width": 160
+            },
+            {
+              "field": "education",
+              "width": 160
+            },
+            {
+              "field": "school",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "identity_type",
+            "education"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "person",
+            "fields": [
+              "person"
+            ],
+            "message": "相同业务标识不能重复登记"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 员工档案",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "legal_name",
+            "education",
+            "school"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "个人资料",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "legal_name",
+                "education",
+                "school"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "legal_name",
+                "education",
+                "school"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增个人资料"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true,
+      "employeeCreate": false,
+      "icon": "addressBook"
+    },
+    {
+      "id": "hr_education",
+      "name": "教育与工作经历",
+      "group": "员工档案",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "经历类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "教育经历",
+              "工作经历"
+            ]
+          },
+          {
+            "key": "organization",
+            "label": "学校 / 工作单位",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "role",
+            "label": "专业 / 任职岗位",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "start",
+            "label": "开始日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "end",
+            "label": "结束日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "description",
+            "label": "经历说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "kind",
+              "width": 160
+            },
+            {
+              "field": "organization",
+              "width": 160
+            },
+            {
+              "field": "role",
+              "width": 160
+            },
+            {
+              "field": "start",
+              "width": 160
+            },
+            {
+              "field": "end",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "DATE_ORDER",
+            "start": "start",
+            "end": "end",
+            "message": "结束日期不能早于开始日期"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 员工档案",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "kind",
+            "organization",
+            "role",
+            "start",
+            "end"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "教育与工作经历",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "kind",
+                "organization",
+                "role",
+                "start",
+                "end"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "kind",
+                "organization",
+                "role",
+                "start",
+                "end"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增教育与工作经历"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true,
+      "employeeCreate": false,
+      "icon": "users"
+    },
+    {
+      "id": "hr_certificate",
+      "name": "资格证书",
+      "group": "员工档案",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "name",
+            "label": "证书名称",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "number",
+            "label": "证书编号",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "issuer",
+            "label": "颁发机构",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "issued",
+            "label": "获得日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "expires",
+            "label": "有效期至",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "证书状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "有效",
+              "待复核",
+              "过期",
+              "撤销"
+            ]
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "note",
+            "label": "说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "name",
+              "width": 160
+            },
+            {
+              "field": "issuer",
+              "width": 160
+            },
+            {
+              "field": "expires",
+              "width": 160
+            },
+            {
+              "field": "status",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [],
+        "workspace": {
+          "eyebrow": "人事管理 / 员工档案",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "name",
+            "issuer",
+            "expires",
+            "status"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "资格证书",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "name",
+                "issuer",
+                "expires",
+                "status"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "name",
+                "issuer",
+                "expires",
+                "status"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增资格证书"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true,
+      "employeeCreate": false,
+      "icon": "shield"
+    },
+    {
+      "id": "hr_profile_change",
+      "name": "个人资料变更",
+      "group": "员工服务",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "profile",
+            "label": "关联个人资料",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_private_profile"
+            }
+          },
+          {
+            "key": "effective_date",
+            "label": "生效日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "personal_phone",
+            "label": "新私人电话",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "personal_email",
+            "label": "新私人邮箱",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "address",
+            "label": "新联系地址",
+            "type": "text",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "emergency_name",
+            "label": "新紧急联系人",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "emergency_relation",
+            "label": "新联系人关系",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "emergency_phone",
+            "label": "新紧急联系电话",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "reason",
+            "label": "变更原因",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "effective_date",
+              "width": 160
+            },
+            {
+              "field": "reason",
+              "width": 160
+            }
+          ],
+          "filters": [],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:hr_delegate:execute",
+            "message": "只能为本人办理，人事可经授权代办"
+          },
+          {
+            "type": "REFERENCE_MATCH",
+            "reference": "profile",
+            "source": "person",
+            "target": "person",
+            "message": "变更员工必须与档案人员一致"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 员工服务",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "effective_date",
+            "reason"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "个人资料变更",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "effective_date",
+                "reason"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "effective_date",
+                "reason"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增个人资料变更",
+          "workflowId": "hr_profile_change_approval"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true,
+      "employeeCreate": true,
+      "icon": "users"
+    },
+    {
+      "id": "hr_reward_request",
+      "name": "奖惩申请",
+      "group": "员工关系",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "奖惩类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "表彰",
+              "奖励",
+              "提醒整改",
+              "纪律处分"
+            ]
+          },
+          {
+            "key": "event_date",
+            "label": "事项日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "reason",
+            "label": "事实与依据",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "decision",
+            "label": "处理意见",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "amount",
+            "label": "关联金额",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "policy",
+            "label": "制度依据",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "appeal_until",
+            "label": "申诉截至日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "kind",
+              "width": 160
+            },
+            {
+              "field": "event_date",
+              "width": 160
+            },
+            {
+              "field": "policy",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [],
+        "workspace": {
+          "eyebrow": "人事管理 / 员工关系",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "kind",
+            "event_date",
+            "policy"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "奖惩申请",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "kind",
+                "event_date",
+                "policy"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "kind",
+                "event_date",
+                "policy"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增奖惩申请",
+          "workflowId": "hr_reward_request_approval"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true,
+      "employeeCreate": false,
+      "icon": "users"
+    },
+    {
+      "id": "hr_reward_record",
+      "name": "奖惩记录",
+      "group": "员工关系",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "奖惩类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "表彰",
+              "奖励",
+              "提醒整改",
+              "纪律处分"
+            ]
+          },
+          {
+            "key": "event_date",
+            "label": "事项日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "reason",
+            "label": "事实与依据",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "decision",
+            "label": "处理意见",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "amount",
+            "label": "关联金额",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "policy",
+            "label": "制度依据",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "appeal_until",
+            "label": "申诉截至日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "source",
+            "label": "来源申请",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_reward_request"
+            }
+          },
+          {
+            "key": "confirmed",
+            "label": "确认状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "已确认"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "kind",
+              "width": 160
+            },
+            {
+              "field": "event_date",
+              "width": 160
+            },
+            {
+              "field": "policy",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "CREATION_ACTION",
+            "actions": [
+              "hr_reward_confirm"
+            ],
+            "hookOnly": true,
+            "message": "由审批通过后生成，不允许直接新增"
+          },
+          {
+            "type": "UNIQUE",
+            "id": "source",
+            "fields": [
+              "source"
+            ],
+            "message": "相同业务标识不能重复登记"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "confirmed",
+            "values": [
+              "已确认"
+            ],
+            "except": [],
+            "message": "审批结果不可直接改写，应通过新的更正单据留痕"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 员工关系",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "kind",
+            "event_date",
+            "policy"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "奖惩记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "kind",
+                "event_date",
+                "policy"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "kind",
+                "event_date",
+                "policy"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增奖惩记录",
+          "sourceNotice": "由审批通过的申请生成，保留来源单据与历史记录。奖惩金额不自动扣发工资，资产交接不等于财务资产折旧。"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true,
+      "employeeCreate": false,
+      "icon": "users"
+    },
+    {
+      "id": "hr_asset_request",
+      "name": "资产领用与交接申请",
+      "group": "员工服务",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "asset_no",
+            "label": "资产编号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "asset_name",
+            "label": "资产名称",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "办理类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "领用",
+              "归还",
+              "交接",
+              "报修",
+              "报失"
+            ]
+          },
+          {
+            "key": "quantity",
+            "label": "数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "date",
+            "label": "交接日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "custodian",
+            "label": "资产管理员",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "condition",
+            "label": "资产情况",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "asset_no",
+              "width": 160
+            },
+            {
+              "field": "asset_name",
+              "width": 160
+            },
+            {
+              "field": "kind",
+              "width": 160
+            },
+            {
+              "field": "quantity",
+              "width": 160
+            },
+            {
+              "field": "date",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:hr_delegate:execute",
+            "message": "只能为本人办理，人事可经授权代办"
+          },
+          {
+            "type": "RANGE",
+            "field": "quantity",
+            "min": 1,
+            "max": 100000,
+            "message": "数量应大于零"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 员工服务",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "asset_no",
+            "asset_name",
+            "kind",
+            "quantity",
+            "date"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "资产领用与交接申请",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "asset_no",
+                "asset_name",
+                "kind",
+                "quantity",
+                "date"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "asset_no",
+                "asset_name",
+                "kind",
+                "quantity",
+                "date"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增资产领用与交接申请",
+          "workflowId": "hr_asset_request_approval"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true,
+      "employeeCreate": true,
+      "icon": "briefcase"
+    },
+    {
+      "id": "hr_asset_record",
+      "name": "员工资产记录",
+      "group": "员工关系",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "asset_no",
+            "label": "资产编号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "asset_name",
+            "label": "资产名称",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "办理类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "领用",
+              "归还",
+              "交接",
+              "报修",
+              "报失"
+            ]
+          },
+          {
+            "key": "quantity",
+            "label": "数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "date",
+            "label": "交接日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "custodian",
+            "label": "资产管理员",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "condition",
+            "label": "资产情况",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "source",
+            "label": "来源申请",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_asset_request"
+            }
+          },
+          {
+            "key": "confirmed",
+            "label": "确认状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "已确认"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "asset_no",
+              "width": 160
+            },
+            {
+              "field": "asset_name",
+              "width": 160
+            },
+            {
+              "field": "kind",
+              "width": 160
+            },
+            {
+              "field": "quantity",
+              "width": 160
+            },
+            {
+              "field": "date",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "CREATION_ACTION",
+            "actions": [
+              "hr_asset_confirm"
+            ],
+            "hookOnly": true,
+            "message": "由审批通过后生成，不允许直接新增"
+          },
+          {
+            "type": "UNIQUE",
+            "id": "source",
+            "fields": [
+              "source"
+            ],
+            "message": "相同业务标识不能重复登记"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "confirmed",
+            "values": [
+              "已确认"
+            ],
+            "except": [],
+            "message": "审批结果不可直接改写，应通过新的更正单据留痕"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 员工关系",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "asset_no",
+            "asset_name",
+            "kind",
+            "quantity",
+            "date"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "员工资产记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "asset_no",
+                "asset_name",
+                "kind",
+                "quantity",
+                "date"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "asset_no",
+                "asset_name",
+                "kind",
+                "quantity",
+                "date"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增员工资产记录",
+          "sourceNotice": "由审批通过的申请生成，保留来源单据与历史记录。奖惩金额不自动扣发工资，资产交接不等于财务资产折旧。"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true,
+      "employeeCreate": false,
+      "icon": "briefcase"
+    },
+    {
+      "id": "hr_recruit_request",
+      "name": "招聘需求",
+      "group": "招聘管理",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "需求负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "用人部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "position",
+            "label": "招聘岗位",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "headcount",
+            "label": "需求人数",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "budget",
+            "label": "月薪预算",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "expected_date",
+            "label": "期望到岗日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "需求性质",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "新增编制",
+              "离职补员",
+              "实习生",
+              "项目用工"
+            ]
+          },
+          {
+            "key": "requirements",
+            "label": "岗位要求",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "reason",
+            "label": "需求理由",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "department",
+              "width": 160
+            },
+            {
+              "field": "position",
+              "width": 160
+            },
+            {
+              "field": "headcount",
+              "width": 160
+            },
+            {
+              "field": "expected_date",
+              "width": 160
+            },
+            {
+              "field": "person",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "RANGE",
+            "field": "headcount",
+            "min": 1,
+            "max": 1000,
+            "message": "招聘人数须为正数"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 招聘管理",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "department",
+            "position",
+            "headcount",
+            "expected_date",
+            "person"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "招聘需求",
+              "type": "LIST",
+              "columns": [
+                "department",
+                "position",
+                "headcount",
+                "expected_date",
+                "person"
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增招聘需求",
+          "workflowId": "hr_recruit_request_approval"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": false,
+      "employeeCreate": false,
+      "icon": "users"
+    },
+    {
+      "id": "hr_candidate",
+      "name": "候选人库",
+      "group": "招聘管理",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "name",
+            "label": "候选人姓名",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "phone",
+            "label": "联系电话",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "email",
+            "label": "联系邮箱",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "recruitment",
+            "label": "招聘需求",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_recruit_request"
+            }
+          },
+          {
+            "key": "position",
+            "label": "应聘岗位",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "channel",
+            "label": "招聘渠道",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "员工内推",
+              "招聘平台",
+              "校园招聘",
+              "猎头",
+              "主动投递",
+              "其他"
+            ]
+          },
+          {
+            "key": "stage",
+            "label": "招聘阶段",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待筛选",
+              "初试",
+              "复试",
+              "待录用",
+              "已录用",
+              "暂缓",
+              "不录用"
+            ]
+          },
+          {
+            "key": "recruiter",
+            "label": "招聘负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "last_contact",
+            "label": "最近沟通日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "consent",
+            "label": "资料处理依据",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "retain_until",
+            "label": "保留期限",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "resume",
+            "label": "简历附件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "note",
+            "label": "说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "name",
+              "width": 160
+            },
+            {
+              "field": "position",
+              "width": 160
+            },
+            {
+              "field": "channel",
+              "width": 160
+            },
+            {
+              "field": "stage",
+              "width": 160
+            },
+            {
+              "field": "recruiter",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "channel",
+            "stage"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [],
+        "workspace": {
+          "eyebrow": "人事管理 / 招聘管理",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "name",
+            "position",
+            "channel",
+            "stage",
+            "recruiter"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "候选人库",
+              "type": "LIST",
+              "columns": [
+                "name",
+                "position",
+                "channel",
+                "stage",
+                "recruiter"
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增候选人库"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": false,
+      "employeeCreate": false,
+      "icon": "users"
+    },
+    {
+      "id": "hr_interview",
+      "name": "面试安排与反馈",
+      "group": "招聘管理",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "candidate",
+            "label": "候选人",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_candidate"
+            }
+          },
+          {
+            "key": "interviewer",
+            "label": "面试官",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "round",
+            "label": "面试轮次",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "初试",
+              "专业复试",
+              "终试"
+            ]
+          },
+          {
+            "key": "scheduled",
+            "label": "面试时间",
+            "type": "datetime",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "mode",
+            "label": "面试方式",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "现场",
+              "视频",
+              "电话"
+            ]
+          },
+          {
+            "key": "location",
+            "label": "地点 / 会议说明",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "assessment",
+            "label": "能力与岗位匹配评价",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "conclusion",
+            "label": "面试意见",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待面试",
+              "建议录用",
+              "进一步沟通",
+              "建议不录用"
+            ]
+          },
+          {
+            "key": "note",
+            "label": "说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "candidate",
+              "width": 160
+            },
+            {
+              "field": "interviewer",
+              "width": 160
+            },
+            {
+              "field": "round",
+              "width": 160
+            },
+            {
+              "field": "scheduled",
+              "width": 160
+            },
+            {
+              "field": "conclusion",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "round",
+            "mode",
+            "conclusion"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [],
+        "workspace": {
+          "eyebrow": "人事管理 / 招聘管理",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "candidate",
+            "interviewer",
+            "round",
+            "scheduled",
+            "conclusion"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "面试安排与反馈",
+              "type": "LIST",
+              "columns": [
+                "candidate",
+                "interviewer",
+                "round",
+                "scheduled",
+                "conclusion"
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增面试安排与反馈"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": false,
+      "employeeCreate": false,
+      "icon": "users"
+    },
+    {
+      "id": "hr_offer",
+      "name": "录用审批",
+      "group": "招聘管理",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "candidate",
+            "label": "候选人",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_candidate"
+            }
+          },
+          {
+            "key": "department",
+            "label": "录用部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "position",
+            "label": "录用岗位",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "join_date",
+            "label": "预计入职日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "employment",
+            "label": "用工类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "正式",
+              "实习",
+              "劳务"
+            ]
+          },
+          {
+            "key": "probation_months",
+            "label": "试用月数",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "monthly_salary",
+            "label": "拟定月薪",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "basis",
+            "label": "录用与定薪依据",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "candidate",
+              "width": 160
+            },
+            {
+              "field": "department",
+              "width": 160
+            },
+            {
+              "field": "position",
+              "width": 160
+            },
+            {
+              "field": "join_date",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "employment"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [],
+        "workspace": {
+          "eyebrow": "人事管理 / 招聘管理",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "candidate",
+            "department",
+            "position",
+            "join_date"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "录用审批",
+              "type": "LIST",
+              "columns": [
+                "candidate",
+                "department",
+                "position",
+                "join_date"
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增录用审批",
+          "workflowId": "hr_offer_approval"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": false,
+      "employeeCreate": false,
+      "icon": "users"
+    },
+    {
+      "id": "hr_contract_change",
+      "name": "合同续签与变更",
+      "group": "员工关系",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "contract",
+            "label": "劳动合同",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_contract"
+            }
+          },
+          {
+            "key": "effective_date",
+            "label": "生效日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "办理类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "续签",
+              "合同变更",
+              "解除"
+            ]
+          },
+          {
+            "key": "start",
+            "label": "新生效日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "end",
+            "label": "新终止日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "变更后合同状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "已签订",
+              "已解除"
+            ]
+          },
+          {
+            "key": "reason",
+            "label": "办理原因",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "contract",
+              "width": 160
+            },
+            {
+              "field": "kind",
+              "width": 160
+            },
+            {
+              "field": "effective_date",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "kind",
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "REFERENCE_MATCH",
+            "reference": "contract",
+            "source": "person",
+            "target": "person",
+            "message": "合同与人员必须一致"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "start",
+            "end": "end",
+            "message": "终止日期不能早于生效日期"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 员工关系",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "contract",
+            "kind",
+            "effective_date"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "合同续签与变更",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "contract",
+                "kind",
+                "effective_date"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "contract",
+                "kind",
+                "effective_date"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增合同续签与变更",
+          "workflowId": "hr_contract_change_approval"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true,
+      "employeeCreate": false,
+      "icon": "users"
+    },
+    {
+      "id": "hr_benefit",
+      "name": "社保公积金与福利",
+      "group": "薪酬福利",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "适用期间",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "city",
+            "label": "参保城市",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "social_base",
+            "label": "社保缴费基数",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "fund_base",
+            "label": "公积金基数",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "social_self",
+            "label": "社保个人承担",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "social_company",
+            "label": "社保单位承担",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "fund_self",
+            "label": "公积金个人承担",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "fund_company",
+            "label": "公积金单位承担",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "benefits",
+            "label": "其他福利说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "basis",
+            "label": "政策依据与核对说明",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "period",
+              "width": 160
+            },
+            {
+              "field": "city",
+              "width": 160
+            },
+            {
+              "field": "social_base",
+              "width": 160
+            },
+            {
+              "field": "fund_base",
+              "width": 160
+            }
+          ],
+          "filters": [],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "person_period",
+            "fields": [
+              "person",
+              "period"
+            ],
+            "message": "相同业务标识不能重复登记"
+          },
+          {
+            "type": "FORMAT",
+            "field": "period",
+            "format": "PERIOD",
+            "message": "期间使用 YYYY-MM"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 薪酬福利",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "period",
+            "city",
+            "social_base",
+            "fund_base"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "社保公积金与福利",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "period",
+                "city",
+                "social_base",
+                "fund_base"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "period",
+                "city",
+                "social_base",
+                "fund_base"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增社保公积金与福利",
+          "workflowId": "hr_benefit_approval",
+          "sourceNotice": "按真实材料录入并审批核对。飞书考勤、外部社保与工资规则尚未实时连接，不把手工台账当作外部同步结果。"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true,
+      "employeeCreate": false,
+      "icon": "users"
+    },
+    {
+      "id": "hr_leave_balance",
+      "name": "假期余额核对",
+      "group": "考勤假期",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "year",
+            "label": "年度",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "假期类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "年假",
+              "调休",
+              "福利假"
+            ]
+          },
+          {
+            "key": "entitlement",
+            "label": "应享小时",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "carried",
+            "label": "结转小时",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "used",
+            "label": "已用小时",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "remaining",
+            "label": "可用小时",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "entitlement + carried - used",
+              "scale": 2
+            }
+          },
+          {
+            "key": "expires",
+            "label": "有效期至",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "basis",
+            "label": "核对依据",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "year",
+              "width": 160
+            },
+            {
+              "field": "kind",
+              "width": 160
+            },
+            {
+              "field": "entitlement",
+              "width": 160
+            },
+            {
+              "field": "used",
+              "width": 160
+            },
+            {
+              "field": "remaining",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "person_year_kind",
+            "fields": [
+              "person",
+              "year",
+              "kind"
+            ],
+            "message": "相同业务标识不能重复登记"
+          },
+          {
+            "type": "FORMAT",
+            "field": "year",
+            "format": "YEAR",
+            "message": "年度使用 YYYY"
+          },
+          {
+            "type": "RANGE",
+            "field": "remaining",
+            "min": 0,
+            "max": 100000,
+            "message": "余额不能小于零"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 考勤假期",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "year",
+            "kind",
+            "entitlement",
+            "used",
+            "remaining"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "假期余额核对",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "year",
+                "kind",
+                "entitlement",
+                "used",
+                "remaining"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "year",
+                "kind",
+                "entitlement",
+                "used",
+                "remaining"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增假期余额核对",
+          "workflowId": "hr_leave_balance_approval",
+          "sourceNotice": "按真实材料录入并审批核对。飞书考勤、外部社保与工资规则尚未实时连接，不把手工台账当作外部同步结果。"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true,
+      "employeeCreate": false,
+      "icon": "users"
+    },
+    {
+      "id": "hr_shift",
+      "name": "排班安排",
+      "group": "考勤假期",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "date",
+            "label": "排班日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "shift",
+            "label": "班次",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "常日班",
+              "早班",
+              "中班",
+              "晚班",
+              "休息",
+              "弹性"
+            ]
+          },
+          {
+            "key": "start",
+            "label": "计划上班",
+            "type": "datetime",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "end",
+            "label": "计划下班",
+            "type": "datetime",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "hours",
+            "label": "计划工时",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "location",
+            "label": "工作地点",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "note",
+            "label": "说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "date",
+              "width": 160
+            },
+            {
+              "field": "shift",
+              "width": 160
+            },
+            {
+              "field": "hours",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "shift"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "person_date",
+            "fields": [
+              "person",
+              "date"
+            ],
+            "message": "相同业务标识不能重复登记"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "start",
+            "end": "end",
+            "message": "结束时间不能早于开始时间"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 考勤假期",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "date",
+            "shift",
+            "hours"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "排班安排",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "date",
+                "shift",
+                "hours"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "date",
+                "shift",
+                "hours"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增排班安排",
+          "workflowId": "hr_shift_approval",
+          "sourceNotice": "按真实材料录入并审批核对。飞书考勤、外部社保与工资规则尚未实时连接，不把手工台账当作外部同步结果。"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true,
+      "employeeCreate": false,
+      "icon": "users"
+    },
+    {
+      "id": "hr_service",
+      "name": "人事服务申请",
+      "group": "员工服务",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "服务类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "在职证明",
+              "收入证明",
+              "信息核验",
+              "政策咨询",
+              "劳动关系沟通",
+              "其他"
+            ]
+          },
+          {
+            "key": "purpose",
+            "label": "申请用途",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "due_date",
+            "label": "希望完成日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "response",
+            "label": "办理意见",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "delivery",
+            "label": "交付文件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "kind",
+              "width": 160
+            },
+            {
+              "field": "due_date",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:hr_delegate:execute",
+            "message": "只能为本人办理，人事可经授权代办"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 员工服务",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "kind",
+            "due_date"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "人事服务申请",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "kind",
+                "due_date"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "kind",
+                "due_date"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增人事服务申请",
+          "workflowId": "hr_service_approval"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true,
+      "employeeCreate": true,
+      "icon": "users"
+    },
+    {
+      "id": "hr_training_request",
+      "name": "培训报名与费用申请",
+      "group": "培训发展",
+      "description": "人事正式配置；通过通用建模、台账、流程、菜单、门户与权限维护。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan",
+            "label": "关联培训计划",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_training_plan"
+            }
+          },
+          {
+            "key": "course",
+            "label": "课程名称",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "start",
+            "label": "开始日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "end",
+            "label": "结束日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "budget",
+            "label": "预计费用",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "purpose",
+            "label": "学习目标",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "application",
+            "label": "应用与分享计划",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "附件材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "course",
+              "width": 160
+            },
+            {
+              "field": "start",
+              "width": 160
+            },
+            {
+              "field": "end",
+              "width": 160
+            },
+            {
+              "field": "budget",
+              "width": 160
+            }
+          ],
+          "filters": [],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "styleTemplate": "enterprise"
+        },
+        "constraints": [
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:hr_delegate:execute",
+            "message": "只能为本人办理，人事可经授权代办"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "start",
+            "end": "end",
+            "message": "结束日期不能早于开始日期"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 培训发展",
+          "subtitle": "员工全生命周期 · 记录、审批与追溯",
+          "summaryFields": [
+            "person",
+            "course",
+            "start",
+            "end",
+            "budget"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "培训报名与费用申请",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "course",
+                "start",
+                "end",
+                "budget"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "course",
+                "start",
+                "end",
+                "budget"
+              ],
+              "userField": "person"
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "当前授权记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "relations": [],
+          "createLabel": "新增培训报名与费用申请",
+          "workflowId": "hr_training_request_approval"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true,
+      "employeeCreate": true,
+      "icon": "users"
+    }
+  ],
+  "flows": [
+    {
+      "id": "hr_profile_change_approval",
+      "name": "个人资料变更审批",
+      "group": "员工服务",
+      "definition": {
+        "modelId": "hr_profile_change",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "人事复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "profile": "READ",
+              "effective_date": "READ",
+              "personal_phone": "READ",
+              "personal_email": "READ",
+              "address": "READ",
+              "emergency_name": "READ",
+              "emergency_relation": "READ",
+              "emergency_phone": "READ",
+              "reason": "READ",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "hooks": {
+              "after": [
+                {
+                  "id": "hr_private_apply",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ]
+    },
+    {
+      "id": "hr_reward_request_approval",
+      "name": "奖惩申请审批",
+      "group": "员工关系",
+      "definition": {
+        "modelId": "hr_reward_request",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "人事复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "kind": "READ",
+              "event_date": "READ",
+              "reason": "READ",
+              "decision": "READ",
+              "amount": "READ",
+              "policy": "READ",
+              "appeal_until": "READ",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "hooks": {
+              "after": [
+                {
+                  "id": "hr_reward_confirm",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_asset_request_approval",
+      "name": "资产领用与交接申请审批",
+      "group": "员工服务",
+      "definition": {
+        "modelId": "hr_asset_request",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "人事复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "asset_no": "READ",
+              "asset_name": "READ",
+              "kind": "READ",
+              "quantity": "READ",
+              "date": "READ",
+              "custodian": "READ",
+              "condition": "READ",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "hooks": {
+              "after": [
+                {
+                  "id": "hr_asset_confirm",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ]
+    },
+    {
+      "id": "hr_recruit_request_approval",
+      "name": "招聘需求审批",
+      "group": "招聘管理",
+      "definition": {
+        "modelId": "hr_recruit_request",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "人事复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "department": "READ",
+              "position": "READ",
+              "headcount": "READ",
+              "budget": "READ",
+              "expected_date": "READ",
+              "kind": "READ",
+              "requirements": "READ",
+              "reason": "READ",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY"
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_offer_approval",
+      "name": "录用审批审批",
+      "group": "招聘管理",
+      "definition": {
+        "modelId": "hr_offer",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "人事复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "candidate": "READ",
+              "department": "READ",
+              "position": "READ",
+              "join_date": "READ",
+              "employment": "READ",
+              "probation_months": "READ",
+              "monthly_salary": "READ",
+              "basis": "READ",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY"
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_contract_change_approval",
+      "name": "合同续签与变更审批",
+      "group": "员工关系",
+      "definition": {
+        "modelId": "hr_contract_change",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "人事复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "contract": "READ",
+              "effective_date": "READ",
+              "kind": "READ",
+              "start": "READ",
+              "end": "READ",
+              "status": "READ",
+              "reason": "READ",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "hooks": {
+              "after": [
+                {
+                  "id": "hr_contract_apply",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_benefit_approval",
+      "name": "社保公积金与福利审批",
+      "group": "薪酬福利",
+      "definition": {
+        "modelId": "hr_benefit",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "人事复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "period": "READ",
+              "city": "READ",
+              "social_base": "READ",
+              "fund_base": "READ",
+              "social_self": "READ",
+              "social_company": "READ",
+              "fund_self": "READ",
+              "fund_company": "READ",
+              "benefits": "READ",
+              "basis": "READ",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY"
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_leave_balance_approval",
+      "name": "假期余额核对审批",
+      "group": "考勤假期",
+      "definition": {
+        "modelId": "hr_leave_balance",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "人事复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "year": "READ",
+              "kind": "READ",
+              "entitlement": "READ",
+              "carried": "READ",
+              "used": "READ",
+              "remaining": "READ",
+              "expires": "READ",
+              "basis": "READ",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY"
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_shift_approval",
+      "name": "排班安排审批",
+      "group": "考勤假期",
+      "definition": {
+        "modelId": "hr_shift",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "人事复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "date": "READ",
+              "shift": "READ",
+              "start": "READ",
+              "end": "READ",
+              "hours": "READ",
+              "location": "READ",
+              "note": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY"
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_service_approval",
+      "name": "人事服务申请审批",
+      "group": "员工服务",
+      "definition": {
+        "modelId": "hr_service",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "人事复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "kind": "READ",
+              "purpose": "READ",
+              "due_date": "READ",
+              "response": "EDIT",
+              "delivery": "EDIT",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY"
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ]
+    },
+    {
+      "id": "hr_training_request_approval",
+      "name": "培训报名与费用申请审批",
+      "group": "培训发展",
+      "definition": {
+        "modelId": "hr_training_request",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "人事复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "plan": "READ",
+              "course": "READ",
+              "start": "READ",
+              "end": "READ",
+              "budget": "READ",
+              "purpose": "READ",
+              "application": "READ",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY"
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "hr_private_apply",
+      "name": "审批通过 · 按生效日期更新个人资料",
+      "modelId": "hr_profile_change",
+      "modelVersion": 1,
+      "definition": {
+        "type": "APPLY_CHANGE",
+        "placement": "HOOK",
+        "targetReference": "profile",
+        "targetVersion": 1,
+        "effectiveDate": "effective_date",
+        "fields": {
+          "personal_phone": {
+            "source": "personal_phone"
+          },
+          "personal_email": {
+            "source": "personal_email"
+          },
+          "address": {
+            "source": "address"
+          },
+          "emergency_name": {
+            "source": "emergency_name"
+          },
+          "emergency_relation": {
+            "source": "emergency_relation"
+          },
+          "emergency_phone": {
+            "source": "emergency_phone"
+          }
+        }
+      },
+      "roles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_reward_confirm",
+      "name": "审批通过 · 生成奖惩记录",
+      "modelId": "hr_reward_request",
+      "modelVersion": 1,
+      "definition": {
+        "type": "CREATE_RECORD",
+        "placement": "HOOK",
+        "targetModel": "hr_reward_record",
+        "targetVersion": 1,
+        "fields": {
+          "title": {
+            "source": "title"
+          },
+          "person": {
+            "source": "person"
+          },
+          "kind": {
+            "source": "kind"
+          },
+          "event_date": {
+            "source": "event_date"
+          },
+          "reason": {
+            "source": "reason"
+          },
+          "decision": {
+            "source": "decision"
+          },
+          "amount": {
+            "source": "amount"
+          },
+          "policy": {
+            "source": "policy"
+          },
+          "appeal_until": {
+            "source": "appeal_until"
+          },
+          "attachments": {
+            "source": "attachments"
+          },
+          "confirmed": {
+            "value": "已确认"
+          },
+          "source": {
+            "context": "RECORD"
+          }
+        }
+      },
+      "roles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_asset_confirm",
+      "name": "审批通过 · 生成员工资产记录",
+      "modelId": "hr_asset_request",
+      "modelVersion": 1,
+      "definition": {
+        "type": "CREATE_RECORD",
+        "placement": "HOOK",
+        "targetModel": "hr_asset_record",
+        "targetVersion": 1,
+        "fields": {
+          "title": {
+            "source": "title"
+          },
+          "person": {
+            "source": "person"
+          },
+          "asset_no": {
+            "source": "asset_no"
+          },
+          "asset_name": {
+            "source": "asset_name"
+          },
+          "kind": {
+            "source": "kind"
+          },
+          "quantity": {
+            "source": "quantity"
+          },
+          "date": {
+            "source": "date"
+          },
+          "custodian": {
+            "source": "custodian"
+          },
+          "condition": {
+            "source": "condition"
+          },
+          "attachments": {
+            "source": "attachments"
+          },
+          "confirmed": {
+            "value": "已确认"
+          },
+          "source": {
+            "context": "RECORD"
+          }
+        }
+      },
+      "roles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_contract_apply",
+      "name": "审批通过 · 更新合同登记",
+      "modelId": "hr_contract_change",
+      "modelVersion": 1,
+      "definition": {
+        "type": "APPLY_CHANGE",
+        "placement": "HOOK",
+        "targetReference": "contract",
+        "targetVersion": 1,
+        "effectiveDate": "effective_date",
+        "fields": {
+          "start": {
+            "source": "start"
+          },
+          "end": {
+            "source": "end"
+          },
+          "status": {
+            "source": "status"
+          },
+          "attachments": {
+            "source": "attachments"
+          }
+        }
+      },
+      "roles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    }
+  ],
+  "externalConnections": "NOT_CONNECTED",
+  "sources": [
+    "https://www.zoho.com/people/employee-management-system.html",
+    "https://www.zoho.com/people/"
+  ]
+}

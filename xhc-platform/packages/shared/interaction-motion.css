@@ -1,0 +1,25 @@
+/* Shared interaction feedback. No JS loops, request changes, or delayed navigation. */
+:root{--xhc-motion-fast:130ms;--xhc-motion-panel:180ms;--xhc-motion-ease:cubic-bezier(.2,.7,.25,1)}
+@media(prefers-reduced-motion:no-preference){
+ :where(.ep-mode,.m-shell,.cw) :is(.cw-btn,.primary-button,.mw-toolbar>button,.mobile-record-toolbar>button,.mlh-create,.mlh-more summary,.page-bar button,.m-app-launcher,.pmt-period,.portal-switcher-trigger,.pocket-refresh){transition:background-color var(--xhc-motion-fast),border-color var(--xhc-motion-fast),color var(--xhc-motion-fast),opacity var(--xhc-motion-fast)}
+ :where(.ep-mode,.m-shell,.cw) :is(.pd-pages button,.pmt-tabs button,.mw-tabs>a,.mw-tabs>button,.flow-tabs button,.pw-tabs button,.ep-module-nav a,.ep-top-nav>a){transition:color var(--xhc-motion-fast),background-color var(--xhc-motion-fast),border-color var(--xhc-motion-fast)}
+ .pmt-tabs button::after{transition:transform var(--xhc-motion-panel) var(--xhc-motion-ease)}
+ .pmt-chevron,.portal-switcher-trigger>svg:last-child{transition:transform var(--xhc-motion-panel) var(--xhc-motion-ease)}
+ .portal-switcher-trigger[aria-expanded=true]>svg:last-child{transform:rotate(180deg)}
+ :is(.portal-switcher-panel,.pmt-panel,.mlh-more[open] .mlh-menu,.mobile-list-tools .record-filters){animation:xhc-panel-in var(--xhc-motion-panel) var(--xhc-motion-ease)}
+ /* Animate one content container, never hundreds of rows or entire fixed layouts. */
+ :is(.mw-panel,.flow-inbox-list){animation:xhc-content-in var(--xhc-motion-panel) ease-out}
+ :is(.mlh-create,.pmt-period,.m-app-launcher,.portal-switcher-trigger,.cw-btn):not(:disabled):active{opacity:.72}
+ @media(hover:hover) and (pointer:fine){
+  :is(.pw-apps a>span,.m-menu-grid a .m-app-icon){transition:transform var(--xhc-motion-panel) var(--xhc-motion-ease)}
+  :is(.pw-apps a:hover>span,.m-menu-grid a:hover .m-app-icon){transform:translateY(-2px)}
+ }
+}
+@keyframes xhc-panel-in{from{opacity:.35;translate:0 4px}to{opacity:1;translate:0 0}}
+@keyframes xhc-content-in{from{opacity:.72}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ :root{--xhc-motion-fast:0ms;--xhc-motion-panel:0ms}
+ .pmt-tabs button::after,.pmt-chevron,.portal-switcher-trigger>svg:last-child{transition:none!important}
+ :is(.portal-switcher-panel,.pmt-panel,.mlh-menu,.pd-grid,.mw-panel,.mobile-list-tools .record-filters){animation:none!important}
+ .van-popup,.van-overlay,.el-dialog,.el-overlay{transition-duration:0ms!important;animation-duration:0ms!important}
+}

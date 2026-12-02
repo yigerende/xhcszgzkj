@@ -1,0 +1,1 @@
+<template><section class="panel designer-loading" role="status"><h2>正在打开设计器…</h2><el-skeleton :rows="7" animated/></section></template><style scoped>.designer-loading{padding:30px}.designer-loading h2{font-size:15px;color:#59718f;margin-bottom:24px}</style>

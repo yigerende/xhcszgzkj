@@ -1,0 +1,13 @@
+{
+  "id": "research",
+  "name": "研发管理",
+  "description": "推进项目任务，跟进变更与交付。",
+  "icon": "layers",
+  "menuId": "menu:custom:783e5aa04d8c420fb2a5d199706b27a0",
+  "portalId": "5f8b060a-1ef5-4cb9-95a5-9be4cc93398d",
+  "mode": "WORKBENCH",
+  "targetMenuId": null,
+  "enabled": true,
+  "sortOrder": 50,
+  "version": 1
+}

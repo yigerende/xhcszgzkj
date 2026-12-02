@@ -1,0 +1,15 @@
+FROM node:24.22.0-bookworm-slim AS build
+WORKDIR /build
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY apps ./apps
+COPY packages ./packages
+COPY tsconfig.json env.d.ts ./
+RUN npm run build
+
+FROM nginx:1.28-alpine
+COPY --from=build /build/dist/portal /usr/share/nginx/html/portal
+COPY --from=build /build/dist/admin /usr/share/nginx/html/admin
+COPY --from=build /build/dist/mobile /usr/share/nginx/html/portal/m
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 8080 8081

@@ -1,0 +1,6 @@
+<script setup lang="ts">
+defineProps<{canUndo:boolean;canRedo:boolean;disabled?:boolean}>()
+defineEmits<{undo:[];redo:[]}>()
+</script>
+<template><div class="form-edit-history" role="group" aria-label="表单编辑历史"><button type="button" :disabled="disabled||!canUndo" aria-label="表单撤销上一步" title="撤销上一步（Ctrl+Z）" @click="$emit('undo')">↶ 上一步</button><button type="button" :disabled="disabled||!canRedo" aria-label="表单重做下一步" title="重做下一步（Ctrl+Y / Ctrl+Shift+Z）" @click="$emit('redo')">↷ 下一步</button></div></template>
+<style scoped>.form-edit-history{display:inline-flex;flex-shrink:0;gap:0}.form-edit-history button{font:inherit;font-size:12px;white-space:nowrap;padding:8px 11px;color:var(--el-text-color-regular,#556d8d);background:var(--el-bg-color,#fff);border:1px solid var(--el-border-color,#dce5f2);border-radius:5px 0 0 5px;cursor:pointer}.form-edit-history button+button{border-left:0;border-radius:0 5px 5px 0}.form-edit-history button:hover:not(:disabled){color:var(--el-color-primary,#5277ce);background:var(--el-color-primary-light-9,#eef4ff)}.form-edit-history button:disabled{opacity:.42;cursor:not-allowed}.form-edit-history button:focus-visible{outline:2px solid var(--el-color-primary,#5277ce);outline-offset:2px}</style>

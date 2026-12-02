@@ -1,0 +1,703 @@
+{
+  "3a998f10-4288-4d88-9d4c-4a509bbbbeab": {
+    "gap": 16,
+    "name": "研发门户",
+    "pages": [
+      {
+        "id": "main",
+        "title": "研发工作台",
+        "scopeEnabled": false
+      },
+      {
+        "id": "delivery",
+        "title": "交付与复核",
+        "scopeEnabled": false
+      }
+    ],
+    "theme": "teal",
+    "banner": {
+      "note": "项目 · 任务 · 交付",
+      "title": "项目有进展，任务有着落。",
+      "motion": true,
+      "density": "slim",
+      "eyebrow": "XINHUACHAO / 数字工作空间",
+      "visible": true,
+      "subtitle": "从立项、研发到验证交付，先找到今天要推进的工作。",
+      "textColor": "#ffffff",
+      "decoration": "circuit",
+      "showGreeting": false,
+      "backgroundEnd": "#3a77d1",
+      "backgroundStart": "#193d79"
+    },
+    "columns": 12,
+    "padding": 0,
+    "widgets": [
+      {
+        "id": "rd_quick",
+        "mode": "",
+        "span": 12,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "快捷操作",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:custom:0ad36a1c43864afc9207d19fbf260605",
+          "menu:custom:af1d62ff3ecd40059e3aacd55a6f365d",
+          "menu:custom:76dddbf003d54399abc4da865061e617",
+          "menu:custom:17911b203c8947d28957d5367dc8f9f9",
+          "menu:custom:80a138120c7c447dbde504bd070ac550",
+          "menu:custom:b70a9f9de66a4acb8ccd2ca4acd4dba1",
+          "menu:custom:f9c2c530603341b6b3da79bd7633ef38",
+          "menu:custom:3b4a54ee8c144618931d339f64d6188b"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "grid",
+          "accent": "#3567bd",
+          "caption": "立项、任务、排期与交付",
+          "emphasis": "standard",
+          "menuIcons": {
+            "menu:custom:0ad36a1c43864afc9207d19fbf260605": "form",
+            "menu:custom:af1d62ff3ecd40059e3aacd55a6f365d": "chip",
+            "menu:custom:76dddbf003d54399abc4da865061e617": "clipboardCheck",
+            "menu:custom:17911b203c8947d28957d5367dc8f9f9": "calendar",
+            "menu:custom:80a138120c7c447dbde504bd070ac550": "clock",
+            "menu:custom:b70a9f9de66a4acb8ccd2ca4acd4dba1": "folderOpen",
+            "menu:custom:f9c2c530603341b6b3da79bd7633ef38": "shield",
+            "menu:custom:3b4a54ee8c144618931d339f64d6188b": "award"
+          },
+          "appsLayout": "strip",
+          "shortcutOrder": "selected",
+          "mobileMenuLimit": 8,
+          "density": "compact"
+        },
+        "showHeader": true,
+        "mobileOrder": 0,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "rd_projects",
+        "type": "records",
+        "title": "项目进展",
+        "pageId": "main",
+        "sourceId": "rd_project",
+        "recordView": "main",
+        "span": 7,
+        "height": 0,
+        "mobileVisible": true,
+        "desktopVisible": true,
+        "showHeader": true,
+        "menuIds": [],
+        "audience": [],
+        "appearance": {
+          "icon": "chip",
+          "accent": "#3567bd",
+          "emphasis": "primary",
+          "caption": "查看客户、负责人和计划交付日期",
+          "density": "compact"
+        },
+        "recordDisplay": {
+          "fields": [
+            "customer",
+            "manager",
+            "priority"
+          ],
+          "statusField": "status",
+          "dueField": "plan_end",
+          "completedField": "actual_end",
+          "closedValues": [
+            "项目完成"
+          ],
+          "overdueOnly": false
+        },
+        "mobileOrder": 1
+      },
+      {
+        "id": "rd_tasks",
+        "type": "records",
+        "title": "我的研发任务",
+        "pageId": "main",
+        "sourceId": "rd_task",
+        "recordView": "mine",
+        "span": 5,
+        "height": 0,
+        "mobileVisible": true,
+        "desktopVisible": true,
+        "showHeader": true,
+        "menuIds": [],
+        "audience": [],
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "emphasis": "standard",
+          "caption": "只显示分配给当前账号的任务",
+          "density": "compact"
+        },
+        "recordDisplay": {
+          "fields": [
+            "project",
+            "task_type"
+          ],
+          "statusField": "status",
+          "dueField": "plan_end",
+          "completedField": "actual_end",
+          "closedValues": [
+            "已完成"
+          ],
+          "overdueOnly": false
+        },
+        "mobileOrder": 2
+      },
+      {
+        "id": "rd_work",
+        "mode": "tasks",
+        "span": 4,
+        "tone": "card",
+        "type": "work",
+        "query": "",
+        "title": "我的待办审批",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "需我处理的项目及日常审批",
+          "emphasis": "standard",
+          "density": "compact"
+        },
+        "showHeader": true,
+        "mobileOrder": 3,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "rd_overdue",
+        "type": "records",
+        "title": "延期提醒",
+        "pageId": "main",
+        "sourceId": "rd_task",
+        "recordView": "main",
+        "span": 4,
+        "height": 0,
+        "mobileVisible": true,
+        "desktopVisible": true,
+        "showHeader": true,
+        "menuIds": [],
+        "audience": [],
+        "appearance": {
+          "icon": "bell",
+          "accent": "#3567bd",
+          "emphasis": "standard",
+          "caption": "超过计划结束日且尚未完成",
+          "density": "compact"
+        },
+        "recordDisplay": {
+          "fields": [
+            "project",
+            "assignee"
+          ],
+          "statusField": "status",
+          "dueField": "plan_end",
+          "completedField": "actual_end",
+          "closedValues": [
+            "已完成"
+          ],
+          "overdueOnly": true
+        },
+        "mobileOrder": 4
+      },
+      {
+        "id": "rd_changes",
+        "type": "records",
+        "title": "变更与整改",
+        "pageId": "main",
+        "sourceId": "rd_change",
+        "recordView": "main",
+        "span": 4,
+        "height": 0,
+        "mobileVisible": true,
+        "desktopVisible": true,
+        "showHeader": true,
+        "menuIds": [],
+        "audience": [],
+        "appearance": {
+          "icon": "shield",
+          "accent": "#3567bd",
+          "emphasis": "standard",
+          "caption": "需求变更、技术问题与整改进展",
+          "density": "compact"
+        },
+        "recordDisplay": {
+          "fields": [
+            "project",
+            "owner"
+          ],
+          "statusField": "status",
+          "dueField": "due_date",
+          "completedField": "closed_on",
+          "closedValues": [
+            "已关闭"
+          ],
+          "overdueOnly": false
+        },
+        "mobileOrder": 5
+      },
+      {
+        "id": "rd_delivery",
+        "type": "records",
+        "title": "交付资料",
+        "pageId": "delivery",
+        "sourceId": "rd_delivery",
+        "recordView": "main",
+        "span": 6,
+        "height": 0,
+        "mobileVisible": true,
+        "desktopVisible": true,
+        "showHeader": true,
+        "menuIds": [],
+        "audience": [],
+        "appearance": {
+          "icon": "folderOpen",
+          "accent": "#3567bd",
+          "emphasis": "standard",
+          "caption": "原理图、PCB、BOM与测试报告",
+          "density": "compact"
+        },
+        "recordDisplay": {
+          "fields": [
+            "project",
+            "deliverable_type",
+            "submitted_by"
+          ],
+          "statusField": "",
+          "dueField": "",
+          "completedField": "",
+          "closedValues": [],
+          "overdueOnly": false
+        },
+        "mobileOrder": 6
+      },
+      {
+        "id": "rd_validation",
+        "type": "records",
+        "title": "客户验证跟进",
+        "pageId": "delivery",
+        "sourceId": "rd_validation",
+        "recordView": "main",
+        "span": 6,
+        "height": 0,
+        "mobileVisible": true,
+        "desktopVisible": true,
+        "showHeader": true,
+        "menuIds": [],
+        "audience": [],
+        "appearance": {
+          "icon": "users",
+          "accent": "#3567bd",
+          "emphasis": "standard",
+          "caption": "客户反馈、验证结论与下一步",
+          "density": "compact"
+        },
+        "recordDisplay": {
+          "fields": [
+            "project",
+            "owner",
+            "result"
+          ],
+          "statusField": "",
+          "dueField": "",
+          "completedField": "",
+          "closedValues": [],
+          "overdueOnly": false
+        },
+        "mobileOrder": 7
+      },
+      {
+        "id": "rd_scores",
+        "type": "records",
+        "title": "积分分配与复核",
+        "pageId": "delivery",
+        "sourceId": "rd_score",
+        "recordView": "main",
+        "span": 6,
+        "height": 0,
+        "mobileVisible": true,
+        "desktopVisible": true,
+        "showHeader": true,
+        "menuIds": [],
+        "audience": [],
+        "appearance": {
+          "icon": "award",
+          "accent": "#3567bd",
+          "emphasis": "standard",
+          "caption": "按现有权限查看，复核后生效",
+          "density": "compact"
+        },
+        "recordDisplay": {
+          "fields": [
+            "person",
+            "awarded_points",
+            "confirmed_on"
+          ],
+          "statusField": "status",
+          "dueField": "",
+          "completedField": "",
+          "closedValues": [],
+          "overdueOnly": false
+        },
+        "mobileOrder": 8
+      },
+      {
+        "id": "rd_hours",
+        "type": "records",
+        "title": "工时登记与确认",
+        "pageId": "delivery",
+        "sourceId": "rd_hours",
+        "recordView": "main",
+        "span": 6,
+        "height": 0,
+        "mobileVisible": true,
+        "desktopVisible": true,
+        "showHeader": true,
+        "menuIds": [],
+        "audience": [],
+        "appearance": {
+          "icon": "clock",
+          "accent": "#3567bd",
+          "emphasis": "standard",
+          "caption": "按实际项目和任务记录投入",
+          "density": "compact"
+        },
+        "recordDisplay": {
+          "fields": [
+            "person",
+            "work_date",
+            "hours"
+          ],
+          "statusField": "status",
+          "dueField": "",
+          "completedField": "",
+          "closedValues": [],
+          "overdueOnly": false
+        },
+        "mobileOrder": 9
+      }
+    ],
+    "audience": [
+      {
+        "id": "ADMIN",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "RD_MEMBER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "RD_MANAGER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "RD_SALES",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "RD_FINANCE",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "RD_EXECUTIVE",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      }
+    ],
+    "maxWidth": 1600,
+    "priority": 10,
+    "dashboard": {
+      "enabled": false,
+      "defaultPeriod": "year"
+    },
+    "isDefault": false,
+    "autoAssign": false,
+    "background": "#f4f6fa",
+    "navigation": {
+      "icon": "chip",
+      "featured": true,
+      "placement": "sidebar",
+      "sortOrder": 20,
+      "standalone": true,
+      "description": "聚焦电源方案研发，统筹项目、任务、验证与交付节奏。",
+      "showEntries": true
+    },
+    "layoutStyle": "workplace",
+    "contentStyle": "focus",
+    "mobileLayout": "workbench"
+  },
+  "3efd873f-ec36-48b8-aee7-908d0c9b0fdf": {
+    "gap": 16,
+    "name": "员工门户",
+    "pages": [
+      {
+        "id": "main",
+        "title": "工作首页",
+        "scopeEnabled": false
+      }
+    ],
+    "theme": "blue",
+    "banner": {
+      "note": "连接人员 · 连接业务 · 连接每一天",
+      "title": "开始今天的工作。",
+      "motion": true,
+      "density": "slim",
+      "eyebrow": "XINHUACHAO / 数字工作空间",
+      "visible": true,
+      "subtitle": "常用服务一键进入，待办、日程与公司消息集中查看。",
+      "textColor": "#ffffff",
+      "decoration": "circuit",
+      "showGreeting": true,
+      "backgroundEnd": "#3a77d1",
+      "backgroundStart": "#193d79"
+    },
+    "columns": 12,
+    "padding": 0,
+    "widgets": [
+      {
+        "id": "services",
+        "mode": "",
+        "span": 12,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "快捷操作",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:workflow:start",
+          "menu:workflow:tasks",
+          "menu:home:documents",
+          "menu:home:calendar",
+          "menu:custom:b046767cb9ac42709efed3d7e8fe2ee3",
+          "menu:custom:0ea5054edf9f480fb7ca55bc5959b175",
+          "menu:custom:ee5dbf93b9a9458984a4ef2eb97f6337",
+          "menu:custom:5478f09d650545ee8d7a380a52a90e72"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "grid",
+          "accent": "#3567bd",
+          "caption": "日常办事，一步直达",
+          "emphasis": "standard",
+          "menuIcons": {
+            "menu:custom:0ea5054edf9f480fb7ca55bc5959b175": "receipt",
+            "menu:custom:5478f09d650545ee8d7a380a52a90e72": "graduation",
+            "menu:custom:b046767cb9ac42709efed3d7e8fe2ee3": "calendar",
+            "menu:custom:ee5dbf93b9a9458984a4ef2eb97f6337": "wallet"
+          },
+          "appsLayout": "strip",
+          "shortcutOrder": "selected",
+          "mobileMenuLimit": 8,
+          "density": "compact"
+        },
+        "showHeader": true,
+        "mobileOrder": 0,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "overview",
+        "mode": "",
+        "span": 12,
+        "tone": "card",
+        "type": "metrics",
+        "query": "",
+        "title": "工作概览",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "chart",
+          "accent": "#3567bd",
+          "emphasis": "primary",
+          "density": "compact"
+        },
+        "showHeader": true,
+        "mobileOrder": 1,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "mywork",
+        "mode": "",
+        "span": 8,
+        "tone": "card",
+        "type": "work",
+        "query": "",
+        "title": "我的工作",
+        "blocks": [],
+        "height": 300,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "待办审批、已办进度与我发起的申请",
+          "emphasis": "primary",
+          "density": "compact"
+        },
+        "showHeader": true,
+        "mobileOrder": 2,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "schedule",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "calendar",
+        "query": "",
+        "title": "我的日程",
+        "blocks": [],
+        "height": 300,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "calendar",
+          "accent": "#448b80",
+          "caption": "未来七天的会议与工作安排",
+          "emphasis": "standard",
+          "calendarStyle": "agenda",
+          "density": "compact"
+        },
+        "showHeader": true,
+        "mobileOrder": 3,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "announcements",
+        "mode": "",
+        "span": 8,
+        "tone": "card",
+        "type": "notices",
+        "query": "",
+        "title": "公司公告",
+        "blocks": [],
+        "height": 260,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "bell",
+          "accent": "#3567bd",
+          "caption": "公司动态与需要确认的通知",
+          "emphasis": "standard",
+          "density": "compact"
+        },
+        "showHeader": true,
+        "mobileOrder": 4,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "learning",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "学习与成长",
+        "blocks": [],
+        "height": 260,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "hr_course",
+        "appearance": {
+          "icon": "graduation",
+          "accent": "#3567bd",
+          "caption": "培训课程与学习资料",
+          "emphasis": "standard",
+          "density": "compact"
+        },
+        "showHeader": true,
+        "mobileOrder": 5,
+        "mobileVisible": true,
+        "desktopVisible": true
+      }
+    ],
+    "audience": [
+      {
+        "id": "*",
+        "type": "ALL",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      }
+    ],
+    "maxWidth": 1600,
+    "priority": 0,
+    "dashboard": {
+      "enabled": false,
+      "defaultPeriod": "year"
+    },
+    "isDefault": true,
+    "autoAssign": true,
+    "background": "#f4f6fa",
+    "navigation": {
+      "icon": "monitor",
+      "featured": true,
+      "placement": "sidebar",
+      "sortOrder": 1,
+      "standalone": true,
+      "description": "日常工作、审批、日程与员工服务",
+      "showEntries": true
+    },
+    "layoutStyle": "workplace",
+    "contentStyle": "focus",
+    "mobileLayout": "workbench"
+  }
+}

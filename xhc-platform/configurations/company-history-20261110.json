@@ -1,0 +1,45 @@
+{
+  "source": "User-provided company timeline screenshot, 2026-11-10",
+  "milestones": [
+    {
+      "date": "2023",
+      "title": "战略合作",
+      "description": "与华源、芯潭微达成战略合作"
+    },
+    {
+      "date": "2022",
+      "title": "成立浙江芯车新能源技术有限公司",
+      "description": ""
+    },
+    {
+      "date": "2021",
+      "title": "公司与区域布局拓展",
+      "description": "成立广东芯美利（东莞）\n成立芯华超广州、潮州分公司"
+    },
+    {
+      "date": "2020",
+      "title": "成立芯华超汕头、中山分公司",
+      "description": ""
+    },
+    {
+      "date": "2018",
+      "title": "战略合作",
+      "description": "与晶源微、富满、德普建立战略合作"
+    },
+    {
+      "date": "2016",
+      "title": "成立中稀源实业（深圳）有限公司",
+      "description": ""
+    },
+    {
+      "date": "2014",
+      "title": "战略合作",
+      "description": "与东科、士兰微建立战略合作"
+    },
+    {
+      "date": "2012",
+      "title": "公司成立",
+      "description": ""
+    }
+  ]
+}

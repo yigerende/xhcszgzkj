@@ -1,0 +1,12 @@
+<script setup lang="ts">
+import {ref} from 'vue'
+import {api} from '../../../../packages/shared/api'
+import {useAuth} from '../../../../packages/shared/auth'
+const auth=useAuth(),config=ref<any>(),busy=ref(false),error=ref(''),success=ref(''),q=ref('')
+async function load(){try{config.value=await api('/admin/search-settings')}catch(e){error.value=(e as Error).message}}
+function enabled(id:string,on:boolean){config.value.value.disabled=on?config.value.value.disabled.filter((v:string)=>v!==id):[...new Set([...config.value.value.disabled,id])]}
+async function save(){busy.value=true;error.value='';success.value='';try{config.value=await api('/admin/search-settings',{method:'PUT',body:JSON.stringify({version:config.value.version,value:config.value.value})});success.value='搜索来源已保存'}catch(e){error.value=(e as Error).message}finally{busy.value=false}}
+void load()
+</script>
+<template><section class="panel ep-body-panel search-settings"><h2>统一搜索</h2><p>选择可在顶部搜索的业务来源，并设置便于查找的别名。员工只会看到其有权访问的来源，结果继续使用原数据与字段权限。</p><p v-if="error" role="alert">{{error}}</p><p v-if="success" role="status">{{success}}</p><template v-if="config"><input v-model="q" placeholder="筛选搜索来源" aria-label="筛选搜索来源"/><details><summary>配置 {{config.sources.length}} 个来源</summary><div v-for="s in config.sources.filter((s:any)=>(s.name+' '+s.aliases).includes(q))" :key="s.id"><label><input type="checkbox" :checked="!config.value.disabled.includes(s.id)" :disabled="!auth.can('branding:write')" @change="enabled(s.id,($event.target as HTMLInputElement).checked)"/>{{s.name}}</label><input v-model="config.value.aliases[s.id]" :aria-label="s.name+'搜索别名'" maxlength="100" placeholder="别名 / 常用简称" :disabled="!auth.can('branding:write')"/></div></details><button class="cw-btn primary" :disabled="busy||!auth.can('branding:write')" @click="save">保存搜索设置</button></template></section></template>
+<style scoped>.search-settings{margin:20px 0}.search-settings h2{font-size:16px}.search-settings p{font-size:12px;color:#8092ac;line-height:1.8}.search-settings details{max-height:360px;overflow:auto;margin:15px 0}.search-settings summary{cursor:pointer;font-size:13px;padding:10px 0}.search-settings details>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px;border-bottom:1px solid #e8edf5;font-size:13px}.search-settings input:not([type=checkbox]){border:1px solid #dce5f2;border-radius:6px;padding:9px;color:inherit;background:var(--xhc-surface,#fff);max-width:50%}.search-settings label{display:flex;gap:9px;align-items:center}</style>

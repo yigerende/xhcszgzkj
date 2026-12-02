@@ -1,0 +1,10 @@
+<script setup lang="ts">
+import {computed,ref} from 'vue'
+import {scanFormats,parseScan} from '../../../../packages/shared/scan-config'
+import type {ModelField} from '../../../../packages/shared/model-api'
+const props=defineProps<{field:ModelField}>(),sample=ref('')
+function enabled(value:boolean|string|number){if(value)props.field.scan={formats:['QR_CODE','CODE_128'],mode:'TEXT'};else delete props.field.scan}
+const preview=computed(()=>{if(!sample.value||!props.field.scan)return '';try{return '填入值：'+parseScan(sample.value,props.field.scan)}catch(e){return (e as Error).message}})
+</script>
+<template><section class="scan-settings"><el-form-item label="允许扫码录入"><el-switch :model-value="!!field.scan" @change="enabled"/></el-form-item><template v-if="field.scan"><el-form-item label="允许识别的码制"><el-select v-model="field.scan.formats" multiple><el-option v-for="(label,key) in scanFormats" :key="key" :value="key" :label="label"/></el-select></el-form-item><el-form-item label="标签解析方式"><el-select v-model="field.scan.mode" @change="delete field.scan!.key"><el-option value="TEXT" label="标签原文"/><el-option value="JSON" label="JSON 中的指定字段"/><el-option value="URL_PARAM" label="网址中的指定参数"/></el-select></el-form-item><el-form-item v-if="field.scan.mode!=='TEXT'" :label="field.scan.mode==='JSON'?'JSON 字段名':'网址参数名'"><el-input v-model="field.scan.key" maxlength="64" placeholder="例如 code"/></el-form-item><el-form-item label="校验并去掉固定前缀"><el-input v-model="field.scan.prefix" maxlength="40" placeholder="可选，例如 MAT:"/></el-form-item><el-form-item label="试一试标签解析"><el-input v-model="sample" type="textarea" :rows="2" maxlength="4096" placeholder="粘贴标签内容，只在本地预览"/><small v-if="preview" aria-live="polite">{{preview}}</small></el-form-item><p>扫码填入此文本字段；在「字段联动」中配置按编码查询其他台账，再自由带出物料、批次、库位等。流程节点与明细行也可复用，只读字段不显示扫码按钮。</p></template></section></template>
+<style scoped>.scan-settings{margin-top:18px;padding-top:14px;border-top:1px solid #e8edf5}.el-select{width:100%}p,small{font-size:11px;color:#798ca8;line-height:1.8;overflow-wrap:anywhere}small{display:block;margin-top:6px}</style>

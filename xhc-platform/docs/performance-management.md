@@ -1,0 +1,15 @@
+# Configured performance management
+
+The formal application uses 16 published models, eight workflows and eight registered business actions. Source: `configurations/performance/manifest.json`, installed by `scripts/configure_performance.py`. The old `hr_performance` model, releases, existing records and all other portals are preserved. No runtime business-name branches, dedicated HR tables or migrations were added.
+
+Read `../方案/人事绩效管理-配置与使用说明.md` (relative to the project root) for operation and honest boundaries. Reference scheme/grades remain draft pending company approval. The four role templates copy into employee-owned goal drafts through an audited generic CREATE_BUNDLE action. New performance roles are assigned only to existing demo accounts; real employee assignments remain administrative configuration.
+
+`TABLE_MATCH` is a reusable ModelConstraints validator: match editable and authoritative detail tables by a shared text row key, verify a mapped set of protected columns using reference/numeric equivalence, reject duplicates, omissions, additions and altered values. Reordering is valid. Drafts may omit rows but may not insert or alter protected rows. The corresponding admin editor is TableMatchConstraintEditor.vue. The reference detail table must itself be authoritative (here RecordSources reads approved, frozen goal records).
+
+Work portal widgets optionally bind `sourceId` to a workflow category. Portal schema validates it, the admin picker uses a bounded paginated FLOW_CATEGORY source, and PC/H5 pass categoryId to the existing secured inbox endpoint. Blank source retains existing all-authorized behavior. No permission bypass, global state cache or polling was added.
+
+Separation: goals and self-assessment are employee-scoped; manager assessment and calibration have separate function/data grants; formal employee results are immutable snapshots. Payroll reward verification reads original or approved appeal data and enforces a no-ignored-appeal query. It does **not** auto-write confirmed payroll or execute payments. Published-score analytics describe original snapshots; appeal adjustments are separately traceable. Anonymous 360, enforced distribution, automatic penalties and automatic deadline closure are not claimed.
+
+Receipt files live in `.local/performance-configuration.json` and `.local/performance-reference.json`. They contain identifiers, never secrets. The latter reference data is retained, while `tests/performance_management_acceptance.py` uses exact-ID finally cleanup for temporary business records/runs. Preserve audit and the earlier retained demo batches.
+
+Performance investigation also changed AccessPolicy to resolve matching grants once within each SQL statement. This is not a cross-request cache. Existing 715 users produce identical authorization rows; 20 temporary-table policy scenarios pass. Fifty independent test identities completed 2,302 short reads with no failures and were restored. See [delivery and limitations](verification/performance-management/delivery.md).

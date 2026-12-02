@@ -1,0 +1,194 @@
+[
+  {
+    "name": "desktop page dashboard",
+    "passed": true
+  },
+  {
+    "name": "desktop page workflows",
+    "passed": true
+  },
+  {
+    "name": "desktop page crm",
+    "passed": true
+  },
+  {
+    "name": "desktop page projects",
+    "passed": true
+  },
+  {
+    "name": "desktop page performance",
+    "passed": true
+  },
+  {
+    "name": "desktop page analytics",
+    "passed": true
+  },
+  {
+    "name": "desktop page designer",
+    "passed": true
+  },
+  {
+    "name": "desktop page modeler",
+    "passed": true
+  },
+  {
+    "name": "desktop page organization",
+    "passed": true
+  },
+  {
+    "name": "quote calculation",
+    "passed": true
+  },
+  {
+    "name": "quote submits into tasks",
+    "passed": true
+  },
+  {
+    "name": "approval updates linked quote",
+    "passed": true
+  },
+  {
+    "name": "reject needs reason",
+    "passed": true
+  },
+  {
+    "name": "reject updates task and quote",
+    "passed": true
+  },
+  {
+    "name": "draft does not change published schema",
+    "passed": true
+  },
+  {
+    "name": "mobile form preview",
+    "passed": true
+  },
+  {
+    "name": "form release keeps immutable snapshot",
+    "passed": true
+  },
+  {
+    "name": "new request uses published field",
+    "passed": true
+  },
+  {
+    "name": "invalid date range blocked",
+    "passed": true
+  },
+  {
+    "name": "request retained its form version",
+    "passed": true
+  },
+  {
+    "name": "conditional branch low amount",
+    "passed": true
+  },
+  {
+    "name": "conditional branch high amount",
+    "passed": true
+  },
+  {
+    "name": "insert approval node",
+    "passed": true
+  },
+  {
+    "name": "flow release snapshot",
+    "passed": true
+  },
+  {
+    "name": "permission edits not persisted before save",
+    "passed": true
+  },
+  {
+    "name": "permission save persisted",
+    "passed": true
+  },
+  {
+    "name": "permission scope preview",
+    "passed": true
+  },
+  {
+    "name": "duplicate employee ID blocked",
+    "passed": true
+  },
+  {
+    "name": "new employee is unprivileged",
+    "passed": true
+  },
+  {
+    "name": "global search indexes new employee",
+    "passed": true
+  },
+  {
+    "name": "agent uses live demo tasks",
+    "passed": true
+  },
+  {
+    "name": "dialogs release inert and scroll lock",
+    "passed": true
+  },
+  {
+    "name": "performance weighted score",
+    "passed": true
+  },
+  {
+    "name": "performance confirmation saved",
+    "passed": true
+  },
+  {
+    "name": "confirmed result readonly",
+    "passed": true
+  },
+  {
+    "name": "mobile no viewport overflow dashboard",
+    "passed": true
+  },
+  {
+    "name": "mobile no viewport overflow workflows",
+    "passed": true
+  },
+  {
+    "name": "mobile no viewport overflow crm",
+    "passed": true
+  },
+  {
+    "name": "mobile no viewport overflow projects",
+    "passed": true
+  },
+  {
+    "name": "mobile no viewport overflow performance",
+    "passed": true
+  },
+  {
+    "name": "mobile no viewport overflow analytics",
+    "passed": true
+  },
+  {
+    "name": "mobile no viewport overflow designer",
+    "passed": true
+  },
+  {
+    "name": "mobile no viewport overflow modeler",
+    "passed": true
+  },
+  {
+    "name": "mobile no viewport overflow organization",
+    "passed": true
+  },
+  {
+    "name": "mobile nav opens",
+    "passed": true
+  },
+  {
+    "name": "mobile nav closes",
+    "passed": true
+  },
+  {
+    "name": "no browser runtime errors",
+    "passed": true
+  },
+  {
+    "name": "reset restores initial data",
+    "passed": true
+  }
+]

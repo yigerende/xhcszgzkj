@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>移动工作台与飞书集成-验收报告-20261118</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#26374e;font:15px/1.9 "Microsoft YaHei",sans-serif}main{max-width:1040px;margin:48px auto;background:white;padding:44px 52px;border:1px solid #e2e9f4;border-radius:20px;box-shadow:0 10px 40px #23446a08}h1{font-size:28px;line-height:1.5;margin:0 0 20px;color:#1a3152}h2{font-size:19px;margin:32px 0 12px;border-left:4px solid #3979ed;padding-left:12px}p{margin:12px 0;color:#4c617b}li{padding:4px 0;color:#4c617b}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td{border:1px solid #e3eaf3;padding:12px;vertical-align:top}tr:first-child{font-weight:600;background:#f0f5ff}code{background:#f1f5fb;padding:2px 5px;border-radius:4px}.stamp{font-size:12px;letter-spacing:1px;color:#5e83bb;margin-bottom:14px}@media(max-width:700px){main{margin:12px;padding:22px;border-radius:12px}h1{font-size:22px}}@media print{body{background:#fff}main{border:0;box-shadow:none;margin:0;padding:12px}h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body><main><div class="stamp">XINHUACHAO · ENGINEERING VERIFICATION</div><h1>移动工作台与飞书集成验收记录</h1>
+<p>日期：2026-11-18。范围为本地工程和已配置业务工作台，不是外部系统或生产容量签收。</p>
+<h2>已完成</h2>
+<p>五个移动业务工作台采用后台可选的摘要布局：紧凑标题、并排核心数字、待办摘要、独立常用办理区域、业务记录摘要。每模块8个入口，手机短名称和图标可配置；管理员及员工继续按原权限读取。</p>
+<p>门户新增 mobileLayout=workspace、列表 mobilePreviewLimit、快捷入口 mobileMenuLabels。后台可设置及预览，PC和其他门户默认布局不受切换影响。完整列表仍后端分页10/50/100/1000默认10。</p>
+<p>飞书通讯录增加整批同步设置、模拟计划、父子依赖入队及幂等控制；后台原五项功能保留。系统地址统一从基础设置读取，生产配置留空不会跳转localhost。飞书应用、凭据、地址及开关仍为空或停用，没有对外发送请求或消息。</p>
+<h2>验证证据</h2>
+<div class="table"><table>
+<tr><td>验证</td><td>结果</td><td>证据位置（xhc-platform下）</td></tr>
+<tr><td>后端构建及单元测试</td><td>99通过，0失败</td><td>.local/mobile-workspace-backend-20261118.log</td></tr>
+<tr><td>五端类型检查与构建</td><td>通过；保留既有大包/动态导入告警</td><td>.local/mobile-workspace-frontend-20261118.log</td></tr>
+<tr><td>手机摘要配置API</td><td>33通过，含上下限、短名称白名单、兼容旧布局和保留权限/来源</td><td>docs/verification/mobile-workspace-20261118/api-checks.json</td></tr>
+<tr><td>手机浏览器</td><td>五工作台×320/390/430像素，页面无横向溢出；320深色、390/430浅色</td><td>docs/verification/mobile-workspace-20261118/browser-checks.json</td></tr>
+<tr><td>有真实数据的摘要</td><td>562客户读取3条摘要，查看全部为10条/页，整行进入真实详情</td><td>同上；隔离门户已回收</td></tr>
+<tr><td>飞书整批API</td><td>15通过，预览不发外部请求，临时计划回收</td><td>docs/verification/mobile-feishu-20261118/batch-api-acceptance.json</td></tr>
+<tr><td>移动应用与飞书API</td><td>44通过，包含未授权拒绝及空配置保护</td><td>docs/verification/mobile-feishu-20261118/api-acceptance.json</td></tr>
+<tr><td>本地只读并发</td><td>10客户端共用admin会话，200请求全成功；P50 205.95ms，P95 1174.92ms</td><td>docs/verification/mobile-feishu-20261118/local-performance.json</td></tr>
+</table></div>
+<p>本次界面使用真实业务来源；无记录显示空状态，未接入不填0。没有补造演示财务数据、客户记录或员工资料。临时门户已软删除，两份手动模拟计划按精确ID清除；外部任务、映射、投递和启用应用均为0，审计保留。清理证据：docs/verification/mobile-workspace-20261118/cleanup.json。</p>
+<h2>同期人事能力的前序证据</h2>
+<p>HR企业通讯录/档案已配置17栏、18模型、14审批流程和4通用动作；API21检查、审批生命周期36检查通过。重置密码有独立权限、会话失效及特权账号保护。前序清理878测试账号、88测试部门及25测试岗位，保留真实员工和admin；21个停用测试角色仍在，不能宣称全部身份历史已物理删除。证据：docs/verification/hr-suite-20261117/。</p>
+<h2>仍需单独验证</h2>
+<p>真实飞书目录写入、员工免登、消息到达、iOS/Android/飞书WebView、金蝶和Hermes均未完成正式联调。服务器部署、50人长时并发及生产容灾另行验收。前序限速手机冷启动LCP P75 3564ms未达3000ms目标，本轮布局检查没有重新测量该性能指标，不用新的页面截图替代性能结论。</p>
+<p>数据库当前V60，已执行迁移不可修改。正式系统主题保持current；本轮仅启用五个移动门户的摘要布局，未全局启用clarity主题。</p></main></body></html>

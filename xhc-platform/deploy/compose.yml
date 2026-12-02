@@ -1,0 +1,69 @@
+# Development/staging template. Docker is not installed on the current Windows host.
+# Run: docker compose --env-file .env -f compose.yml up -d --build
+services:
+  redis:
+    image: redis:7.2.16
+    environment:
+      REDIS_PASSWORD: ${XHC_REDIS_PASSWORD:?Set XHC_REDIS_PASSWORD}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        case "$$REDIS_PASSWORD" in *[!A-Za-z0-9_-]*|'') echo 'Use a URL-safe random Redis password'; exit 1;; esac
+        printf 'requirepass %s\n' "$$REDIS_PASSWORD" > /tmp/xhc-redis.conf
+        printf 'appendonly yes\nappendfsync everysec\nmaxmemory 256mb\nmaxmemory-policy noeviction\n' >> /tmp/xhc-redis.conf
+        exec docker-entrypoint.sh redis-server /tmp/xhc-redis.conf
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  db:
+    image: postgres:18.3
+    environment:
+      POSTGRES_DB: xhc_enterprise
+      POSTGRES_USER: xhc_app
+      POSTGRES_PASSWORD: ${XHC_DB_PASSWORD:?Set XHC_DB_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U xhc_app -d xhc_enterprise"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.server
+    environment:
+      XHC_DB_URL: jdbc:postgresql://db:5432/xhc_enterprise
+      XHC_DB_USER: xhc_app
+      XHC_DB_PASSWORD: ${XHC_DB_PASSWORD:?Set XHC_DB_PASSWORD}
+      XHC_ADMIN_PASSWORD: ${XHC_ADMIN_PASSWORD:?Set XHC_ADMIN_PASSWORD}
+      XHC_EMPLOYEE_PASSWORD: ${XHC_EMPLOYEE_PASSWORD:?Set XHC_EMPLOYEE_PASSWORD}
+      XHC_BOOTSTRAP_ENABLED: "true"
+      XHC_FLOWABLE_SCHEMA_UPDATE: "true"
+      XHC_BIND_ADDRESS: 0.0.0.0
+      XHC_API_PORT: 18080
+      XHC_REDIS_HOST: redis
+      XHC_REDIS_PORT: 6379
+      XHC_REDIS_PASSWORD: ${XHC_REDIS_PASSWORD:?Set XHC_REDIS_PASSWORD}
+      XHC_REDIS_PREFIX: xhc:staging
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    ports:
+      - "127.0.0.1:5173:8080"
+      - "127.0.0.1:15174:8081"
+    depends_on: [server]
+volumes:
+  database:
+  redis-data:

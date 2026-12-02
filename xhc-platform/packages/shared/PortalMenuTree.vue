@@ -1,0 +1,14 @@
+<script setup lang="ts">
+import {computed,ref,watch} from 'vue'
+import type {Menu} from './auth'
+import Icon from './Icon.vue'
+import {pendingNavigation} from './access'
+import {menuDescendants} from './menu-tree'
+const props=defineProps<{menus:Menu[];parentId:string;currentId?:string;depth?:number}>()
+const items=computed(()=>props.menus.filter(m=>m.parentId===props.parentId)),expanded=ref<Record<string,boolean>>({})
+const children=(id:string)=>props.menus.some(m=>m.parentId===id)
+const activeBelow=(id:string)=>menuDescendants(props.menus,id).some(m=>m.id===props.currentId)
+watch(()=>props.currentId,()=>{for(const m of items.value){if(activeBelow(m.id))expanded.value[m.id]=true}},{immediate:true})
+</script>
+<template><div class="portal-menu-tree"><template v-for="m in items" :key="m.id"><div class="portal-menu-line" :style="{paddingLeft:Math.min(depth||0,4)*8+'px'}"><router-link v-if="m.path&&!(m.pageKey==='workspace'&&children(m.id))" :to="m.path" :title="m.name" :class="{active:pendingNavigation?pendingNavigation===m.path:currentId===m.id}"><Icon :name="m.icon"/><span>{{m.name}}</span></router-link><button v-else class="portal-menu-label" :class="{'has-active-child':activeBelow(m.id)}" :aria-expanded="!!expanded[m.id]" @click="expanded[m.id]=!expanded[m.id]"><Icon :name="m.icon"/><span>{{m.name}}</span></button><button v-if="children(m.id)" class="portal-menu-expand" :aria-label="(expanded[m.id]?'收起':'展开')+m.name" :aria-expanded="!!expanded[m.id]" @click="expanded[m.id]=!expanded[m.id]"><Icon :name="expanded[m.id]?'chevronDown':'chevronRight'"/></button></div><PortalMenuTree v-if="children(m.id)&&expanded[m.id]" :menus="menus" :parent-id="m.id" :current-id="currentId" :depth="(depth||0)+1"/></template></div></template>
+<style scoped>.portal-menu-line{display:flex;align-items:center;min-width:0}.portal-menu-line>a{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:12px;color:#526076;border-radius:6px;flex:1;min-width:0;margin:2px 0!important}.portal-menu-line>a.active{background:#e9effd;color:#3564dc;font-weight:600}.portal-menu-line>a:hover{background:#f4f7fc}.portal-menu-line>a>.icon{width:17px;height:17px;flex-shrink:0}.portal-menu-line>a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.portal-menu-expand{flex-shrink:0;border:0;background:transparent;color:#8090aa;padding:6px 2px;cursor:pointer}.portal-menu-expand svg{width:14px;height:14px}.portal-menu-label{border:0;background:transparent;text-align:left;color:#657996;padding:12px 8px;flex:1;cursor:pointer;font:inherit}.portal-menu-label{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:2px 0;font-size:12px;min-width:0;border-radius:6px;color:#526076}.portal-menu-label>.icon{width:17px;height:17px;flex-shrink:0}.portal-menu-label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.portal-menu-label:hover{background:#f4f7fc}.portal-menu-label.has-active-child{color:#3564dc;font-weight:600}</style>

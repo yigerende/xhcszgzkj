@@ -1,0 +1,27 @@
+{
+  "crm": {
+    "applicationId": "crm",
+    "portalId": "000e63ce-788d-4619-815e-84711c918162",
+    "publishedVersion": 1
+  },
+  "research": {
+    "applicationId": "research",
+    "portalId": "5f8b060a-1ef5-4cb9-95a5-9be4cc93398d",
+    "publishedVersion": 1
+  },
+  "supply": {
+    "applicationId": "supply",
+    "portalId": "11f19021-0ae8-4ef9-980b-5d8df0ff21a1",
+    "publishedVersion": 1
+  },
+  "finance": {
+    "applicationId": "finance",
+    "portalId": "39131bd5-1c39-42ef-a62c-2ab6f4773279",
+    "publishedVersion": 1
+  },
+  "hr": {
+    "applicationId": "hr",
+    "portalId": "bb29aa41-9bf4-49e2-a208-43e7d90b5579",
+    "publishedVersion": 1
+  }
+}

@@ -1,0 +1,5 @@
+requests>=2.32,<3
+psutil>=6,<8
+playwright>=1.50,<2
+redis>=5.2,<6
+psycopg2-binary>=2.9,<3

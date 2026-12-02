@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>芯华超 · 组织人员岗位角色管理落地说明</title>
+<style>
+:root{--navy:#172b49;--blue:#365fe8;--ink:#253854;--muted:#6e8099;--line:#e1e8f2;--bg:#f3f6fb;--green:#188567}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{background:var(--navy);color:white;padding:58px max(28px,calc((100vw - 1120px)/2)) 50px}.brand{font-size:13px;letter-spacing:3px;color:#b6c8e9}.eyebrow{margin-top:32px;font-size:12px;color:#9fb6dc}h1{font-size:34px;letter-spacing:1px;line-height:1.45;margin:10px 0 16px}header p{color:#c2cfe3;max-width:790px;margin:0}.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.badge{padding:5px 13px;border:1px solid #4b607e;border-radius:5px;font-size:12px;color:#d8e4f9}
+nav{background:white;border-bottom:1px solid var(--line);padding:16px 28px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap}nav a{font-size:13px;color:var(--ink)}main{max-width:1120px;margin:32px auto 58px;padding:0 24px}section{background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:24px;padding:30px 32px;scroll-margin-top:22px}h2{font-size:22px;margin:0 0 9px;color:var(--navy)}h3{font-size:16px;margin:0 0 10px}p{margin:10px 0}.muted{color:var(--muted);font-size:13px}.intro{margin-bottom:24px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{padding:22px;background:#f7f9fd;border:1px solid #e7edf7;border-radius:8px}.card .num{font-size:12px;color:var(--blue);letter-spacing:2px;margin-bottom:8px}.card p{font-size:14px;margin:0;color:#596c86}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f5f8fd;font-weight:600;color:#516581}td:first-child{font-weight:600;white-space:nowrap}.note{border-left:3px solid var(--blue);padding:14px 18px;background:#f2f6ff;margin:20px 0 0;font-size:14px}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}.step{padding:18px;border:1px solid var(--line);border-radius:7px}.step b{color:var(--blue);display:block;font-size:12px;margin-bottom:8px}.step p{font-size:13px;color:var(--muted);margin:7px 0 0}.ok{color:var(--green);font-weight:600}.pending{color:#9b6a2c}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.button{display:inline-block;padding:9px 18px;border-radius:6px;background:var(--blue);color:#fff;font-size:13px}.button.secondary{background:#eef3ff;color:var(--blue)}.button:hover{text-decoration:none;filter:brightness(.97)}ul{margin:12px 0;padding-left:22px}li{padding:3px 0}footer{max-width:1072px;margin:0 auto 32px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:16px;padding:0 24px}code{font:12px/1.6 Consolas,monospace;background:#eef2f8;border-radius:3px;padding:2px 5px;overflow-wrap:anywhere}
+@media(max-width:760px){header{padding:34px 22px}h1{font-size:26px}main{padding:0 14px;margin-top:20px}section{padding:22px 18px}.grid,.steps{grid-template-columns:1fr}nav{gap:14px;padding:14px}footer{display:block}td,th{padding:12px}}
+@media print{body{background:white}header{padding:25px;background:#172b49!important;print-color-adjust:exact}nav,.actions{display:none}main{max-width:none;margin:20px 0;padding:0}section{break-inside:avoid}footer{margin:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">芯华超 · 企业协同平台</div>
+  <div class="eyebrow">实施交付说明 / 2026.10.21</div>
+  <h1>组织、人员、岗位与角色管理</h1>
+  <p>建立公司统一的人员与组织底座，在独立管理后台维护身份、岗位和角色，将权限变更、账号生命周期与全员操作审计接起来，为后续流程、表单、门户和业务 Agent 提供基础。</p>
+  <div class="badges"><span class="badge">独立管理后台</span><span class="badge">电脑与移动端共用身份</span><span class="badge">六类授权 + 安全等级</span><span class="badge">业务变更与审计同事务</span></div>
+</header>
+<nav aria-label="文档目录"><a href="#scope">交付范围</a><a href="#usage">使用顺序</a><a href="#access">权限生效</a><a href="#lifecycle">停用与交接</a><a href="#architecture">技术落地</a><a href="#verification">验收与边界</a></nav>
+<main>
+<section id="scope">
+  <h2>01 / 这次可以实际使用什么</h2>
+  <p class="intro">以下操作已连接数据库及服务端鉴权，成功修改会留下业务审计记录。</p>
+  <div class="grid">
+    <article class="card"><div class="num">ORGANIZATION</div><h3>组织架构</h3><p>新增分部和部门、修改名称、调整上级、启用与停用。树形查看，选择组织可同时筛选下级员工和岗位。禁止循环层级和同级重名。</p></article>
+    <article class="card"><div class="num">PEOPLE</div><h3>员工账号</h3><p>新建账号、修改姓名和所属组织、分配多个角色及岗位、设置 0–100 安全等级、重置密码、停启账号。提供未办事项检查。</p></article>
+    <article class="card"><div class="num">POSITIONS</div><h3>岗位目录</h3><p>新增岗位、修改名称和所属组织、启用与停用，展示关联成员数量。员工可兼任多个岗位，停用保留任职关系和历史。</p></article>
+    <article class="card"><div class="num">ROLES</div><h3>角色管理</h3><p>新增业务角色、修改名称和说明、启用与停用，展示成员和关联授权。沿用现有功能、顶部菜单和左侧菜单授权编辑器。</p></article>
+  </div>
+  <div class="actions"><a class="button" href="http://127.0.0.1:15174/organization">打开组织与人员</a><a class="button secondary" href="http://127.0.0.1:15174/permissions">打开角色与权限</a></div>
+  <p class="muted">上述链接仅用于当前电脑已启动的开发环境。测试管理员账号与密码均为 admin。</p>
+</section>
+<section id="usage">
+  <h2>02 / 推荐的配置顺序</h2>
+  <div class="steps">
+    <div class="step"><b>STEP 01</b><strong>建立组织与岗位</strong><p>按真实公司组织建立分部、部门及岗位，不将验收记录当作真实组织。</p></div>
+    <div class="step"><b>STEP 02</b><strong>建立业务角色</strong><p>例如采购经办、研发负责人。角色创建后需要配置具体授权。</p></div>
+    <div class="step"><b>STEP 03</b><strong>创建并分配员工</strong><p>指定组织、岗位、角色和安全等级，设置初始登录密码。</p></div>
+    <div class="step"><b>STEP 04</b><strong>预览权限并验证</strong><p>查看员工实际权限，登录电脑或移动门户核对可见入口与操作。</p></div>
+  </div>
+  <div class="note">管理配置集中在后台。员工端展示业务入口；当前菜单已经按员工授权变化，门户组件按角色保存、发布及分配仍待建设。</div>
+</section>
+<section id="access">
+  <h2>03 / 权限怎样随人员变化生效</h2>
+  <p class="intro">仍使用同一套“部门、分部、所有人、指定人员、角色、岗位”授权规则，结合安全等级及父子菜单校验。</p>
+  <div class="table-wrap"><table><thead><tr><th>变化</th><th>系统行为</th><th>生效时点</th></tr></thead><tbody>
+  <tr><td>调部门 / 调岗位 / 调等级</td><td>按最新归属和规则重新计算权限；等级高不会自动获得业务权限。</td><td>原会话下一次请求</td></tr>
+  <tr><td>组织移动</td><td>“包含下级组织”的授权按新的组织层级计算。</td><td>下一次权限检查</td></tr>
+  <tr><td>角色 / 岗位停用</td><td>停止通过该对象授予权限，成员和规则保留；其他允许规则仍可能授权。</td><td>原会话下一次请求</td></tr>
+  <tr><td>重置密码 / 停用员工</td><td>旧会话失效。重新启用账号后也必须重新登录。</td><td>旧会话下一次请求返回未登录</td></tr>
+  <tr><td>管理员权限变更</td><td>后台身份和具体功能权限同时校验；保留至少一位能够维护授权的有效管理员。</td><td>服务端检查</td></tr>
+  </tbody></table></div>
+  <p class="muted">空闲页面不会主动推送刷新，已经执行中的请求不被追溯取消。页面切换、刷新或重新获得焦点会更新前台菜单。</p>
+</section>
+<section id="lifecycle">
+  <h2>04 / 停用先检查，历史始终保留</h2>
+  <div class="grid">
+    <article class="card"><h3>员工停用检查</h3><p>检查 Flowable 分配待办、候选待办，以及审批中申请、待审批单据。任一项存在未完成记录，服务端阻止停用。各项可能对应同一业务，不按相加数字计算总单据。</p></article>
+    <article class="card"><h3>组织停用检查</h3><p>启用的下级组织、人员和岗位必须先处理。根公司不允许移动或停用；组织不能挂到自己或后代下。历史身份、业务数据和审计不做物理删除。</p></article>
+  </div>
+  <div class="note">当前交付了停用前的阻塞检查，尚未实现任务转交、代理审批或完整离职交接。需先完成事项，再停用员工。角色或岗位停用也不会自动转交待办；如因此失去审批权限，需要恢复适当授权。</div>
+</section>
+<section id="architecture">
+  <h2>05 / 技术如何落到现有架构</h2>
+  <div class="table-wrap"><table><thead><tr><th>层次</th><th>落地方式</th></tr></thead><tbody>
+  <tr><td>管理界面</td><td>Vue 3 + TypeScript + Element Plus；组织树、人员列表、岗位目录、角色列表及编辑弹窗，复用现有企业样式。</td></tr>
+  <tr><td>服务端</td><td>Java 21 + Spring Boot；组织人员模块集中处理校验、状态、归属与业务审计，所有后台 API 检查身份和功能权限。</td></tr>
+  <tr><td>数据库</td><td>PostgreSQL；V7 追加组织/岗位/角色的启用状态、版本与维护权限。版本冲突返回 409，避免互相覆盖。</td></tr>
+  <tr><td>会话与权限</td><td>Redis 共享会话，PostgreSQL 保存当前授权；通过 auth_version 撤销改密及停用前的会话。</td></tr>
+  <tr><td>流程一致性</td><td>沿用嵌入式 Flowable。停用检查与流程发起使用同一事务锁，发起前重新检查申请人及固定审批人是否可用。</td></tr>
+  <tr><td>操作审计</td><td>读取、失败、越权及操作结果由服务端留痕；修改保存前后值，与业务共用事务。审计失败时回滚业务。密码重置仅记“凭据已变更”，不保存密码或哈希。</td></tr>
+  </tbody></table></div>
+  <p class="muted">浏览器交互记录标为客户端报告，不替代服务端成功证据。现有审计尚不具备独立归档、数据库管理员防篡改或全量离线补录保证。</p>
+</section>
+<section id="verification">
+  <h2>06 / 验收范围与下一步</h2>
+  <div class="grid">
+    <article class="card"><h3 class="ok">已完成验证</h3><ul><li>64 项组织人员生命周期接口验收。</li><li>91 项原有授权与安全等级回归。</li><li>真实后台新增、编辑、改密、停启及窄屏页面操作。</li><li>移动端提交审批、电脑共享数据及审计回归。</li><li>真实数据库审计故障注入：修改被拒绝且回滚。</li></ul></article>
+    <article class="card"><h3 class="pending">仍待建设</h3><ul><li>首次登录强制改密及生产密码策略。</li><li>离职事项转交、代理审批和批量导入。</li><li>部门/项目/字段业务数据范围。</li><li>飞书组织同步与身份关联。</li><li>多租户隔离及 Agent 专家/技能授权。</li></ul></article>
+  </div>
+  <div class="note"><strong>建议下一阶段：</strong>完成表单字段模型与发布版本，选择一条研发或通用申请先跑通“后台设计 → 发布 → 员工填写 → Flowable 审批 → 历史与审计”。现有基础流程仍为固定 admin 审批，不代表可配置流程引擎已经完成。</div>
+  <p class="muted">开发验收保留带 DIR、UI、ACCESS、MOBILE 等标签的测试记录及审计；它们不属于真实公司组织或业务数据。新增浏览器验收账号最终停用。</p>
+</section>
+</main>
+<footer><span>芯华超 · 自研 Agent 全供应链系统</span><span>组织人员基础管理 / 本机开发交付 / 2026.10.21</span></footer>
+</body>
+</html>

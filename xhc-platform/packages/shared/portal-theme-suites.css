@@ -1,0 +1,84 @@
+/* Opt-in portal presentation. Configured order, audience, content and column spans remain authoritative. */
+:is([data-portal-suite=clarity],[data-portal-suite=operations]){--suite-background:var(--sys-bg,#f5f7fb);--suite-surface:var(--sys-surface,#fff);--suite-soft:var(--sys-soft,#f5f8fe);--suite-ink:var(--sys-ink,#24334c);--suite-muted:var(--sys-muted,#75839b);--suite-line:var(--sys-line,#e4eaf3);--suite-accent:var(--sys-primary,#356be8);--suite-tint:var(--sys-selected,#edf3ff);--portal-card-surface:var(--suite-surface);--portal-soft-surface:var(--suite-soft);--portal-card-border:var(--suite-line);color:var(--suite-ink);font-variant-numeric:tabular-nums}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is([data-portal-suite=clarity],[data-portal-suite=operations]):not([data-desktop-layout]){background:transparent!important}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 0 20px;color:var(--suite-ink)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading-copy{min-width:0}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading-kicker{font-size:11px;color:var(--suite-muted);letter-spacing:.4px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading h1{font-size:25px;line-height:1.4;letter-spacing:-.4px;font-weight:600;margin:7px 0 6px;color:var(--suite-ink)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading p{margin:0;color:var(--suite-muted);font-size:12px;line-height:1.7}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading p span{margin-left:14px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading-actions{display:flex;align-items:center;gap:12px;flex:none}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading-actions time{font-size:11px;color:var(--suite-muted);padding-right:6px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading-actions>button{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--suite-line);background:var(--suite-surface);color:var(--suite-muted);border-radius:8px;cursor:pointer}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading-actions svg{width:16px;height:16px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading-actions .portal-switcher{margin:0}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-heading-actions :is(.portal-switcher-label,.portal-switcher-hint){display:none}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-intro{display:flex;align-items:center;gap:17px;padding:18px 22px;margin-bottom:18px;border:1px solid var(--suite-line);border-radius:11px;background:linear-gradient(105deg,var(--suite-tint),var(--suite-surface) 75%);color:var(--suite-ink)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-intro>div{flex:1;min-width:0}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-intro-mark{display:grid;place-items:center;width:43px;height:43px;border:1px solid var(--suite-line);border-radius:12px;background:var(--suite-surface);color:var(--suite-accent);flex-shrink:0}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-intro-mark svg{width:22px;height:22px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-intro>div>span{font-size:10px;color:var(--suite-accent)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-intro strong{display:block;font-size:18px;line-height:1.5;font-weight:600;margin:4px 0;letter-spacing:0}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-intro p{font-size:12px;line-height:1.75;margin:0;color:var(--suite-muted)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .suite-intro small{display:block;margin-top:7px;color:var(--suite-muted);font-size:11px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.portal-widget,.pew,.pa,.portal-directory,.company-timeline,.pd-metrics>div){background:var(--widget-background,var(--suite-surface));border:1px solid var(--suite-line);border-radius:11px;box-shadow:0 2px 8px #28457103;overflow:hidden}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-workplace :is(.portal-widget,.pew){border-radius:11px;border-color:var(--suite-line);box-shadow:none}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.portal-widget,.pew,.pa)>header{padding:17px 19px 14px;gap:10px;align-items:center}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.portal-section-title h2,.portal-widget h2,.pew>header h2,.pa h2,.company-timeline h2){color:var(--suite-ink)!important;font-size:15px;font-weight:600;letter-spacing:0}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.portal-widget,.pew)>header h2:before,:is([data-portal-suite=clarity],[data-portal-suite=operations]) .pa-mark{display:none!important}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.portal-section-title p,.pa-status,.pw-footnote,.pew-list small,.pw-row small){color:var(--suite-muted)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .portal-section-symbol{background:var(--suite-tint);color:var(--suite-accent);border-radius:8px;width:28px;height:28px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.pw-list,.pew-list){padding:0 19px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.pw-row,.pew-list>button){padding:13px 0;border-color:var(--suite-line);color:var(--suite-ink)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.pw-row b,.pew-list b){font-size:12px;font-weight:500;color:var(--suite-ink)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.pw-row,.pew-list>button):hover{background:var(--suite-soft)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.pw-marker,.pew-record-icon,.company-title-icon){background:var(--suite-tint);color:var(--suite-accent);border-radius:8px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.pw-empty,.cw-empty,.pa-no-groups,.pa-chart-empty,.pa-ring-empty){color:var(--suite-muted)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .pd-metrics{gap:12px!important}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .pd-metrics>div{padding:18px 20px!important;background:var(--suite-surface)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .pd-metrics>div>span{color:var(--suite-muted)!important;font-size:12px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .pd-metrics strong{color:var(--suite-ink)!important;font-size:30px!important;letter-spacing:-.8px;font-weight:600;margin:13px 0 8px!important}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .pd-metrics svg{background:var(--suite-tint)!important;color:var(--suite-accent)!important;padding:7px!important;top:17px!important;right:18px!important;width:32px!important;height:32px!important;border-radius:9px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .pd-metrics :is(p,strong small){color:var(--suite-muted)!important}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .pa-kpi{background:var(--suite-soft);border:1px solid var(--suite-line);border-radius:9px;padding:17px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.pa-number,.pa-chart-meta strong,.pa-ledger-metrics strong){color:var(--suite-ink);font-weight:600;letter-spacing:-.5px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.pa-label,.pa-chart-meta span,.pa-comparison,.pa-formula-note){color:var(--suite-muted)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.pw-tabs,.page-bar){border-color:var(--suite-line);background:transparent}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.pw-tabs button,.page-bar,.page-bar select,.page-bar button){color:var(--suite-muted)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .pw-tabs button.active{color:var(--suite-accent);border-color:var(--suite-accent)}
+/* Quick actions stay in their configured block; title/icon pairs make scanning faster. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is([data-portal-suite=clarity],[data-portal-suite=operations]) .pw-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(142px,100%),1fr))!important;gap:8px;padding:4px 16px 17px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is([data-portal-suite=clarity],[data-portal-suite=operations]) .pw-apps>a{display:flex!important;flex-direction:row!important;align-items:center;text-align:left;min-height:51px;padding:9px;gap:10px;background:var(--suite-soft);border:1px solid transparent;border-radius:8px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is([data-portal-suite=clarity],[data-portal-suite=operations]) .pw-apps>a:hover{background:var(--suite-tint);border-color:var(--suite-line)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is([data-portal-suite=clarity],[data-portal-suite=operations]) .pw-apps a>span{width:30px!important;height:30px!important;background:var(--suite-surface)!important;color:var(--suite-accent)!important;border-radius:8px!important;box-shadow:0 1px 3px #28457108!important;flex-shrink:0}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is([data-portal-suite=clarity],[data-portal-suite=operations]) .pw-apps a b{font-size:12px!important;font-weight:500;color:var(--suite-ink)!important;margin:0!important;white-space:normal;line-height:1.5}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .pw-status{border-radius:5px;background:var(--suite-tint);color:var(--suite-accent)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .company-carousel{border-radius:12px;box-shadow:none}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .company-slide-copy h2{letter-spacing:-.5px;font-weight:600}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .company-timeline{box-shadow:none;border-color:var(--suite-line)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(.ed-controls,.ed-period,.ed-dates input,.ed-dates button){background:var(--suite-surface);border-color:var(--suite-line);color:var(--suite-muted);border-radius:7px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) .ed-period button.active{background:var(--suite-tint);color:var(--suite-accent)}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(button,a,input,select):focus-visible{outline:2px solid var(--suite-accent);outline-offset:3px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-heading{align-items:flex-start;padding:4px 0 17px;gap:9px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-heading-kicker{font-size:10px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-heading h1{font-size:23px;margin:7px 0 4px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-heading p{font-size:11px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-heading p span{display:none}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-heading-actions{gap:5px;padding-top:21px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-heading-actions time{display:none}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-heading-actions .portal-switcher-trigger{max-width:75px;height:36px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-heading-actions .portal-switcher-panel{position:fixed;bottom:16px;left:12px;right:12px;top:auto;width:auto}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-heading-actions>button{width:36px;height:36px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-intro{padding:15px 16px;gap:12px;margin-bottom:14px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-intro strong{font-size:16px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-intro-mark{width:34px;height:36px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-intro-mark svg{width:18px;height:18px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .suite-intro p{font-size:11px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile :is(.portal-widget,.pew,.pa)>header{padding:16px 16px 12px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile :is(.pw-list,.pew-list){padding:0 16px}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .pd-metrics{gap:10px!important}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .pd-metrics>div{padding:16px!important}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .pd-metrics strong{font-size:27px!important}
+:is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .pd-metrics svg{right:13px!important;top:15px!important}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is([data-portal-suite=clarity],[data-portal-suite=operations]).pd-mobile .pw-apps{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:2px 12px 14px}
+@media(prefers-reduced-motion:no-preference){:is([data-portal-suite=clarity],[data-portal-suite=operations]) :is(button,a){transition:background-color .16s ease,color .16s ease,box-shadow .16s ease}}

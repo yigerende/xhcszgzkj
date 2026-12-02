@@ -1,0 +1,240 @@
+{
+  "gap": 16,
+  "name": "公司门户",
+  "pages": [
+    {
+      "id": "main",
+      "title": "工作首页",
+      "scopeEnabled": false
+    }
+  ],
+  "theme": "blue",
+  "banner": {
+    "note": "电源方案 · 企业协作",
+    "title": "芯华超 · 连接每一份协作",
+    "motion": true,
+    "density": "slim",
+    "eyebrow": "XINHUACHAO · COMPANY WORKPLACE",
+    "visible": true,
+    "subtitle": "面向客户需求，连接销售、研发、供应链与职能服务。",
+    "textColor": "#ffffff",
+    "decoration": "circuit",
+    "showGreeting": true,
+    "backgroundEnd": "#3a77d1",
+    "backgroundStart": "#193d79"
+  },
+  "columns": 12,
+  "padding": 0,
+  "widgets": [
+    {
+      "id": "services",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "apps",
+      "query": "",
+      "title": "快捷操作",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [
+        "menu:workflow:start",
+        "menu:workflow:tasks",
+        "menu:home:documents",
+        "menu:home:calendar",
+        "menu:custom:b046767cb9ac42709efed3d7e8fe2ee3",
+        "menu:custom:0ea5054edf9f480fb7ca55bc5959b175",
+        "menu:custom:ee5dbf93b9a9458984a4ef2eb97f6337",
+        "menu:custom:5478f09d650545ee8d7a380a52a90e72"
+      ],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "icon": "grid",
+        "accent": "#3567bd",
+        "caption": "日常办事，一步直达",
+        "density": "compact",
+        "emphasis": "standard",
+        "menuIcons": {
+          "menu:custom:0ea5054edf9f480fb7ca55bc5959b175": "receipt",
+          "menu:custom:5478f09d650545ee8d7a380a52a90e72": "graduation",
+          "menu:custom:b046767cb9ac42709efed3d7e8fe2ee3": "calendar",
+          "menu:custom:ee5dbf93b9a9458984a4ef2eb97f6337": "wallet"
+        },
+        "appsLayout": "strip",
+        "shortcutOrder": "selected",
+        "mobileMenuLimit": 8
+      },
+      "showHeader": true,
+      "mobileOrder": 0,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "overview",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "metrics",
+      "query": "",
+      "title": "工作概览",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "icon": "chart",
+        "accent": "#3567bd",
+        "density": "compact",
+        "emphasis": "primary"
+      },
+      "showHeader": true,
+      "mobileOrder": 1,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "announcements",
+      "mode": "",
+      "span": 7,
+      "tone": "card",
+      "type": "notices",
+      "query": "",
+      "title": "公司公告",
+      "blocks": [],
+      "height": 300,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "icon": "bell",
+        "accent": "#3567bd",
+        "caption": "公司动态、制度通知与重要事项",
+        "density": "compact",
+        "emphasis": "primary"
+      },
+      "showHeader": true,
+      "mobileOrder": 2,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "mywork",
+      "mode": "",
+      "span": 5,
+      "tone": "card",
+      "type": "work",
+      "query": "",
+      "title": "我的待办与申请",
+      "blocks": [],
+      "height": 300,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "icon": "clipboardCheck",
+        "accent": "#3567bd",
+        "caption": "需要我处理的事项与申请进展",
+        "density": "compact",
+        "emphasis": "standard"
+      },
+      "showHeader": true,
+      "mobileOrder": 3,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "schedule",
+      "mode": "",
+      "span": 7,
+      "tone": "card",
+      "type": "calendar",
+      "query": "",
+      "title": "我的日程",
+      "blocks": [],
+      "height": 280,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "icon": "calendar",
+        "accent": "#448b80",
+        "caption": "未来七天的会议与工作安排",
+        "density": "compact",
+        "emphasis": "standard",
+        "calendarStyle": "agenda"
+      },
+      "showHeader": true,
+      "mobileOrder": 4,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "learning",
+      "mode": "",
+      "span": 5,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "学习与成长",
+      "blocks": [],
+      "height": 280,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "hr_course",
+      "appearance": {
+        "icon": "graduation",
+        "accent": "#3567bd",
+        "caption": "培训课程与学习资料",
+        "density": "compact",
+        "emphasis": "standard"
+      },
+      "showHeader": true,
+      "mobileOrder": 5,
+      "mobileVisible": true,
+      "desktopVisible": true
+    }
+  ],
+  "audience": [
+    {
+      "id": "*",
+      "type": "ALL",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    }
+  ],
+  "maxWidth": 1600,
+  "priority": 0,
+  "dashboard": {
+    "enabled": false,
+    "defaultPeriod": "year"
+  },
+  "isDefault": true,
+  "autoAssign": true,
+  "background": "#f4f6fa",
+  "navigation": {
+    "icon": "monitor",
+    "featured": true,
+    "placement": "sidebar",
+    "sortOrder": 1,
+    "standalone": true,
+    "description": "公司公告、公共服务与个人工作入口",
+    "showEntries": true
+  },
+  "layoutStyle": "workplace",
+  "contentStyle": "focus",
+  "mobileLayout": "workbench"
+}

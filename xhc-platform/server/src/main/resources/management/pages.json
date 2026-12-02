@@ -1,0 +1,444 @@
+[
+  {
+    "key": "overview",
+    "name": "管理总览",
+    "view": "Overview",
+    "adminPath": "/",
+    "permissions": [
+      "platform:read"
+    ],
+    "api": [
+      "overview",
+      "workflows"
+    ],
+    "readApi": [
+      "audit"
+    ]
+  },
+  {
+    "key": "portals",
+    "name": "门户配置",
+    "view": "Portals",
+    "adminPath": "/portals",
+    "permissions": [
+      "portals:manage"
+    ],
+    "api": [
+      "portals",
+      "engine-categories/portals"
+    ],
+    "readApi": [
+      "collaboration/subjects"
+    ]
+  },
+  {
+    "key": "system-themes",
+    "name": "系统主题套装",
+    "view": "SystemThemes",
+    "adminPath": "/system-themes",
+    "permissions": [
+      "platform:read"
+    ],
+    "api": [
+      "system-theme"
+    ],
+    "readApi": []
+  },
+  {
+    "key": "mobile-preview",
+    "name": "移动端预览",
+    "view": "MobilePreview",
+    "adminPath": "/mobile-preview",
+    "permissions": [
+      "portals:manage"
+    ],
+    "api": [],
+    "readApi": []
+  },
+  {
+    "key": "mobile-applications",
+    "name": "移动应用管理",
+    "view": "MobileApplications",
+    "adminPath": "/mobile-applications",
+    "permissions": [
+      "applications:manage"
+    ],
+    "api": [
+      "mobile-applications"
+    ],
+    "readApi": []
+  },
+  {
+    "key": "notices",
+    "name": "公告管理",
+    "view": "Notices",
+    "adminPath": "/notices",
+    "permissions": [
+      "notices:manage"
+    ],
+    "api": [
+      "notices",
+      "notice-categories"
+    ],
+    "readApi": [
+      "collaboration/subjects"
+    ]
+  },
+  {
+    "key": "documents",
+    "name": "文档管理",
+    "view": "Documents",
+    "adminPath": "/documents",
+    "permissions": [
+      "documents:manage"
+    ],
+    "api": [
+      "engine-categories/documents"
+    ],
+    "readApi": []
+  },
+  {
+    "key": "navigation",
+    "name": "应用与菜单",
+    "view": "Navigation",
+    "adminPath": "/navigation",
+    "permissions": [
+      "permissions:read"
+    ],
+    "api": [
+      "menus",
+      "access"
+    ],
+    "readApi": [
+      "lists/menus",
+      "lists/resources"
+    ]
+  },
+  {
+    "key": "organization",
+    "name": "组织与人员",
+    "view": "Organization",
+    "adminPath": "/organization",
+    "permissions": [
+      "org:read"
+    ],
+    "api": [
+      "org",
+      "users",
+      "positions",
+      "reporting-relations",
+      "directory-recycle"
+    ],
+    "readApi": [
+      "roles",
+      "access/options",
+      "lists/users",
+      "lists/positions",
+      "lists/units",
+      "lists/relations-users",
+      "lists/relations-departments",
+      "directory/options"
+    ]
+  },
+  {
+    "key": "permissions",
+    "name": "角色与权限",
+    "view": "Permissions",
+    "adminPath": "/permissions",
+    "permissions": [
+      "permissions:read"
+    ],
+    "api": [
+      "access",
+      "roles"
+    ],
+    "readApi": [
+      "org",
+      "users",
+      "positions",
+      "lists/roles",
+      "lists/resources",
+      "lists/access-users",
+      "portals",
+      "lists/models"
+    ]
+  },
+  {
+    "key": "crm",
+    "name": "CRM 管理",
+    "view": "Crm",
+    "adminPath": "/crm",
+    "permissions": [
+      "crm:manage"
+    ],
+    "api": [
+      "crm",
+      "access/resources"
+    ],
+    "readApi": [
+      "access/options",
+      "access/preview",
+      "lists/resources"
+    ]
+  },
+  {
+    "key": "flow-operations",
+    "name": "流程运营",
+    "view": "FlowOperations",
+    "adminPath": "/flow-operations",
+    "permissions": [
+      "flows:monitor",
+      "flows:operate"
+    ],
+    "api": [
+      "flow-operations"
+    ],
+    "readApi": []
+  },
+  {
+    "key": "flow-monitor",
+    "name": "流程监控",
+    "view": "FlowMonitorPage",
+    "adminPath": "",
+    "permissions": [
+      "flows:monitor"
+    ],
+    "api": [
+      "flow-operations/monitor"
+    ],
+    "readApi": []
+  },
+  {
+    "key": "workflows",
+    "name": "流程管理",
+    "view": "Workflows",
+    "adminPath": "/workflows",
+    "permissions": [
+      "flows:read"
+    ],
+    "api": [
+      "flow-designs",
+      "engine-categories/flows",
+      "form-views",
+      "form-extensions",
+      "flow-entry-bindings",
+      "business-actions",
+      "connectors",
+      "models/linkage-trial"
+    ],
+    "readApi": [
+      "models",
+      "browsers",
+      "business-actions",
+      "connectors",
+      "lists/flows",
+      "lists/flow-versions",
+      "lists/form-views",
+      "lists/form-view-versions",
+      "lists/extensions",
+      "lists/extension-versions",
+      "lists/extension-executions",
+      "lists/actions",
+      "lists/connectors",
+      "lists/connector-versions",
+      "lists/action-versions",
+      "lists/flow-revisions"
+    ]
+  },
+  {
+    "key": "models",
+    "name": "建模管理",
+    "view": "Models",
+    "adminPath": "/models",
+    "permissions": [
+      "models:read"
+    ],
+    "api": [
+      "models",
+      "model-security",
+      "engine-categories/models",
+      "form-views",
+      "form-extensions"
+    ],
+    "readApi": [
+      "browsers",
+      "lists/models",
+      "lists/model-versions",
+      "lists/actions",
+      "lists/action-versions",
+      "lists/extensions",
+      "lists/extension-versions",
+      "lists/extension-executions",
+      "lists/form-views",
+      "lists/form-view-versions",
+      "lists/connectors",
+      "lists/connector-versions",
+      "lists/connector-jobs",
+      "business-actions",
+      "connectors"
+    ]
+  },
+  {
+    "key": "ledgers",
+    "name": "台账管理",
+    "view": "Ledgers",
+    "adminPath": "/ledgers",
+    "permissions": [
+      "models:read"
+    ],
+    "api": [
+      "ledgers",
+      "model-security",
+      "business-actions",
+      "connectors"
+    ],
+    "readApi": [
+      "browsers",
+      "lists/models",
+      "lists/model-versions",
+      "lists/actions",
+      "lists/action-versions",
+      "lists/extensions",
+      "lists/extension-versions",
+      "lists/extension-executions",
+      "lists/form-views",
+      "lists/form-view-versions",
+      "lists/connectors",
+      "lists/connector-versions",
+      "lists/connector-jobs",
+      "lists/ledgers",
+      "engine-categories/models",
+      "access/options",
+      "models"
+    ]
+  },
+  {
+    "key": "forms",
+    "name": "表单设计",
+    "view": "Forms",
+    "adminPath": "/forms",
+    "permissions": [
+      "forms:write"
+    ],
+    "api": [
+      "forms"
+    ],
+    "readApi": []
+  },
+  {
+    "key": "browsers",
+    "name": "自定义浏览框",
+    "view": "Browsers",
+    "adminPath": "/browsers",
+    "permissions": [
+      "browsers:read"
+    ],
+    "api": [
+      "browsers"
+    ],
+    "readApi": [
+      "models",
+      "lists/browsers"
+    ]
+  },
+  {
+    "key": "messages",
+    "name": "消息中心管理",
+    "view": "Messages",
+    "adminPath": "/messages",
+    "permissions": [
+      "messages:manage"
+    ],
+    "api": [
+      "messages",
+      "message-templates"
+    ],
+    "readApi": [
+      "users",
+      "lists/message-rules"
+    ]
+  },
+  {
+    "key": "integrations",
+    "name": "集成与连接",
+    "view": "Integrations",
+    "adminPath": "/integrations",
+    "permissions": [
+      "maps:read",
+      "connectors:read",
+      "sync:read"
+    ],
+    "api": [
+      "maps",
+      "connectors",
+      "sync-plans",
+      "integrations/readiness"
+    ],
+    "readApi": [
+      "lists/connectors",
+      "lists/connector-versions",
+      "lists/connector-jobs",
+      "business-actions",
+      "models",
+      "lists/actions",
+      "lists/action-versions",
+      "lists/models"
+    ]
+  },
+  {
+    "key": "feishu",
+    "name": "飞书",
+    "view": "Feishu",
+    "adminPath": "/feishu",
+    "permissions": [
+      "feishu:read"
+    ],
+    "api": [
+      "feishu"
+    ],
+    "readApi": [
+      "mobile-applications",
+      "org",
+      "directory/options"
+    ]
+  },
+  {
+    "key": "agent",
+    "name": "Agent 管理",
+    "view": "Agent",
+    "adminPath": "/agent",
+    "permissions": [
+      "agent:read"
+    ],
+    "api": [],
+    "readApi": []
+  },
+  {
+    "key": "audit",
+    "name": "审计中心",
+    "view": "Audit",
+    "adminPath": "/audit",
+    "permissions": [
+      "audit:read"
+    ],
+    "api": [
+      "audit"
+    ],
+    "readApi": []
+  },
+  {
+    "key": "settings",
+    "name": "基础设置",
+    "view": "Settings",
+    "adminPath": "/settings",
+    "permissions": [
+      "platform:read"
+    ],
+    "api": [
+      "branding",
+      "system-addresses",
+      "search-settings"
+    ],
+    "readApi": []
+  }
+]

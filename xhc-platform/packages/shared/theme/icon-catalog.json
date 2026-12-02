@@ -1,0 +1,476 @@
+[
+  {
+    "id": "monitor",
+    "name": "工作台",
+    "category": "常用图标",
+    "keywords": "monitor 工作台"
+  },
+  {
+    "id": "grid",
+    "name": "应用目录",
+    "category": "常用图标",
+    "keywords": "grid 应用目录"
+  },
+  {
+    "id": "flow",
+    "name": "流程编排",
+    "category": "常用图标",
+    "keywords": "flow 流程编排"
+  },
+  {
+    "id": "file",
+    "name": "文档",
+    "category": "常用图标",
+    "keywords": "file 文档"
+  },
+  {
+    "id": "sparkles",
+    "name": "智能助手",
+    "category": "常用图标",
+    "keywords": "sparkles 智能助手"
+  },
+  {
+    "id": "briefcase",
+    "name": "业务管理",
+    "category": "常用图标",
+    "keywords": "briefcase 业务管理"
+  },
+  {
+    "id": "users",
+    "name": "团队人员",
+    "category": "常用图标",
+    "keywords": "users 团队人员"
+  },
+  {
+    "id": "building",
+    "name": "公司部门",
+    "category": "常用图标",
+    "keywords": "building 公司部门"
+  },
+  {
+    "id": "layers",
+    "name": "项目分类",
+    "category": "常用图标",
+    "keywords": "layers 项目分类"
+  },
+  {
+    "id": "chart",
+    "name": "统计分析",
+    "category": "常用图标",
+    "keywords": "chart 统计分析"
+  },
+  {
+    "id": "calendar",
+    "name": "日程",
+    "category": "常用图标",
+    "keywords": "calendar 日程"
+  },
+  {
+    "id": "shield",
+    "name": "安全管理",
+    "category": "常用图标",
+    "keywords": "shield 安全管理"
+  },
+  {
+    "id": "settings",
+    "name": "系统设置",
+    "category": "常用图标",
+    "keywords": "settings 系统设置"
+  },
+  {
+    "id": "plus",
+    "name": "新增入口",
+    "category": "常用图标",
+    "keywords": "plus 新增入口"
+  },
+  {
+    "id": "bell",
+    "name": "消息通知",
+    "category": "常用图标",
+    "keywords": "bell 消息通知"
+  },
+  {
+    "id": "check",
+    "name": "确认完成",
+    "category": "常用图标",
+    "keywords": "check 确认完成"
+  },
+  {
+    "id": "clock",
+    "name": "时间计划",
+    "category": "常用图标",
+    "keywords": "clock 时间计划"
+  },
+  {
+    "id": "form",
+    "name": "表单设计",
+    "category": "常用图标",
+    "keywords": "form 表单设计"
+  },
+  {
+    "id": "table",
+    "name": "数据表格",
+    "category": "常用图标",
+    "keywords": "table 数据表格"
+  },
+  {
+    "id": "coin",
+    "name": "金额",
+    "category": "常用图标",
+    "keywords": "coin 金额"
+  },
+  {
+    "id": "location",
+    "name": "地点定位",
+    "category": "常用图标",
+    "keywords": "location 地点定位"
+  },
+  {
+    "id": "ledger",
+    "name": "业务台账",
+    "category": "业务单据",
+    "keywords": "ledger 业务台账 业务单据"
+  },
+  {
+    "id": "clipboard",
+    "name": "申请单",
+    "category": "业务单据",
+    "keywords": "clipboard 申请单 业务单据"
+  },
+  {
+    "id": "contract",
+    "name": "合同协议",
+    "category": "业务单据",
+    "keywords": "contract 合同协议 业务单据"
+  },
+  {
+    "id": "receipt",
+    "name": "票据报销",
+    "category": "财务经营",
+    "keywords": "receipt 票据报销 财务经营"
+  },
+  {
+    "id": "wallet",
+    "name": "工资钱包",
+    "category": "财务经营",
+    "keywords": "wallet 工资钱包 财务经营"
+  },
+  {
+    "id": "bank",
+    "name": "银行资金",
+    "category": "财务经营",
+    "keywords": "bank 银行资金 财务经营"
+  },
+  {
+    "id": "calculator",
+    "name": "核算计算",
+    "category": "财务经营",
+    "keywords": "calculator 核算计算 财务经营"
+  },
+  {
+    "id": "coins",
+    "name": "成本费用",
+    "category": "财务经营",
+    "keywords": "coins 成本费用 财务经营"
+  },
+  {
+    "id": "creditCard",
+    "name": "付款结算",
+    "category": "财务经营",
+    "keywords": "creditCard 付款结算 财务经营"
+  },
+  {
+    "id": "pieChart",
+    "name": "占比分析",
+    "category": "财务经营",
+    "keywords": "pieChart 占比分析 财务经营"
+  },
+  {
+    "id": "growth",
+    "name": "业绩增长",
+    "category": "财务经营",
+    "keywords": "growth 业绩增长 财务经营"
+  },
+  {
+    "id": "goal",
+    "name": "销售目标",
+    "category": "客户营销",
+    "keywords": "goal 销售目标 客户营销"
+  },
+  {
+    "id": "handshake",
+    "name": "客户合作",
+    "category": "客户营销",
+    "keywords": "handshake 客户合作 客户营销"
+  },
+  {
+    "id": "megaphone",
+    "name": "营销活动",
+    "category": "客户营销",
+    "keywords": "megaphone 营销活动 客户营销"
+  },
+  {
+    "id": "funnel",
+    "name": "销售漏斗",
+    "category": "客户营销",
+    "keywords": "funnel 销售漏斗 客户营销"
+  },
+  {
+    "id": "customer",
+    "name": "客户档案",
+    "category": "客户营销",
+    "keywords": "customer 客户档案 客户营销"
+  },
+  {
+    "id": "quote",
+    "name": "报价价格",
+    "category": "客户营销",
+    "keywords": "quote 报价价格 客户营销"
+  },
+  {
+    "id": "phone",
+    "name": "电话联络",
+    "category": "组织人事",
+    "keywords": "phone 电话联络 组织人事"
+  },
+  {
+    "id": "mail",
+    "name": "工作邮箱",
+    "category": "组织人事",
+    "keywords": "mail 工作邮箱 组织人事"
+  },
+  {
+    "id": "addressBook",
+    "name": "企业通讯录",
+    "category": "组织人事",
+    "keywords": "addressBook 企业通讯录 组织人事"
+  },
+  {
+    "id": "badge",
+    "name": "员工档案",
+    "category": "组织人事",
+    "keywords": "badge 员工档案 组织人事"
+  },
+  {
+    "id": "organization",
+    "name": "组织架构",
+    "category": "组织人事",
+    "keywords": "organization 组织架构 组织人事"
+  },
+  {
+    "id": "graduation",
+    "name": "培训学习",
+    "category": "组织人事",
+    "keywords": "graduation 培训学习 组织人事"
+  },
+  {
+    "id": "award",
+    "name": "绩效荣誉",
+    "category": "组织人事",
+    "keywords": "award 绩效荣誉 组织人事"
+  },
+  {
+    "id": "attendance",
+    "name": "考勤打卡",
+    "category": "组织人事",
+    "keywords": "attendance 考勤打卡 组织人事"
+  },
+  {
+    "id": "vacation",
+    "name": "请假休假",
+    "category": "组织人事",
+    "keywords": "vacation 请假休假 组织人事"
+  },
+  {
+    "id": "flask",
+    "name": "研发实验",
+    "category": "研发项目",
+    "keywords": "flask 研发实验 研发项目"
+  },
+  {
+    "id": "chip",
+    "name": "芯片方案",
+    "category": "研发项目",
+    "keywords": "chip 芯片方案 研发项目"
+  },
+  {
+    "id": "circuit",
+    "name": "电路设计",
+    "category": "研发项目",
+    "keywords": "circuit 电路设计 研发项目"
+  },
+  {
+    "id": "bolt",
+    "name": "电源功率",
+    "category": "研发项目",
+    "keywords": "bolt 电源功率 研发项目"
+  },
+  {
+    "id": "wrench",
+    "name": "技术处理",
+    "category": "研发项目",
+    "keywords": "wrench 技术处理 研发项目"
+  },
+  {
+    "id": "kanban",
+    "name": "任务看板",
+    "category": "研发项目",
+    "keywords": "kanban 任务看板 研发项目"
+  },
+  {
+    "id": "gantt",
+    "name": "项目排期",
+    "category": "研发项目",
+    "keywords": "gantt 项目排期 研发项目"
+  },
+  {
+    "id": "flag",
+    "name": "项目里程碑",
+    "category": "研发项目",
+    "keywords": "flag 项目里程碑 研发项目"
+  },
+  {
+    "id": "testTube",
+    "name": "测试验证",
+    "category": "研发项目",
+    "keywords": "testTube 测试验证 研发项目"
+  },
+  {
+    "id": "package",
+    "name": "物料样品",
+    "category": "供应链",
+    "keywords": "package 物料样品 供应链"
+  },
+  {
+    "id": "warehouse",
+    "name": "仓库库存",
+    "category": "供应链",
+    "keywords": "warehouse 仓库库存 供应链"
+  },
+  {
+    "id": "cart",
+    "name": "采购申请",
+    "category": "供应链",
+    "keywords": "cart 采购申请 供应链"
+  },
+  {
+    "id": "truck",
+    "name": "物流寄送",
+    "category": "供应链",
+    "keywords": "truck 物流寄送 供应链"
+  },
+  {
+    "id": "barcode",
+    "name": "物料编码",
+    "category": "供应链",
+    "keywords": "barcode 物料编码 供应链"
+  },
+  {
+    "id": "boxes",
+    "name": "库存盘点",
+    "category": "供应链",
+    "keywords": "boxes 库存盘点 供应链"
+  },
+  {
+    "id": "factory",
+    "name": "生产制造",
+    "category": "供应链",
+    "keywords": "factory 生产制造 供应链"
+  },
+  {
+    "id": "clipboardCheck",
+    "name": "审批验收",
+    "category": "流程文档",
+    "keywords": "clipboardCheck 审批验收 流程文档"
+  },
+  {
+    "id": "gitBranch",
+    "name": "条件分支",
+    "category": "流程文档",
+    "keywords": "gitBranch 条件分支 流程文档"
+  },
+  {
+    "id": "folder",
+    "name": "文件分类",
+    "category": "流程文档",
+    "keywords": "folder 文件分类 流程文档"
+  },
+  {
+    "id": "folderOpen",
+    "name": "共享资料",
+    "category": "流程文档",
+    "keywords": "folderOpen 共享资料 流程文档"
+  },
+  {
+    "id": "bookOpen",
+    "name": "知识手册",
+    "category": "流程文档",
+    "keywords": "bookOpen 知识手册 流程文档"
+  },
+  {
+    "id": "fileChart",
+    "name": "经营报表",
+    "category": "流程文档",
+    "keywords": "fileChart 经营报表 流程文档"
+  },
+  {
+    "id": "signature",
+    "name": "签字确认",
+    "category": "流程文档",
+    "keywords": "signature 签字确认 流程文档"
+  },
+  {
+    "id": "archive",
+    "name": "归档历史",
+    "category": "流程文档",
+    "keywords": "archive 归档历史 流程文档"
+  },
+  {
+    "id": "lock",
+    "name": "访问权限",
+    "category": "平台管理",
+    "keywords": "lock 访问权限 平台管理"
+  },
+  {
+    "id": "key",
+    "name": "授权凭据",
+    "category": "平台管理",
+    "keywords": "key 授权凭据 平台管理"
+  },
+  {
+    "id": "database",
+    "name": "数据管理",
+    "category": "平台管理",
+    "keywords": "database 数据管理 平台管理"
+  },
+  {
+    "id": "plug",
+    "name": "集成连接",
+    "category": "平台管理",
+    "keywords": "plug 集成连接 平台管理"
+  },
+  {
+    "id": "sliders",
+    "name": "规则配置",
+    "category": "平台管理",
+    "keywords": "sliders 规则配置 平台管理"
+  },
+  {
+    "id": "audit",
+    "name": "审计追溯",
+    "category": "平台管理",
+    "keywords": "audit 审计追溯 平台管理"
+  },
+  {
+    "id": "network",
+    "name": "系统节点",
+    "category": "平台管理",
+    "keywords": "network 系统节点 平台管理"
+  },
+  {
+    "id": "messageSquare",
+    "name": "沟通反馈",
+    "category": "客户营销",
+    "keywords": "messageSquare 沟通反馈 客户营销"
+  }
+]

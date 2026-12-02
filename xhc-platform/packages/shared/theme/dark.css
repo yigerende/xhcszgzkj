@@ -1,0 +1,38 @@
+/* Shared semantic tokens. Explicit styles and the build-time legacy palette
+   adapter complement the official Element Plus dark tokens. Images are intact. */
+@media screen {
+html[data-theme=dark]{color-scheme:dark;background:#0f1726;color:#d7e1f0}
+html[data-theme=dark],html[data-theme=dark] .ep-mode,html[data-theme=dark] .m-shell,html[data-theme=dark] .assistant-client{
+ --portal-card-surface:#192334;--portal-soft-surface:#202d41;--portal-card-border:#2b3a50;
+ --bg:#0f1726;--white:#192334;--surface:#192334;--surface-soft:#202d41;
+ --ink:#e0e8f5;--text:#becbdd;--muted:#93a5bf;--subtle:#8c9fb9;
+ --line:#2b3a50;--line-strong:#3c4e68;--primary:#769ff3;--primary-hover:#9bbaf9;--primary-soft:#203354;--primary-border:#405e8b;
+ --blue:#7fa9ff;--blue-soft:#203354;--blue-line:#405e8b;
+ --success:#7ed4ad;--success-soft:#1b342f;--success-border:#305b4c;
+ --amber:#e1bd7b;--warning-soft:#352f25;--warning-border:#665438;
+ --red:#ed98a3;--danger-soft:#392a34;--danger-border:#65414e;
+ --chart-grid:#2b3a50;--chart-line:#9db2d1;--shadow:0 3px 18px #0003;
+ --el-bg-color:#192334;--el-bg-color-page:#0f1726;--el-bg-color-overlay:#202d41;
+ --el-fill-color-blank:#192334;--el-text-color-primary:#e0e8f5;--el-text-color-regular:#becbdd;
+ --el-text-color-secondary:#93a5bf;--el-border-color:#3c4e68;--el-border-color-light:#2b3a50;--el-border-color-lighter:#26354a;
+ --van-background:#0f1726;--van-background-2:#192334;--van-background-3:#202d41;--van-text-color:#e0e8f5;--van-text-color-2:#aabbcf;--van-text-color-3:#879bb7;--van-border-color:#2b3a50;--van-active-color:#263954;--van-cell-background:#192334;--van-popup-background:#192334;--van-search-background:#192334;--van-field-input-text-color:#e0e8f5;--van-field-placeholder-text-color:#879bb7;--van-dialog-background:#192334;--van-button-default-background:#192334;--van-button-default-color:#d7e1f0;--van-button-default-border-color:#3c4e68;
+}
+html[data-theme=dark] body{background:#0f1726;color:#becbdd}
+html[data-theme=dark] :is(.ep-portal-page,.pd-mobile){--portal-background:#0f1726;background:#0f1726!important}
+html[data-theme=dark] :is(.portal-widget,.portal-extra-widget,.pw-widget,.portal-analytics){--widget-background:#192334;--widget-border:#2b3a50}
+html[data-theme=dark] .el-button--primary{--el-button-text-color:#fff;--el-button-bg-color:#3568cf;--el-button-hover-bg-color:#497cde;--el-button-border-color:#3568cf;--el-button-hover-border-color:#497cde}
+html[data-theme=dark] :is(.portal-banner,.pw-banner,.ep-welcome,.wd-emblem) {color:#fff}
+html[data-theme=dark] :is(.el-popper,.el-dialog,.van-popup){color:#d7e1f0}
+html[data-theme=dark] :is(.el-table,.el-tree){--el-fill-color-blank:#192334;--el-table-header-bg-color:#202d41;--el-table-tr-bg-color:#192334;--el-table-row-hover-bg-color:#25364e}
+html[data-theme=dark] :is(.pd-workplace,.pd-focus){--workplace-ink:#d7e1f0;--workplace-muted:#94a9c4;--focus-ink:#d7e1f0;--focus-muted:#94a9c4;--focus-border:#2b3a50}
+html[data-theme=dark] .theme-toggle{color:#b8c9e1}
+html[data-theme=dark] .theme-toggle:hover{background:#263954;color:#b8d0ff}
+html[data-theme=dark] .portal-canvas[style]{background:#111d30!important}
+html[data-theme=dark] .company-carousel .company-dots .active:before{background:#fff!important}
+html[data-theme=dark] .m-shell:has(.pm-company){background:#0f1726!important}
+html[data-theme=dark] .pm-company .portal-widget-apps[style]{background:transparent!important;border-color:transparent!important}
+html[data-theme=dark] .model-input-scroll :is(input,select,textarea):disabled{background:#202d41!important;color:#b4c4d9!important;border-color:#354660}
+/* Configuration colours remain stored unchanged; dark mode is presentation only. */
+html[data-theme=dark] .portal-widget[style],html[data-theme=dark] .portal-extra-widget[style]{background-color:#192334!important;border-color:#2b3a50!important}
+}
+@media print{html[data-theme]{color-scheme:light!important;background:white!important}html[data-theme] body{background:white!important;color:#17263b!important}}

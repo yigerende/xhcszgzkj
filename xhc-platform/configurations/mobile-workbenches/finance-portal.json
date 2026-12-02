@@ -1,0 +1,422 @@
+{
+  "gap": 16,
+  "name": "财务管理 · 移动工作台",
+  "pages": [
+    {
+      "id": "main",
+      "title": "工作台",
+      "scopeEnabled": false
+    }
+  ],
+  "theme": "blue",
+  "banner": {
+    "note": "",
+    "title": "财务工作台",
+    "motion": true,
+    "density": "slim",
+    "eyebrow": "",
+    "visible": true,
+    "subtitle": "",
+    "textColor": "#ffffff",
+    "decoration": "circuit",
+    "showGreeting": false,
+    "backgroundEnd": "#3a77d1",
+    "backgroundStart": "#193d79"
+  },
+  "columns": 12,
+  "padding": 0,
+  "widgets": [
+    {
+      "id": "module_summary",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "kpi",
+      "query": "",
+      "title": "业务概览",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "analysis": {
+        "chart": "line",
+        "accent": "#367bf5",
+        "metrics": [
+          {
+            "id": "count_batches",
+            "unit": "条",
+            "label": "核算批次",
+            "domain": "finance",
+            "target": null,
+            "filters": [],
+            "warning": null,
+            "currency": "CNY",
+            "sourceId": "pay_batch",
+            "statuses": [],
+            "timeMode": "snapshot",
+            "dateField": "@created",
+            "direction": "higher",
+            "precision": 0,
+            "scopeMode": "authorized",
+            "scopeNote": "",
+            "sourceType": "model",
+            "valueField": "",
+            "aggregation": "count",
+            "description": "授权范围内当前记录数量",
+            "formulaNote": "",
+            "secondField": "",
+            "snapshotMode": "all",
+            "versionScope": "compatible",
+            "schemaVersion": 2,
+            "scopePersonField": "",
+            "snapshotGroupField": "",
+            "scopeDepartmentField": ""
+          },
+          {
+            "id": "count_payment",
+            "unit": "条",
+            "label": "发放登记",
+            "domain": "finance",
+            "target": null,
+            "filters": [],
+            "warning": null,
+            "currency": "CNY",
+            "sourceId": "pay_payment",
+            "statuses": [],
+            "timeMode": "snapshot",
+            "dateField": "@created",
+            "direction": "higher",
+            "precision": 0,
+            "scopeMode": "authorized",
+            "scopeNote": "",
+            "sourceType": "model",
+            "valueField": "",
+            "aggregation": "count",
+            "description": "授权范围内当前记录数量",
+            "formulaNote": "",
+            "secondField": "",
+            "snapshotMode": "all",
+            "versionScope": "compatible",
+            "schemaVersion": 2,
+            "scopePersonField": "",
+            "snapshotGroupField": "",
+            "scopeDepartmentField": ""
+          }
+        ],
+        "dimension": "@status",
+        "kpiLayout": "overview",
+        "stageOrder": []
+      },
+      "audience": [],
+      "sourceId": "",
+      "showHeader": false,
+      "mobileOrder": 0,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "daily_tasks",
+      "mode": "tasks",
+      "span": 12,
+      "tone": "card",
+      "type": "work",
+      "query": "",
+      "title": "待我处理",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "c5693375-2312-4fdc-84c0-773355df0ac8",
+      "appearance": {
+        "icon": "flow",
+        "accent": "#3567bd",
+        "caption": "当前需要我办理的审批事项",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "showHeader": true,
+      "mobileOrder": 1,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "daily_shortcuts",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "apps",
+      "query": "",
+      "title": "常用办理",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [
+        "menu:custom:7527e0d7a3be41608bc5ab1ac35acc7d",
+        "menu:custom:d04616c119c34285b86c65d378393c29",
+        "menu:custom:43e3d359f47d424e8d0a4e135df0fcc8",
+        "menu:custom:0aee6d43e3c04fa4b20a48a9e7bf06a6",
+        "menu:custom:ea80629b73f0419683d2d72f1d79ba7c",
+        "menu:custom:824156b6202f44b5b29e3c3a1932ae16",
+        "menu:custom:72a667cb71b44b118db68d87cd7974ac",
+        "menu:custom:7fd8ab3a63014d0788969b18c8b78ca7"
+      ],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "icon": "grid",
+        "accent": "#3567bd",
+        "caption": "入口随当前岗位和菜单授权展示",
+        "density": "compact",
+        "emphasis": "standard",
+        "menuIcons": {
+          "menu:custom:0aee6d43e3c04fa4b20a48a9e7bf06a6": "coins",
+          "menu:custom:43e3d359f47d424e8d0a4e135df0fcc8": "wallet",
+          "menu:custom:72a667cb71b44b118db68d87cd7974ac": "pieChart",
+          "menu:custom:7527e0d7a3be41608bc5ab1ac35acc7d": "calculator",
+          "menu:custom:7fd8ab3a63014d0788969b18c8b78ca7": "fileChart",
+          "menu:custom:824156b6202f44b5b29e3c3a1932ae16": "creditCard",
+          "menu:custom:d04616c119c34285b86c65d378393c29": "receipt",
+          "menu:custom:ea80629b73f0419683d2d72f1d79ba7c": "growth"
+        },
+        "appsLayout": "panel",
+        "appsColumns": 4,
+        "shortcutOrder": "selected",
+        "mobileMenuLimit": 8,
+        "mobileMenuLabels": {
+          "menu:custom:7527e0d7a3be41608bc5ab1ac35acc7d": "核算批次",
+          "menu:custom:d04616c119c34285b86c65d378393c29": "工资核算",
+          "menu:custom:43e3d359f47d424e8d0a4e135df0fcc8": "工资发放",
+          "menu:custom:0aee6d43e3c04fa4b20a48a9e7bf06a6": "调整补发",
+          "menu:custom:ea80629b73f0419683d2d72f1d79ba7c": "应收核对",
+          "menu:custom:824156b6202f44b5b29e3c3a1932ae16": "应付核对",
+          "menu:custom:72a667cb71b44b118db68d87cd7974ac": "人工成本",
+          "menu:custom:7fd8ab3a63014d0788969b18c8b78ca7": "经营损益"
+        }
+      },
+      "showHeader": true,
+      "mobileOrder": 2,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "batches",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "核算批次办理",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [
+        {
+          "id": "ADMIN",
+          "type": "ROLE",
+          "maxLevel": 100,
+          "minLevel": 0,
+          "descendants": false
+        },
+        {
+          "id": "PAYROLL_OPERATOR",
+          "type": "ROLE",
+          "maxLevel": 100,
+          "minLevel": 0,
+          "descendants": false
+        },
+        {
+          "id": "PAYROLL_REVIEW",
+          "type": "ROLE",
+          "maxLevel": 100,
+          "minLevel": 0,
+          "descendants": false
+        }
+      ],
+      "sourceId": "pay_batch",
+      "appearance": {
+        "icon": "clipboardCheck",
+        "accent": "#3567bd",
+        "caption": "",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "recordView": "main",
+      "showHeader": true,
+      "mobileOrder": 3,
+      "mobileVisible": true,
+      "recordDisplay": {
+        "fields": [
+          "period",
+          "status"
+        ],
+        "dueField": "",
+        "dataScope": "AUTHORIZED",
+        "overdueOnly": false,
+        "personField": "",
+        "statusField": "",
+        "closedValues": [],
+        "completedField": ""
+      },
+      "desktopVisible": true
+    },
+    {
+      "id": "payment",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "发放登记与核对",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [
+        {
+          "id": "ADMIN",
+          "type": "ROLE",
+          "maxLevel": 100,
+          "minLevel": 0,
+          "descendants": false
+        },
+        {
+          "id": "PAYROLL_CASHIER",
+          "type": "ROLE",
+          "maxLevel": 100,
+          "minLevel": 0,
+          "descendants": false
+        },
+        {
+          "id": "PAYROLL_REVIEW",
+          "type": "ROLE",
+          "maxLevel": 100,
+          "minLevel": 0,
+          "descendants": false
+        }
+      ],
+      "sourceId": "pay_payment",
+      "appearance": {
+        "icon": "clipboardCheck",
+        "accent": "#3567bd",
+        "caption": "",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "recordView": "main",
+      "showHeader": true,
+      "mobileOrder": 4,
+      "mobileVisible": true,
+      "recordDisplay": {
+        "fields": [
+          "person",
+          "period",
+          "paid_on"
+        ],
+        "dueField": "",
+        "dataScope": "AUTHORIZED",
+        "overdueOnly": false,
+        "personField": "",
+        "statusField": "",
+        "closedValues": [],
+        "completedField": ""
+      },
+      "desktopVisible": true
+    }
+  ],
+  "audience": [
+    {
+      "id": "ADMIN",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "PAYROLL_OPERATOR",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "PAYROLL_REVIEW",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "PAYROLL_CASHIER",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "FINANCE_OPERATOR",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "FINANCE_REVIEW",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "53a80930-22cb-4747-ae80-98de8197bf8d",
+      "type": "POSITION",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "c0276b36-6a6c-4754-867d-9a18aaf91b86",
+      "type": "POSITION",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "71979a05-ce46-4dce-92e2-100793bcc2a3",
+      "type": "DEPARTMENT",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": true
+    }
+  ],
+  "maxWidth": 1600,
+  "priority": 40,
+  "dashboard": {
+    "enabled": false,
+    "defaultPeriod": "year"
+  },
+  "isDefault": false,
+  "autoAssign": false,
+  "background": "#f4f6fa",
+  "navigation": {
+    "icon": "wallet",
+    "featured": false,
+    "placement": "sidebar",
+    "sortOrder": 35,
+    "standalone": false,
+    "description": "核算批次、发放登记与财务审批，清楚掌握办理进度。",
+    "showEntries": false
+  },
+  "layoutStyle": "workplace",
+  "contentStyle": "focus",
+  "mobileLayout": "workspace"
+}

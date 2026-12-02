@@ -1,0 +1,3540 @@
+{
+  "version": 2,
+  "application": "芯华超研发管理",
+  "roles": {
+    "RD_MEMBER": "研发执行人员",
+    "RD_MANAGER": "研发管理人员",
+    "RD_SALES": "研发立项业务员",
+    "RD_FINANCE": "研发成本核算",
+    "RD_EXECUTIVE": "研发经营查看"
+  },
+  "models": [
+    {
+      "id": "rd_project",
+      "name": "研发项目",
+      "description": "通过平台建模、流程、权限和门户配置搭建；正式空台账，不含原型演示数据。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "研发项目名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "customer",
+            "label": "关联 CRM 客户",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "customers"
+            }
+          },
+          {
+            "key": "request",
+            "label": "立项申请",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_request"
+            }
+          },
+          {
+            "key": "applicant",
+            "label": "立项业务员",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "研发负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "priority",
+            "label": "项目优先级",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "正常项目",
+              "加急插单"
+            ]
+          },
+          {
+            "key": "status",
+            "label": "项目总状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "立项完成",
+              "DI阶段",
+              "客户确认阶段",
+              "发货",
+              "项目完成",
+              "验收未通过"
+            ]
+          },
+          {
+            "key": "power",
+            "label": "方案功率 / 规格",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "protocol",
+            "label": "协议与方案平台",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_start",
+            "label": "预计开始",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_end",
+            "label": "预计结束",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "actual_start",
+            "label": "实际开始",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "actual_end",
+            "label": "实际结束",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "estimated_hours",
+            "label": "预计总工时",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "requirements",
+            "label": "技术要求 / 验收标准",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "notes",
+            "label": "风险与备注",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "customer",
+              "width": 170
+            },
+            {
+              "field": "status",
+              "width": 170
+            },
+            {
+              "field": "priority",
+              "width": 170
+            },
+            {
+              "field": "manager",
+              "width": 170
+            },
+            {
+              "field": "plan_end",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status",
+            "priority"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "研发协作 / 配置应用",
+          "subtitle": "连接客户需求、研发任务与交付，让每项投入有据可查。",
+          "views": [
+            {
+              "id": "main",
+              "name": "研发项目总览",
+              "type": "LIST",
+              "columns": [
+                "customer",
+                "status",
+                "priority",
+                "manager",
+                "plan_end"
+              ]
+            },
+            {
+              "id": "board",
+              "name": "项目状态看板",
+              "type": "BOARD",
+              "columns": [
+                "customer",
+                "manager",
+                "plan_end"
+              ],
+              "groupField": "status"
+            },
+            {
+              "id": "global",
+              "name": "全局项目管理",
+              "type": "ANALYSIS",
+              "columns": [
+                "customer",
+                "status",
+                "manager",
+                "plan_end"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "tasks",
+              "title": "研发子任务",
+              "model": "rd_task",
+              "field": "project",
+              "columns": [
+                "task_type",
+                "status",
+                "assignee",
+                "plan_end",
+                "estimated_hours"
+              ],
+              "create": true
+            },
+            {
+              "id": "hours",
+              "title": "项目工时",
+              "model": "rd_hours",
+              "field": "project",
+              "columns": [
+                "person",
+                "work_date",
+                "hours",
+                "status"
+              ],
+              "create": false
+            },
+            {
+              "id": "deliveries",
+              "title": "交付资料",
+              "model": "rd_delivery",
+              "field": "project",
+              "columns": [
+                "task",
+                "document",
+                "revision_note",
+                "submitted_by"
+              ],
+              "create": true
+            },
+            {
+              "id": "changes",
+              "title": "变更与整改",
+              "model": "rd_change",
+              "field": "project",
+              "columns": [
+                "change_type",
+                "status",
+                "owner",
+                "due_date"
+              ],
+              "create": true
+            },
+            {
+              "id": "sales",
+              "title": "销售与回款来源",
+              "model": "rd_revenue",
+              "field": "project",
+              "columns": [
+                "source_doc",
+                "amount_type",
+                "amount",
+                "currency",
+                "sync_state"
+              ],
+              "create": false
+            },
+            {
+              "id": "costs",
+              "title": "人工成本来源",
+              "model": "rd_labor_cost",
+              "field": "project",
+              "columns": [
+                "person",
+                "period",
+                "allocated_cost",
+                "sync_state"
+              ],
+              "create": false
+            }
+          ],
+          "metrics": [
+            {
+              "id": "tasks",
+              "label": "子任务数",
+              "source": "tasks",
+              "op": "COUNT",
+              "unit": "项"
+            },
+            {
+              "id": "completed",
+              "label": "已完成子任务",
+              "source": "tasks",
+              "op": "COUNT",
+              "unit": "项",
+              "filters": {
+                "status": "已完成"
+              }
+            },
+            {
+              "id": "planned",
+              "label": "任务预计工时",
+              "source": "tasks",
+              "op": "SUM",
+              "unit": "h",
+              "field": "estimated_hours"
+            },
+            {
+              "id": "hours",
+              "label": "确认工时",
+              "source": "hours",
+              "op": "SUM",
+              "unit": "h",
+              "field": "hours",
+              "filters": {
+                "status": "已确认"
+              }
+            },
+            {
+              "id": "sales",
+              "label": "金蝶销售金额",
+              "source": "sales",
+              "op": "SUM",
+              "unit": "元",
+              "field": "amount",
+              "pendingSource": "金蝶销售"
+            },
+            {
+              "id": "salary",
+              "label": "人工投入",
+              "source": "costs",
+              "op": "SUM",
+              "unit": "元",
+              "field": "allocated_cost",
+              "pendingSource": "人事工资及分摊口径"
+            }
+          ],
+          "summaryFields": [
+            "customer",
+            "manager",
+            "applicant",
+            "priority",
+            "plan_start",
+            "plan_end"
+          ],
+          "createLabel": "新增记录",
+          "statusField": "status",
+          "priorityField": "priority",
+          "planStart": "plan_start",
+          "planEnd": "plan_end",
+          "actualStart": "actual_start",
+          "actualEnd": "actual_end",
+          "sourceNotice": "工时按任务登记并审核。飞书考勤仅作出勤依据；工资成本、金蝶销售和回款独立核对，未接入不展示估算金额。"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "initial_status",
+              "name": "新建时设置初始状态",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "立项完成"
+                }
+              ]
+            },
+            {
+              "id": "initial_priority",
+              "conditions": [
+                {
+                  "field": "priority",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "priority",
+                  "value": "正常项目"
+                }
+              ]
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "type": "DATE_ORDER",
+            "start": "plan_start",
+            "end": "plan_end",
+            "message": "结束日期不能早于开始日期"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "actual_start",
+            "end": "actual_end",
+            "message": "结束日期不能早于开始日期"
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER",
+        "RD_SALES",
+        "RD_FINANCE",
+        "RD_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_task",
+      "name": "研发子任务",
+      "description": "通过平台建模、流程、权限和门户配置搭建；正式空台账，不含原型演示数据。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "任务名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "project",
+            "label": "所属主项目",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_project"
+            }
+          },
+          {
+            "key": "task_type",
+            "label": "任务类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "选型立项",
+              "原理图",
+              "Layout",
+              "制样",
+              "首次调试",
+              "二次调试",
+              "技术资料报告"
+            ]
+          },
+          {
+            "key": "assignee",
+            "label": "执行工程师",
+            "type": "person",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "reviewer",
+            "label": "验收负责人",
+            "type": "person",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "任务状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待分配",
+              "待开始",
+              "进行中",
+              "待验收",
+              "已完成",
+              "需返工",
+              "暂停"
+            ]
+          },
+          {
+            "key": "priority",
+            "label": "优先级",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "正常项目",
+              "加急插单"
+            ]
+          },
+          {
+            "key": "plan_start",
+            "label": "预计开始",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_end",
+            "label": "预计结束",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "actual_start",
+            "label": "实际开始",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "actual_end",
+            "label": "实际结束",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "estimated_hours",
+            "label": "预计工时",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "acceptance",
+            "label": "任务要求 / 验收标准",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "document",
+            "label": "最新交付文档",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "DOCUMENT",
+              "target": "documents"
+            }
+          },
+          {
+            "key": "delivery_note",
+            "label": "交付说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "rework_reason",
+            "label": "返工原因",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "risk",
+            "label": "风险与阻塞",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "project",
+              "width": 170
+            },
+            {
+              "field": "task_type",
+              "width": 170
+            },
+            {
+              "field": "status",
+              "width": 170
+            },
+            {
+              "field": "assignee",
+              "width": 170
+            },
+            {
+              "field": "plan_end",
+              "width": 170
+            },
+            {
+              "field": "estimated_hours",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status",
+            "task_type",
+            "priority"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "研发协作 / 配置应用",
+          "subtitle": "连接客户需求、研发任务与交付，让每项投入有据可查。",
+          "views": [
+            {
+              "id": "main",
+              "name": "研发任务台账",
+              "type": "LIST",
+              "columns": [
+                "project",
+                "task_type",
+                "status",
+                "assignee",
+                "plan_end"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的研发任务",
+              "type": "LIST",
+              "columns": [
+                "project",
+                "task_type",
+                "status",
+                "plan_end"
+              ],
+              "userField": "assignee"
+            },
+            {
+              "id": "board",
+              "name": "任务看板",
+              "type": "BOARD",
+              "columns": [
+                "project",
+                "assignee",
+                "plan_end",
+                "estimated_hours"
+              ],
+              "groupField": "status"
+            },
+            {
+              "id": "schedule",
+              "name": "研发排期",
+              "type": "SCHEDULE",
+              "columns": [
+                "project",
+                "assignee",
+                "plan_start",
+                "plan_end"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "hours",
+              "title": "工时记录",
+              "model": "rd_hours",
+              "field": "task",
+              "columns": [
+                "person",
+                "work_date",
+                "hours",
+                "status"
+              ],
+              "create": true
+            },
+            {
+              "id": "deliveries",
+              "title": "交付版本",
+              "model": "rd_delivery",
+              "field": "task",
+              "columns": [
+                "document",
+                "revision_note",
+                "submitted_by"
+              ],
+              "create": true
+            },
+            {
+              "id": "changes",
+              "title": "任务问题",
+              "model": "rd_change",
+              "field": "task",
+              "columns": [
+                "change_type",
+                "status",
+                "owner"
+              ],
+              "create": true
+            }
+          ],
+          "metrics": [
+            {
+              "id": "hours",
+              "label": "已确认工时",
+              "source": "hours",
+              "op": "SUM",
+              "unit": "h",
+              "field": "hours",
+              "filters": {
+                "status": "已确认"
+              }
+            },
+            {
+              "id": "deliveries",
+              "label": "交付版本",
+              "source": "deliveries",
+              "op": "COUNT",
+              "unit": "项"
+            }
+          ],
+          "summaryFields": [
+            "project",
+            "assignee",
+            "reviewer",
+            "task_type",
+            "plan_start",
+            "plan_end"
+          ],
+          "createLabel": "新增记录",
+          "statusField": "status",
+          "priorityField": "priority",
+          "ownerField": "assignee",
+          "planStart": "plan_start",
+          "planEnd": "plan_end",
+          "actualStart": "actual_start",
+          "actualEnd": "actual_end"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "initial_status",
+              "name": "新建时设置初始状态",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "待分配"
+                }
+              ]
+            },
+            {
+              "id": "initial_priority",
+              "conditions": [
+                {
+                  "field": "priority",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "priority",
+                  "value": "正常项目"
+                }
+              ]
+            },
+            {
+              "id": "required_1e5be85e5bc",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EQ",
+                  "value": "待开始"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "REQUIRED",
+                  "field": "assignee"
+                }
+              ]
+            },
+            {
+              "id": "required_2e8bf9be8a1",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EQ",
+                  "value": "进行中"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "REQUIRED",
+                  "field": "assignee"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "actual_start"
+                }
+              ]
+            },
+            {
+              "id": "required_5e5be85e9aa",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EQ",
+                  "value": "待验收"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "REQUIRED",
+                  "field": "assignee"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "actual_start"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "document"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "delivery_note"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "actual_end"
+                }
+              ]
+            },
+            {
+              "id": "required_5e5b7b2e5ae",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EQ",
+                  "value": "已完成"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "REQUIRED",
+                  "field": "assignee"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "actual_start"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "document"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "delivery_note"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "actual_end"
+                }
+              ]
+            },
+            {
+              "id": "rework_reason",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EQ",
+                  "value": "需返工"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "REQUIRED",
+                  "field": "rework_reason"
+                }
+              ]
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "type": "TRANSITION",
+            "field": "status",
+            "initial": "待分配",
+            "message": "状态变更不符合配置路线或没有对应操作权限",
+            "rules": [
+              {
+                "from": "待分配",
+                "to": "待开始",
+                "permission": "action:rd_task_ready:execute"
+              },
+              {
+                "from": "待开始",
+                "to": "进行中",
+                "permission": "action:rd_task_start:execute"
+              },
+              {
+                "from": "需返工",
+                "to": "进行中",
+                "permission": "action:rd_task_start:execute"
+              },
+              {
+                "from": "进行中",
+                "to": "待验收",
+                "permission": "action:rd_task_submit:execute"
+              },
+              {
+                "from": "待验收",
+                "to": "已完成",
+                "permission": "action:rd_task_accept:execute"
+              },
+              {
+                "from": "待验收",
+                "to": "需返工",
+                "permission": "action:rd_task_rework:execute"
+              },
+              {
+                "from": "进行中",
+                "to": "暂停",
+                "permission": "action:rd_task_pause:execute"
+              },
+              {
+                "from": "暂停",
+                "to": "进行中",
+                "permission": "action:rd_task_resume:execute"
+              }
+            ]
+          },
+          {
+            "type": "RANGE",
+            "field": "estimated_hours",
+            "min": 0,
+            "max": 100000,
+            "message": "预计工时应在 0–100000 小时之间"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "plan_start",
+            "end": "plan_end",
+            "message": "结束日期不能早于开始日期"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "actual_start",
+            "end": "actual_end",
+            "message": "结束日期不能早于开始日期"
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER",
+        "RD_SALES",
+        "RD_FINANCE",
+        "RD_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_request",
+      "name": "研发项目立项申请",
+      "description": "通过平台建模、流程、权限和门户配置搭建；正式空台账，不含原型演示数据。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "申请项目名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "demand",
+            "label": "客户需求来源",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_demand"
+            }
+          },
+          {
+            "key": "customer",
+            "label": "关联 CRM 客户",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "customers"
+            }
+          },
+          {
+            "key": "priority",
+            "label": "项目类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "正常项目",
+              "加急插单"
+            ]
+          },
+          {
+            "key": "urgent_reason",
+            "label": "加急原因与业务影响",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "研发管理负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "power",
+            "label": "功率规格 / 产品型号",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "protocol",
+            "label": "协议与方案平台",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_start",
+            "label": "期望开始",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_end",
+            "label": "期望完成",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "requirements",
+            "label": "需求与总体验收标准",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "selected_tasks",
+            "label": "本项目选定的研发任务",
+            "type": "subtable",
+            "required": true,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "name",
+                  "label": "子任务名称",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "task_type",
+                  "label": "任务类型",
+                  "type": "select",
+                  "required": true,
+                  "width": 1,
+                  "options": [
+                    "选型立项",
+                    "原理图",
+                    "Layout",
+                    "制样",
+                    "首次调试",
+                    "二次调试",
+                    "技术资料报告"
+                  ]
+                },
+                {
+                  "key": "assignee",
+                  "label": "执行工程师",
+                  "type": "person",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "reviewer",
+                  "label": "验收负责人",
+                  "type": "person",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "plan_start",
+                  "label": "预计开始",
+                  "type": "date",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "plan_end",
+                  "label": "预计结束",
+                  "type": "date",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "estimated_hours",
+                  "label": "预计工时",
+                  "type": "number",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "acceptance",
+                  "label": "任务验收要求",
+                  "type": "textarea",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                }
+              ]
+            }
+          },
+          {
+            "key": "estimated_hours",
+            "label": "预计总工时",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "SUM",
+              "table": "selected_tasks",
+              "field": "estimated_hours",
+              "scale": 2
+            }
+          },
+          {
+            "key": "attachments",
+            "label": "需求附件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "customer",
+              "width": 170
+            },
+            {
+              "field": "priority",
+              "width": 170
+            },
+            {
+              "field": "manager",
+              "width": 170
+            },
+            {
+              "field": "plan_end",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "priority"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "研发协作 / 配置应用",
+          "subtitle": "连接客户需求、研发任务与交付，让每项投入有据可查。",
+          "views": [
+            {
+              "id": "main",
+              "name": "研发立项申请",
+              "type": "LIST",
+              "columns": [
+                "customer",
+                "priority",
+                "manager",
+                "plan_end"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "projects",
+              "title": "已生成研发项目",
+              "model": "rd_project",
+              "field": "request",
+              "columns": [
+                "title",
+                "status",
+                "manager",
+                "plan_end"
+              ],
+              "create": false
+            }
+          ],
+          "metrics": [],
+          "summaryFields": [
+            "customer",
+            "manager",
+            "priority",
+            "plan_start",
+            "plan_end"
+          ],
+          "createLabel": "新增记录",
+          "priorityField": "priority",
+          "planStart": "plan_start",
+          "planEnd": "plan_end",
+          "sourceNotice": "仅添加本项目需要的任务，不要求七类全部执行。保存后在「审批与操作」发起立项；研发管理人员可在审批中调整任务、人员和排期。",
+          "entryReference": "demand",
+          "entryMappings": {
+            "title": "title",
+            "customer": "customer",
+            "manager": "manager",
+            "priority": "priority",
+            "power": "power",
+            "protocol": "protocol",
+            "plan_start": "plan_start",
+            "plan_end": "plan_end",
+            "requirements": "requirements",
+            "attachments": "attachments"
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "initial_priority",
+              "conditions": [
+                {
+                  "field": "priority",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "priority",
+                  "value": "正常项目"
+                }
+              ]
+            },
+            {
+              "id": "urgent_reason",
+              "conditions": [
+                {
+                  "field": "priority",
+                  "op": "EQ",
+                  "value": "加急插单"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "REQUIRED",
+                  "field": "urgent_reason"
+                }
+              ]
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "type": "DATE_ORDER",
+            "start": "plan_start",
+            "end": "plan_end",
+            "message": "结束日期不能早于开始日期"
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "demand",
+            "mappings": {
+              "customer": "customer"
+            },
+            "message": "研发立项客户须与客户需求一致。"
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER",
+        "RD_SALES",
+        "RD_FINANCE",
+        "RD_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "RD_SALES",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_hours",
+      "name": "研发工时",
+      "description": "通过平台建模、流程、权限和门户配置搭建；正式空台账，不含原型演示数据。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "工作内容摘要",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "project",
+            "label": "所属项目",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_project"
+            }
+          },
+          {
+            "key": "task",
+            "label": "所属任务",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_task"
+            }
+          },
+          {
+            "key": "person",
+            "label": "工时人员",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "work_date",
+            "label": "工作日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "hours",
+            "label": "投入小时",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "work_note",
+            "label": "完成工作与产出",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "确认状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待确认",
+              "已确认",
+              "已退回"
+            ]
+          },
+          {
+            "key": "review_note",
+            "label": "确认 / 退回说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attendance_ref",
+            "label": "飞书考勤来源编号",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "project",
+              "width": 170
+            },
+            {
+              "field": "task",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "work_date",
+              "width": 170
+            },
+            {
+              "field": "hours",
+              "width": 170
+            },
+            {
+              "field": "status",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "研发协作 / 配置应用",
+          "subtitle": "连接客户需求、研发任务与交付，让每项投入有据可查。",
+          "views": [
+            {
+              "id": "main",
+              "name": "研发工时记录",
+              "type": "LIST",
+              "columns": [
+                "project",
+                "task",
+                "person",
+                "work_date",
+                "hours",
+                "status"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的工时",
+              "type": "LIST",
+              "columns": [
+                "project",
+                "task",
+                "work_date",
+                "hours",
+                "status"
+              ],
+              "userField": "person"
+            }
+          ],
+          "relations": [],
+          "metrics": [],
+          "summaryFields": [
+            "project",
+            "task",
+            "person",
+            "work_date",
+            "hours"
+          ],
+          "createLabel": "新增记录",
+          "statusField": "status",
+          "sourceNotice": "这是项目投入工时，不等于飞书出勤时长。工资和人工成本需后续人事模块按经确认的分摊口径核算。"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "initial_status",
+              "name": "新建时设置初始状态",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "待确认"
+                }
+              ]
+            },
+            {
+              "id": "confirmed_lock",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EQ",
+                  "value": "已确认"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "READ",
+                  "field": "project"
+                },
+                {
+                  "type": "READ",
+                  "field": "task"
+                },
+                {
+                  "type": "READ",
+                  "field": "person"
+                },
+                {
+                  "type": "READ",
+                  "field": "work_date"
+                },
+                {
+                  "type": "READ",
+                  "field": "hours"
+                },
+                {
+                  "type": "READ",
+                  "field": "work_note"
+                }
+              ]
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "type": "RANGE",
+            "field": "hours",
+            "min": 0.01,
+            "max": 24,
+            "message": "单条工时须大于 0 且不超过 24 小时"
+          },
+          {
+            "type": "REFERENCE_MATCH",
+            "reference": "task",
+            "source": "project",
+            "target": "project",
+            "message": "所选任务与项目不一致，请重新选择"
+          },
+          {
+            "type": "TRANSITION",
+            "field": "status",
+            "initial": "待确认",
+            "message": "状态变更不符合配置路线或没有对应操作权限",
+            "rules": [
+              {
+                "from": "待确认",
+                "to": "已确认",
+                "permission": "action:rd_hours_confirm_v2:execute"
+              },
+              {
+                "from": "待确认",
+                "to": "已退回",
+                "permission": "action:rd_hours_return_v2:execute"
+              },
+              {
+                "from": "已退回",
+                "to": "待确认",
+                "permission": "action:rd_hours_resubmit_v2:execute"
+              }
+            ]
+          },
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:rd_hours_confirm_v2:execute",
+            "message": "只能登记本人工时；代填需要工时确认权限"
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER",
+        "RD_SALES",
+        "RD_FINANCE",
+        "RD_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_delivery",
+      "name": "研发交付资料",
+      "description": "通过平台建模、流程、权限和门户配置搭建；正式空台账，不含原型演示数据。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "交付名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "project",
+            "label": "所属项目",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_project"
+            }
+          },
+          {
+            "key": "task",
+            "label": "所属任务",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_task"
+            }
+          },
+          {
+            "key": "document",
+            "label": "文档与固定版本",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "DOCUMENT",
+              "target": "documents"
+            }
+          },
+          {
+            "key": "revision_note",
+            "label": "版本说明 / 变更要点",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "submitted_by",
+            "label": "提交人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "delivered_on",
+            "label": "交付日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "补充附件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "project",
+              "width": 170
+            },
+            {
+              "field": "task",
+              "width": 170
+            },
+            {
+              "field": "document",
+              "width": 170
+            },
+            {
+              "field": "submitted_by",
+              "width": 170
+            },
+            {
+              "field": "delivered_on",
+              "width": 170
+            }
+          ],
+          "filters": [],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "研发协作 / 配置应用",
+          "subtitle": "连接客户需求、研发任务与交付，让每项投入有据可查。",
+          "views": [
+            {
+              "id": "main",
+              "name": "研发交付资料",
+              "type": "LIST",
+              "columns": [
+                "project",
+                "task",
+                "document",
+                "submitted_by",
+                "delivered_on"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [],
+          "summaryFields": [
+            "project",
+            "task",
+            "document",
+            "submitted_by",
+            "delivered_on"
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "关联文档保留所选版本；后续在线编辑形成新版本时不会替换已提交交付的证据。"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": []
+        },
+        "constraints": [
+          {
+            "type": "REFERENCE_MATCH",
+            "reference": "task",
+            "source": "project",
+            "target": "project",
+            "message": "所选任务与项目不一致，请重新选择"
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER",
+        "RD_SALES",
+        "RD_FINANCE",
+        "RD_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_change",
+      "name": "研发变更与整改",
+      "description": "通过平台建模、流程、权限和门户配置搭建；正式空台账，不含原型演示数据。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "问题 / 变更主题",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "project",
+            "label": "所属项目",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_project"
+            }
+          },
+          {
+            "key": "task",
+            "label": "关联任务",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_task"
+            }
+          },
+          {
+            "key": "change_type",
+            "label": "类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "需求变更",
+              "技术风险",
+              "质量整改",
+              "资源冲突",
+              "加急调整"
+            ]
+          },
+          {
+            "key": "owner",
+            "label": "处理负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "处理状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待处理",
+              "处理中",
+              "待复核",
+              "已关闭"
+            ]
+          },
+          {
+            "key": "due_date",
+            "label": "处理期限",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "description",
+            "label": "问题及影响",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "resolution",
+            "label": "处理方案与结果",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "证据附件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "project",
+              "width": 170
+            },
+            {
+              "field": "task",
+              "width": 170
+            },
+            {
+              "field": "change_type",
+              "width": 170
+            },
+            {
+              "field": "status",
+              "width": 170
+            },
+            {
+              "field": "owner",
+              "width": 170
+            },
+            {
+              "field": "due_date",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status",
+            "change_type"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "研发协作 / 配置应用",
+          "subtitle": "连接客户需求、研发任务与交付，让每项投入有据可查。",
+          "views": [
+            {
+              "id": "main",
+              "name": "变更与整改",
+              "type": "LIST",
+              "columns": [
+                "project",
+                "change_type",
+                "status",
+                "owner",
+                "due_date"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [],
+          "summaryFields": [
+            "project",
+            "task",
+            "change_type",
+            "status",
+            "owner",
+            "due_date"
+          ],
+          "createLabel": "新增记录",
+          "statusField": "status"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "initial_status",
+              "name": "新建时设置初始状态",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "待处理"
+                }
+              ]
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "type": "REFERENCE_MATCH",
+            "reference": "task",
+            "source": "project",
+            "target": "project",
+            "message": "所选任务与项目不一致，请重新选择"
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER",
+        "RD_SALES",
+        "RD_FINANCE",
+        "RD_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_attendance",
+      "name": "出勤核对来源",
+      "description": "通过平台建模、流程、权限和门户配置搭建；正式空台账，不含原型演示数据。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "来源记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "project",
+            "label": "关联项目",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_project"
+            }
+          },
+          {
+            "key": "source_system",
+            "label": "来源系统",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "飞书考勤"
+            ]
+          },
+          {
+            "key": "source_doc",
+            "label": "源单据编号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "source_line",
+            "label": "源行编号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "source_revision",
+            "label": "源修订号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "所属期间（YYYY-MM）",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "work_date",
+            "label": "考勤日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "attendance_hours",
+            "label": "出勤小时",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "exception",
+            "label": "异常说明",
+            "type": "textarea",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "currency",
+            "label": "币种",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "CNY",
+              "USD",
+              "EUR",
+              "HKD"
+            ]
+          },
+          {
+            "key": "tax_basis",
+            "label": "税口径",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "不适用",
+              "含税",
+              "不含税"
+            ]
+          },
+          {
+            "key": "sync_state",
+            "label": "核对状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待接入",
+              "待核对",
+              "已核对",
+              "需更正"
+            ]
+          },
+          {
+            "key": "correction_ref",
+            "label": "更正关联编号",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "checked_by",
+            "label": "核对人",
+            "type": "person",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "note",
+            "label": "核对备注",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "source_system",
+              "width": 170
+            },
+            {
+              "field": "source_doc",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "sync_state",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "sync_state"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "研发协作 / 配置应用",
+          "subtitle": "连接客户需求、研发任务与交付，让每项投入有据可查。",
+          "views": [
+            {
+              "id": "main",
+              "name": "出勤核对来源",
+              "type": "LIST",
+              "columns": [
+                "source_system",
+                "source_doc",
+                "period",
+                "sync_state"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [],
+          "summaryFields": [
+            "source_system",
+            "source_doc",
+            "period",
+            "sync_state"
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "飞书考勤尚未接入。当前仅建立来源结构，禁止以手填值或演示数冒充真实同步结果；源单行与修订去重、身份映射及对账须在实际连接时验收。"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": []
+        },
+        "constraints": []
+      },
+      "readRoles": [
+        "ADMIN",
+        "RD_FINANCE",
+        "RD_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "RD_FINANCE"
+      ]
+    },
+    {
+      "id": "rd_labor_cost",
+      "name": "人工成本归集来源",
+      "description": "通过平台建模、流程、权限和门户配置搭建；正式空台账，不含原型演示数据。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "来源记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "project",
+            "label": "关联项目",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_project"
+            }
+          },
+          {
+            "key": "source_system",
+            "label": "来源系统",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "人事工资"
+            ]
+          },
+          {
+            "key": "source_doc",
+            "label": "源单据编号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "source_line",
+            "label": "源行编号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "source_revision",
+            "label": "源修订号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "所属期间（YYYY-MM）",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "payroll_ref",
+            "label": "工资核算批次",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "confirmed_hours",
+            "label": "已确认项目工时",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "allocated_cost",
+            "label": "项目人工成本",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "allocation_basis",
+            "label": "分摊口径与依据",
+            "type": "textarea",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "currency",
+            "label": "币种",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "CNY",
+              "USD",
+              "EUR",
+              "HKD"
+            ]
+          },
+          {
+            "key": "tax_basis",
+            "label": "税口径",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "不适用",
+              "含税",
+              "不含税"
+            ]
+          },
+          {
+            "key": "sync_state",
+            "label": "核对状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待接入",
+              "待核对",
+              "已核对",
+              "需更正"
+            ]
+          },
+          {
+            "key": "correction_ref",
+            "label": "更正关联编号",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "checked_by",
+            "label": "核对人",
+            "type": "person",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "note",
+            "label": "核对备注",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "source_system",
+              "width": 170
+            },
+            {
+              "field": "source_doc",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "sync_state",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "sync_state"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "研发协作 / 配置应用",
+          "subtitle": "连接客户需求、研发任务与交付，让每项投入有据可查。",
+          "views": [
+            {
+              "id": "main",
+              "name": "人工成本归集来源",
+              "type": "LIST",
+              "columns": [
+                "source_system",
+                "source_doc",
+                "period",
+                "sync_state"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [],
+          "summaryFields": [
+            "source_system",
+            "source_doc",
+            "period",
+            "sync_state"
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "人事工资尚未接入。当前仅建立来源结构，禁止以手填值或演示数冒充真实同步结果；源单行与修订去重、身份映射及对账须在实际连接时验收。"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": []
+        },
+        "constraints": []
+      },
+      "readRoles": [
+        "ADMIN",
+        "RD_FINANCE",
+        "RD_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "RD_FINANCE"
+      ]
+    },
+    {
+      "id": "rd_revenue",
+      "name": "项目销售与回款来源",
+      "description": "通过平台建模、流程、权限和门户配置搭建；正式空台账，不含原型演示数据。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "来源记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "project",
+            "label": "关联项目",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_project"
+            }
+          },
+          {
+            "key": "source_system",
+            "label": "来源系统",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "金蝶"
+            ]
+          },
+          {
+            "key": "source_doc",
+            "label": "源单据编号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "source_line",
+            "label": "源行编号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "source_revision",
+            "label": "源修订号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "所属期间（YYYY-MM）",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "customer",
+            "label": "CRM 客户",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "customers"
+            }
+          },
+          {
+            "key": "amount_type",
+            "label": "金额类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "销售收入",
+              "回款",
+              "销售成本",
+              "费用"
+            ]
+          },
+          {
+            "key": "amount",
+            "label": "原币金额",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "order_ref",
+            "label": "订单 / 物料归属",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "attribution",
+            "label": "项目收入归属依据",
+            "type": "textarea",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "currency",
+            "label": "币种",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "CNY",
+              "USD",
+              "EUR",
+              "HKD"
+            ]
+          },
+          {
+            "key": "tax_basis",
+            "label": "税口径",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "不适用",
+              "含税",
+              "不含税"
+            ]
+          },
+          {
+            "key": "sync_state",
+            "label": "核对状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待接入",
+              "待核对",
+              "已核对",
+              "需更正"
+            ]
+          },
+          {
+            "key": "correction_ref",
+            "label": "更正关联编号",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "checked_by",
+            "label": "核对人",
+            "type": "person",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "note",
+            "label": "核对备注",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "source_system",
+              "width": 170
+            },
+            {
+              "field": "source_doc",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "sync_state",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "sync_state"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "研发协作 / 配置应用",
+          "subtitle": "连接客户需求、研发任务与交付，让每项投入有据可查。",
+          "views": [
+            {
+              "id": "main",
+              "name": "项目销售与回款来源",
+              "type": "LIST",
+              "columns": [
+                "source_system",
+                "source_doc",
+                "period",
+                "sync_state"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [],
+          "summaryFields": [
+            "source_system",
+            "source_doc",
+            "period",
+            "sync_state"
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "金蝶尚未接入。当前仅建立来源结构，禁止以手填值或演示数冒充真实同步结果；源单行与修订去重、身份映射及对账须在实际连接时验收。"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": []
+        },
+        "constraints": []
+      },
+      "readRoles": [
+        "ADMIN",
+        "RD_FINANCE",
+        "RD_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "RD_FINANCE"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "rd_create_project_mk",
+      "name": "立项通过 · 创建主项目与选定任务",
+      "modelId": "rd_request",
+      "modelVersion": 2,
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ],
+      "definition": {
+        "type": "CREATE_BUNDLE",
+        "placement": "HOOK",
+        "steps": [
+          {
+            "id": "project",
+            "targetModel": "rd_project",
+            "targetVersion": 1,
+            "fields": {
+              "title": {
+                "source": "title"
+              },
+              "customer": {
+                "source": "customer"
+              },
+              "manager": {
+                "source": "manager"
+              },
+              "priority": {
+                "source": "priority"
+              },
+              "power": {
+                "source": "power"
+              },
+              "protocol": {
+                "source": "protocol"
+              },
+              "plan_start": {
+                "source": "plan_start"
+              },
+              "plan_end": {
+                "source": "plan_end"
+              },
+              "estimated_hours": {
+                "source": "estimated_hours"
+              },
+              "requirements": {
+                "source": "requirements"
+              },
+              "request": {
+                "context": "RECORD"
+              },
+              "applicant": {
+                "context": "OWNER"
+              },
+              "status": {
+                "value": "立项完成"
+              }
+            }
+          },
+          {
+            "id": "tasks",
+            "targetModel": "rd_task",
+            "targetVersion": 1,
+            "rows": "selected_tasks",
+            "fields": {
+              "task_type": {
+                "row": "task_type"
+              },
+              "assignee": {
+                "row": "assignee"
+              },
+              "reviewer": {
+                "row": "reviewer"
+              },
+              "plan_start": {
+                "row": "plan_start"
+              },
+              "plan_end": {
+                "row": "plan_end"
+              },
+              "estimated_hours": {
+                "row": "estimated_hours"
+              },
+              "acceptance": {
+                "row": "acceptance"
+              },
+              "title": {
+                "row": "name"
+              },
+              "project": {
+                "step": "project"
+              },
+              "priority": {
+                "source": "priority"
+              },
+              "status": {
+                "value": "待分配"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rd_task_ready",
+      "name": "确认分配",
+      "modelId": "rd_task",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "待开始"
+          }
+        },
+        "confirm": "确认确认分配？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待分配"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_task_start",
+      "name": "开始任务",
+      "modelId": "rd_task",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "进行中"
+          },
+          "actual_start": {
+            "context": "TODAY",
+            "ifEmpty": true
+          }
+        },
+        "confirm": "确认开始任务？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待开始"
+          },
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "需返工"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_task_submit",
+      "name": "提交验收",
+      "modelId": "rd_task",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "待验收"
+          },
+          "actual_end": {
+            "context": "TODAY"
+          }
+        },
+        "confirm": "确认提交验收？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "进行中"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_task_accept",
+      "name": "验收通过",
+      "modelId": "rd_task",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "已完成"
+          }
+        },
+        "confirm": "确认验收通过？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待验收"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_task_rework",
+      "name": "退回返工",
+      "modelId": "rd_task",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "需返工"
+          }
+        },
+        "confirm": "确认退回返工？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待验收"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_task_pause",
+      "name": "暂停任务",
+      "modelId": "rd_task",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "暂停"
+          }
+        },
+        "confirm": "确认暂停任务？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "进行中"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_task_resume",
+      "name": "恢复任务",
+      "modelId": "rd_task",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "进行中"
+          }
+        },
+        "confirm": "确认恢复任务？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "暂停"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_hours_confirm_v2",
+      "name": "确认工时",
+      "modelId": "rd_hours",
+      "modelVersion": 2,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "已确认"
+          }
+        },
+        "confirm": "确认确认工时？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待确认"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_hours_return_v2",
+      "name": "退回工时",
+      "modelId": "rd_hours",
+      "modelVersion": 2,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "已退回"
+          }
+        },
+        "confirm": "确认退回工时？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待确认"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_hours_resubmit_v2",
+      "name": "重新提交工时",
+      "modelId": "rd_hours",
+      "modelVersion": 2,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "待确认"
+          }
+        },
+        "confirm": "确认重新提交工时？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "已退回"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MEMBER",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_stage_0",
+      "name": "推进至DI阶段",
+      "modelId": "rd_project",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "DI阶段"
+          }
+        },
+        "confirm": "确认推进至DI阶段？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "立项完成"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_stage_1",
+      "name": "推进至客户确认阶段",
+      "modelId": "rd_project",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "客户确认阶段"
+          }
+        },
+        "confirm": "确认推进至客户确认阶段？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "DI阶段"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_stage_2",
+      "name": "推进至发货",
+      "modelId": "rd_project",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "发货"
+          }
+        },
+        "confirm": "确认推进至发货？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "客户确认阶段"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_stage_3",
+      "name": "推进至项目完成",
+      "modelId": "rd_project",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "项目完成"
+          }
+        },
+        "confirm": "确认推进至项目完成？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "发货"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_project_reject",
+      "name": "项目验收未通过",
+      "modelId": "rd_project",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "验收未通过"
+          }
+        },
+        "confirm": "确认项目验收未通过？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "客户确认阶段"
+          },
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "发货"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "rd_project_retry",
+      "name": "返工后重新进入 DI",
+      "modelId": "rd_project",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "DI阶段"
+          }
+        },
+        "confirm": "确认返工后重新进入 DI？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "验收未通过"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "RD_MANAGER"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "rd_initiation",
+      "name": "研发项目立项审批",
+      "definition": {
+        "modelId": "rd_request",
+        "modelVersion": 2,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "研发评估、任务确认与分配",
+            "approver": {
+              "type": "FORM_PERSON",
+              "field": "manager"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "customer": "READ",
+              "priority": "EDIT",
+              "urgent_reason": "EDIT",
+              "manager": "READ",
+              "power": "READ",
+              "protocol": "READ",
+              "plan_start": "EDIT",
+              "plan_end": "EDIT",
+              "requirements": "EDIT",
+              "selected_tasks": "EDIT",
+              "estimated_hours": "EDIT",
+              "attachments": "READ",
+              "demand": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "hooks": {
+              "after": [
+                {
+                  "id": "rd_create_project_mk",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "application": {
+          "id": "napplication",
+          "name": "业务员立项申请",
+          "approver": {
+            "type": "APPLICANT"
+          },
+          "condition": null,
+          "fields": {
+            "title": "EDIT",
+            "customer": "EDIT",
+            "priority": "EDIT",
+            "urgent_reason": "EDIT",
+            "manager": "EDIT",
+            "power": "EDIT",
+            "protocol": "EDIT",
+            "plan_start": "EDIT",
+            "plan_end": "EDIT",
+            "requirements": "EDIT",
+            "selected_tasks": "EDIT",
+            "estimated_hours": "EDIT",
+            "attachments": "EDIT",
+            "demand": "EDIT"
+          },
+          "before": [
+            "VALIDATE_FORM"
+          ],
+          "after": [
+            "RECORD_CHECKPOINT"
+          ],
+          "approvalMode": "ANY"
+        },
+        "archive": {
+          "id": "narchive",
+          "name": "立项归档",
+          "approver": {
+            "type": "APPLICANT"
+          },
+          "condition": null,
+          "fields": {
+            "title": "READ",
+            "customer": "READ",
+            "priority": "READ",
+            "urgent_reason": "READ",
+            "manager": "READ",
+            "power": "READ",
+            "protocol": "READ",
+            "plan_start": "READ",
+            "plan_end": "READ",
+            "requirements": "READ",
+            "selected_tasks": "READ",
+            "estimated_hours": "READ",
+            "attachments": "READ",
+            "demand": "READ"
+          },
+          "before": [
+            "VALIDATE_FORM"
+          ],
+          "after": [
+            "RECORD_CHECKPOINT"
+          ],
+          "approvalMode": "ANY"
+        },
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      }
+    }
+  ],
+  "integrationStatus": {
+    "Feishu": "DISCONNECTED",
+    "Kingdee": "DISCONNECTED",
+    "HRPayroll": "PENDING_MODULE"
+  },
+  "taskTypes": [
+    "选型立项",
+    "原理图",
+    "Layout",
+    "制样",
+    "首次调试",
+    "二次调试",
+    "技术资料报告"
+  ],
+  "projectStates": [
+    "立项完成",
+    "DI阶段",
+    "客户确认阶段",
+    "发货",
+    "项目完成",
+    "验收未通过"
+  ]
+}

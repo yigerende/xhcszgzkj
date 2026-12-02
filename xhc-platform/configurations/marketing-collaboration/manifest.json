@@ -1,0 +1,5149 @@
+{
+  "id": "marketing-collaboration",
+  "name": "营销协同",
+  "roles": {
+    "MK_SALES": "营销业务员",
+    "MK_MANAGER": "营销主管",
+    "MK_ENGINEER": "样品工程师",
+    "MK_QUALITY": "样品质检",
+    "MK_LOGISTICS": "样品物流",
+    "MK_EXECUTIVE": "营销经营管理"
+  },
+  "models": [
+    {
+      "id": "mk_demand",
+      "name": "客户需求",
+      "description": "后台菜单、权限、流程、建模与门户配置应用。",
+      "group": "客户与研发协同",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "客户需求名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "opportunity",
+            "label": "关联商机",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "opportunities"
+            }
+          },
+          {
+            "key": "customer",
+            "label": "CRM 客户",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "customers"
+            }
+          },
+          {
+            "key": "contact",
+            "label": "客户联系人",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "contacts"
+            }
+          },
+          {
+            "key": "owner",
+            "label": "业务负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "研发对接人",
+            "type": "person",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "priority",
+            "label": "优先级",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "正常项目",
+              "加急插单"
+            ]
+          },
+          {
+            "key": "power",
+            "label": "功率 / 产品规格",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "protocol",
+            "label": "方案协议",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_start",
+            "label": "预计开始",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_end",
+            "label": "预计结束",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "actual_start",
+            "label": "实际开始",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "actual_end",
+            "label": "实际结束",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "requirements",
+            "label": "需求与验收标准",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "需求附件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "closure_note",
+            "label": "验收结论",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "办理状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待评估",
+              "已确认",
+              "研发跟进",
+              "已验收",
+              "已关闭"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 160
+            },
+            {
+              "field": "customer",
+              "width": 160
+            },
+            {
+              "field": "priority",
+              "width": 160
+            },
+            {
+              "field": "status",
+              "width": 160
+            },
+            {
+              "field": "owner",
+              "width": 160
+            },
+            {
+              "field": "plan_end",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "priority",
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "constraints": [
+          {
+            "type": "TRANSITION",
+            "actionOnly": true,
+            "field": "status",
+            "initial": "待评估",
+            "rules": [
+              {
+                "from": "待评估",
+                "to": "已确认",
+                "permission": "action:mk_demand_approved_v3:execute"
+              },
+              {
+                "from": "已确认",
+                "to": "研发跟进",
+                "permission": "action:mk_demand_step1_v3:execute"
+              },
+              {
+                "from": "研发跟进",
+                "to": "已验收",
+                "permission": "action:mk_demand_step2_v3:execute"
+              },
+              {
+                "from": "已验收",
+                "to": "已关闭",
+                "permission": "action:mk_demand_step3_v3:execute"
+              }
+            ],
+            "message": "状态必须通过已授权的办理按钮或审批动作推进。"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已关闭"
+            ],
+            "message": "已完成记录不能直接修改，请通过变更或冲销流程处理。",
+            "except": []
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "plan_start",
+            "end": "plan_end",
+            "message": "结束日期不能早于开始日期。"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "actual_start",
+            "end": "actual_end",
+            "message": "结束日期不能早于开始日期。"
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "opportunity",
+            "mappings": {
+              "record_customer": "customer"
+            },
+            "message": "来源客户、需求或上游单据与当前填写不一致。"
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "contact",
+            "mappings": {
+              "record_customer": "customer"
+            },
+            "message": "来源客户、需求或上游单据与当前填写不一致。"
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "horizontalPadding": 32,
+          "mobileHorizontalPadding": 16,
+          "rules": [
+            {
+              "id": "initial_state",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "待评估"
+                }
+              ]
+            }
+          ]
+        },
+        "workspace": {
+          "eyebrow": "营销协同",
+          "subtitle": "单据、进度与责任统一管理",
+          "createLabel": "新增客户需求",
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "customer",
+                "priority",
+                "status",
+                "owner",
+                "plan_end"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我负责的",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "customer",
+                "priority",
+                "status",
+                "owner",
+                "plan_end"
+              ],
+              "userField": "owner"
+            },
+            {
+              "id": "global",
+              "name": "全局客户需求",
+              "type": "ANALYSIS",
+              "columns": [
+                "title",
+                "customer",
+                "priority",
+                "status",
+                "owner",
+                "plan_end"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "initiations",
+              "title": "研发立项申请",
+              "model": "rd_request",
+              "field": "demand",
+              "columns": [
+                "title",
+                "priority",
+                "manager",
+                "plan_end"
+              ],
+              "create": true
+            },
+            {
+              "id": "samples",
+              "title": "送样申请",
+              "model": "mk_sample",
+              "field": "demand",
+              "columns": [
+                "title",
+                "status",
+                "quantity",
+                "plan_end"
+              ],
+              "create": true
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "记录总数",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "goal",
+              "unit": "条"
+            },
+            {
+              "id": "open",
+              "label": "当前办理",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "clipboard",
+              "unit": "条",
+              "filters": {
+                "status": "待评估"
+              }
+            }
+          ],
+          "summaryFields": [
+            "title",
+            "customer",
+            "priority",
+            "status",
+            "owner",
+            "plan_end"
+          ],
+          "appearance": {
+            "icon": "goal",
+            "accent": "blue",
+            "density": "comfortable",
+            "secondaryFields": [],
+            "showCounts": true,
+            "columnStyles": [
+              {
+                "field": "status",
+                "width": 150,
+                "tones": {
+                  "待评估": "blue",
+                  "已确认": "blue",
+                  "研发跟进": "blue",
+                  "已验收": "blue",
+                  "已关闭": "teal"
+                }
+              }
+            ]
+          },
+          "statusField": "status",
+          "ownerField": "owner",
+          "entryReference": "opportunity",
+          "entryMappings": {
+            "customer": "record_customer",
+            "owner": "record_owner",
+            "requirements": "need",
+            "title": "record_name"
+          },
+          "workflowId": "mk_demand_approval"
+        },
+        "serialization": {
+          "group": "marketing_collaboration",
+          "field": "title"
+        },
+        "alerts": [
+          {
+            "id": "overdue",
+            "name": "办理逾期",
+            "enabled": true,
+            "ownerField": "owner",
+            "roles": [
+              "MK_MANAGER"
+            ],
+            "conditions": [
+              {
+                "field": "plan_end",
+                "op": "DAYS_AFTER",
+                "value": 1
+              },
+              {
+                "field": "status",
+                "op": "NE",
+                "value": "已关闭"
+              }
+            ]
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "MK_ENGINEER",
+        "RD_MANAGER",
+        "RD_MEMBER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ],
+      "readAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_EXECUTIVE",
+        "RD_MANAGER"
+      ],
+      "editAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "RD_MANAGER"
+      ],
+      "personalFields": [
+        "owner",
+        "manager"
+      ],
+      "globalView": "global",
+      "protectedFields": [
+        "owner",
+        "manager"
+      ]
+    },
+    {
+      "id": "mk_sample",
+      "name": "送样申请",
+      "description": "后台菜单、权限、流程、建模与门户配置应用。",
+      "group": "样品交付",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "送样申请名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "demand",
+            "label": "客户需求",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_demand"
+            }
+          },
+          {
+            "key": "customer",
+            "label": "CRM 客户",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "customers"
+            }
+          },
+          {
+            "key": "project",
+            "label": "关联研发项目",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "rd_project"
+            }
+          },
+          {
+            "key": "product",
+            "label": "送样产品",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "products"
+            }
+          },
+          {
+            "key": "previous_feedback",
+            "label": "上轮客户反馈",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_feedback"
+            }
+          },
+          {
+            "key": "owner",
+            "label": "业务负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "制样负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "quantity",
+            "label": "申请样品数",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_start",
+            "label": "预计开始",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_end",
+            "label": "预计结束",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "actual_start",
+            "label": "实际开始",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "actual_end",
+            "label": "实际结束",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "requirements",
+            "label": "规格与验收要求",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "技术附件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "close_note",
+            "label": "结案说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "办理状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待申请",
+              "已批准",
+              "已关闭"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 160
+            },
+            {
+              "field": "customer",
+              "width": 160
+            },
+            {
+              "field": "product",
+              "width": 160
+            },
+            {
+              "field": "quantity",
+              "width": 160
+            },
+            {
+              "field": "status",
+              "width": 160
+            },
+            {
+              "field": "owner",
+              "width": 160
+            },
+            {
+              "field": "plan_end",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "constraints": [
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "demand",
+            "mappings": {
+              "customer": "customer"
+            },
+            "message": "来源客户、需求或上游单据与当前填写不一致。"
+          },
+          {
+            "type": "REFERENCE_GUARD",
+            "reference": "demand",
+            "approved": true,
+            "message": "请完成来源审批及前置办理。"
+          },
+          {
+            "type": "RANGE",
+            "field": "quantity",
+            "min": 0.0001,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "TRANSITION",
+            "actionOnly": true,
+            "field": "status",
+            "initial": "待申请",
+            "rules": [
+              {
+                "from": "待申请",
+                "to": "已批准",
+                "permission": "action:mk_sample_approved_v2:execute"
+              },
+              {
+                "from": "已批准",
+                "to": "已关闭",
+                "permission": "action:mk_sample_close_v2:execute"
+              }
+            ],
+            "message": "状态必须通过已授权的办理按钮或审批动作推进。"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已关闭"
+            ],
+            "message": "已完成记录不能直接修改，请通过变更或冲销流程处理。",
+            "except": []
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "plan_start",
+            "end": "plan_end",
+            "message": "结束日期不能早于开始日期。"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "actual_start",
+            "end": "actual_end",
+            "message": "结束日期不能早于开始日期。"
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "horizontalPadding": 32,
+          "mobileHorizontalPadding": 16,
+          "rules": [
+            {
+              "id": "initial_state",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "待申请"
+                }
+              ]
+            },
+            {
+              "id": "required_1",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EQ",
+                  "value": "已关闭"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "REQUIRED",
+                  "field": "close_note"
+                }
+              ]
+            }
+          ]
+        },
+        "workspace": {
+          "eyebrow": "营销协同",
+          "subtitle": "单据、进度与责任统一管理",
+          "createLabel": "新增送样申请",
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "customer",
+                "product",
+                "quantity",
+                "status",
+                "owner",
+                "plan_end"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我负责的",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "customer",
+                "product",
+                "quantity",
+                "status",
+                "owner",
+                "plan_end"
+              ],
+              "userField": "owner"
+            },
+            {
+              "id": "global",
+              "name": "全局送样申请",
+              "type": "ANALYSIS",
+              "columns": [
+                "title",
+                "customer",
+                "product",
+                "quantity",
+                "status",
+                "owner",
+                "plan_end"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "tasks",
+              "title": "制样任务",
+              "model": "mk_sample_task",
+              "field": "sample",
+              "columns": [
+                "title",
+                "status",
+                "assignee",
+                "quantity",
+                "plan_end"
+              ],
+              "create": true
+            },
+            {
+              "id": "shipments",
+              "title": "寄送记录",
+              "model": "mk_shipping",
+              "field": "sample",
+              "columns": [
+                "title",
+                "carrier",
+                "tracking",
+                "quantity",
+                "status"
+              ],
+              "create": true
+            },
+            {
+              "id": "feedback",
+              "title": "客户反馈",
+              "model": "mk_feedback",
+              "field": "sample",
+              "columns": [
+                "title",
+                "result",
+                "status",
+                "feedback_date"
+              ],
+              "create": true
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "记录总数",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "package",
+              "unit": "条"
+            },
+            {
+              "id": "open",
+              "label": "当前办理",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "clipboard",
+              "unit": "条",
+              "filters": {
+                "status": "待申请"
+              }
+            }
+          ],
+          "summaryFields": [
+            "title",
+            "customer",
+            "product",
+            "quantity",
+            "status",
+            "owner"
+          ],
+          "appearance": {
+            "icon": "package",
+            "accent": "blue",
+            "density": "comfortable",
+            "secondaryFields": [],
+            "showCounts": true,
+            "columnStyles": [
+              {
+                "field": "status",
+                "width": 150,
+                "tones": {
+                  "待申请": "blue",
+                  "已批准": "blue",
+                  "已关闭": "teal"
+                }
+              }
+            ]
+          },
+          "statusField": "status",
+          "ownerField": "owner",
+          "entryReference": "demand",
+          "entryMappings": {
+            "customer": "customer",
+            "owner": "owner",
+            "manager": "manager",
+            "requirements": "requirements",
+            "plan_end": "plan_end"
+          },
+          "workflowId": "mk_sample_approval"
+        },
+        "serialization": {
+          "group": "marketing_collaboration",
+          "field": "title"
+        },
+        "alerts": [
+          {
+            "id": "overdue",
+            "name": "办理逾期",
+            "enabled": true,
+            "ownerField": "owner",
+            "roles": [
+              "MK_MANAGER"
+            ],
+            "conditions": [
+              {
+                "field": "plan_end",
+                "op": "DAYS_AFTER",
+                "value": 1
+              },
+              {
+                "field": "status",
+                "op": "NE",
+                "value": "已关闭"
+              }
+            ]
+          }
+        ],
+        "recordSources": [
+          {
+            "id": "acceptance",
+            "name": "客户通过反馈",
+            "modelId": "mk_feedback",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "when": {
+              "field": "status",
+              "value": "已关闭"
+            },
+            "conditions": [
+              {
+                "field": "sample",
+                "op": "EQ",
+                "source": "$record"
+              },
+              {
+                "field": "result",
+                "op": "EQ",
+                "value": "验收通过"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "已确认"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "close_note",
+                "field": "content",
+                "op": "VALUE"
+              }
+            ],
+            "message": "结案前须有一条已确认的客户通过反馈。"
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "MK_ENGINEER",
+        "RD_MANAGER",
+        "RD_MEMBER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ],
+      "readAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_EXECUTIVE",
+        "RD_MANAGER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_ENGINEER"
+      ],
+      "editAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "RD_MANAGER"
+      ],
+      "personalFields": [
+        "owner",
+        "manager"
+      ],
+      "globalView": "global",
+      "protectedFields": [
+        "owner",
+        "manager"
+      ]
+    },
+    {
+      "id": "mk_sample_task",
+      "name": "制样任务",
+      "description": "后台菜单、权限、流程、建模与门户配置应用。",
+      "group": "样品交付",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "制样任务名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "sample",
+            "label": "送样申请",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_sample"
+            }
+          },
+          {
+            "key": "customer",
+            "label": "CRM 客户",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "customers"
+            }
+          },
+          {
+            "key": "product",
+            "label": "产品",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "products"
+            }
+          },
+          {
+            "key": "owner",
+            "label": "业务负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "assignee",
+            "label": "制样工程师",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "quantity",
+            "label": "制样数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_start",
+            "label": "预计开始",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_end",
+            "label": "预计结束",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "actual_start",
+            "label": "实际开始",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "actual_end",
+            "label": "实际结束",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "hours",
+            "label": "实际工时",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "requirements",
+            "label": "任务要求",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "completion",
+            "label": "制样结果",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "制样证据",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "办理状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待制样",
+              "制样中",
+              "已完成"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 160
+            },
+            {
+              "field": "sample",
+              "width": 160
+            },
+            {
+              "field": "assignee",
+              "width": 160
+            },
+            {
+              "field": "quantity",
+              "width": 160
+            },
+            {
+              "field": "status",
+              "width": 160
+            },
+            {
+              "field": "plan_end",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "constraints": [
+          {
+            "type": "REFERENCE_GUARD",
+            "reference": "sample",
+            "approved": true,
+            "message": "请完成来源审批及前置办理。"
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "sample",
+            "mappings": {
+              "customer": "customer",
+              "product": "product"
+            },
+            "message": "来源客户、需求或上游单据与当前填写不一致。"
+          },
+          {
+            "type": "REFERENCE_LIMIT",
+            "reference": "sample",
+            "field": "quantity",
+            "source": "quantity",
+            "mappings": {},
+            "message": "累计执行数量不能超过来源额度（含草稿和历史版本）。"
+          },
+          {
+            "type": "RANGE",
+            "field": "quantity",
+            "min": 0.0001,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "RANGE",
+            "field": "hours",
+            "min": 0,
+            "max": 10000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "TRANSITION",
+            "actionOnly": true,
+            "field": "status",
+            "initial": "待制样",
+            "rules": [
+              {
+                "from": "待制样",
+                "to": "制样中",
+                "permission": "action:mk_sample_task_start:execute"
+              },
+              {
+                "from": "制样中",
+                "to": "已完成",
+                "permission": "action:mk_sample_task_finish:execute"
+              }
+            ],
+            "message": "状态必须通过已授权的办理按钮或审批动作推进。"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已完成"
+            ],
+            "message": "已完成记录不能直接修改，请通过变更或冲销流程处理。",
+            "except": []
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "plan_start",
+            "end": "plan_end",
+            "message": "结束日期不能早于开始日期。"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "actual_start",
+            "end": "actual_end",
+            "message": "结束日期不能早于开始日期。"
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "horizontalPadding": 32,
+          "mobileHorizontalPadding": 16,
+          "rules": [
+            {
+              "id": "initial_state",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "待制样"
+                }
+              ]
+            },
+            {
+              "id": "required_1",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EQ",
+                  "value": "已完成"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "REQUIRED",
+                  "field": "completion"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "actual_start"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "hours"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "attachments"
+                }
+              ]
+            }
+          ]
+        },
+        "workspace": {
+          "eyebrow": "营销协同",
+          "subtitle": "单据、进度与责任统一管理",
+          "createLabel": "新增制样任务",
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "sample",
+                "assignee",
+                "quantity",
+                "status",
+                "plan_end"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我负责的",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "sample",
+                "assignee",
+                "quantity",
+                "status",
+                "plan_end"
+              ],
+              "userField": "owner"
+            },
+            {
+              "id": "global",
+              "name": "全局制样任务",
+              "type": "ANALYSIS",
+              "columns": [
+                "title",
+                "sample",
+                "assignee",
+                "quantity",
+                "status",
+                "plan_end"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "checks",
+              "title": "检验批次",
+              "model": "mk_sample_check",
+              "field": "task",
+              "columns": [
+                "title",
+                "quantity",
+                "accepted",
+                "rejected",
+                "status"
+              ],
+              "create": true
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "记录总数",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "flask",
+              "unit": "条"
+            },
+            {
+              "id": "open",
+              "label": "当前办理",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "clipboard",
+              "unit": "条",
+              "filters": {
+                "status": "待制样"
+              }
+            }
+          ],
+          "summaryFields": [
+            "title",
+            "sample",
+            "assignee",
+            "quantity",
+            "status",
+            "plan_end"
+          ],
+          "appearance": {
+            "icon": "flask",
+            "accent": "blue",
+            "density": "comfortable",
+            "secondaryFields": [],
+            "showCounts": true,
+            "columnStyles": [
+              {
+                "field": "status",
+                "width": 150,
+                "tones": {
+                  "待制样": "blue",
+                  "制样中": "blue",
+                  "已完成": "teal"
+                }
+              }
+            ]
+          },
+          "statusField": "status",
+          "ownerField": "owner",
+          "entryReference": "sample",
+          "entryMappings": {
+            "customer": "customer",
+            "product": "product",
+            "owner": "owner",
+            "assignee": "manager",
+            "requirements": "requirements",
+            "quantity": "quantity",
+            "plan_end": "plan_end"
+          }
+        },
+        "serialization": {
+          "group": "marketing_collaboration",
+          "field": "title"
+        },
+        "alerts": [
+          {
+            "id": "overdue",
+            "name": "办理逾期",
+            "enabled": true,
+            "ownerField": "assignee",
+            "roles": [
+              "MK_MANAGER"
+            ],
+            "conditions": [
+              {
+                "field": "plan_end",
+                "op": "DAYS_AFTER",
+                "value": 1
+              },
+              {
+                "field": "status",
+                "op": "NE",
+                "value": "已完成"
+              }
+            ]
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "MK_ENGINEER",
+        "RD_MANAGER",
+        "RD_MEMBER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_ENGINEER",
+        "RD_MANAGER",
+        "RD_MEMBER"
+      ],
+      "readAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_EXECUTIVE",
+        "RD_MANAGER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_ENGINEER"
+      ],
+      "editAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "RD_MANAGER"
+      ],
+      "personalFields": [
+        "owner",
+        "assignee"
+      ],
+      "globalView": "global",
+      "protectedFields": [
+        "owner",
+        "assignee"
+      ]
+    },
+    {
+      "id": "mk_sample_check",
+      "name": "样品检验",
+      "description": "后台菜单、权限、流程、建模与门户配置应用。",
+      "group": "样品交付",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "样品检验名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "task",
+            "label": "制样任务",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_sample_task"
+            }
+          },
+          {
+            "key": "sales_owner",
+            "label": "关联业务员",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "sample",
+            "label": "送样申请",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_sample"
+            }
+          },
+          {
+            "key": "owner",
+            "label": "质检负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "quantity",
+            "label": "检验数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "accepted",
+            "label": "合格数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "rejected",
+            "label": "不合格数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "accounted",
+            "label": "检验合计",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "accepted+rejected",
+              "scale": 4
+            }
+          },
+          {
+            "key": "checked_on",
+            "label": "检验日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "result_note",
+            "label": "检验结论",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "检验报告",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "办理状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待检验",
+              "已确认"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 160
+            },
+            {
+              "field": "task",
+              "width": 160
+            },
+            {
+              "field": "quantity",
+              "width": 160
+            },
+            {
+              "field": "accepted",
+              "width": 160
+            },
+            {
+              "field": "rejected",
+              "width": 160
+            },
+            {
+              "field": "status",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "constraints": [
+          {
+            "type": "REFERENCE_GUARD",
+            "reference": "task",
+            "approved": false,
+            "message": "请完成来源审批及前置办理。",
+            "stateField": "status",
+            "states": [
+              "已完成"
+            ]
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "task",
+            "mappings": {
+              "sample": "sample"
+            },
+            "message": "来源客户、需求或上游单据与当前填写不一致。"
+          },
+          {
+            "type": "REFERENCE_LIMIT",
+            "reference": "task",
+            "field": "quantity",
+            "source": "quantity",
+            "mappings": {},
+            "message": "累计执行数量不能超过来源额度（含草稿和历史版本）。"
+          },
+          {
+            "type": "RANGE",
+            "field": "quantity",
+            "min": 0.0001,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "RANGE",
+            "field": "accepted",
+            "min": 0,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "RANGE",
+            "field": "rejected",
+            "min": 0,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "FIELD_COMPARE",
+            "left": "quantity",
+            "right": "accounted",
+            "op": "EQ",
+            "message": "合格与不合格数量之和必须等于检验数量。"
+          },
+          {
+            "type": "TRANSITION",
+            "actionOnly": true,
+            "field": "status",
+            "initial": "待检验",
+            "rules": [
+              {
+                "from": "待检验",
+                "to": "已确认",
+                "permission": "action:mk_sample_check_step1_v2:execute"
+              }
+            ],
+            "message": "状态必须通过已授权的办理按钮或审批动作推进。"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已确认"
+            ],
+            "message": "已完成记录不能直接修改，请通过变更或冲销流程处理。",
+            "except": []
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "task",
+            "mappings": {
+              "owner": "sales_owner"
+            },
+            "message": "来源客户、需求或上游单据与当前填写不一致。"
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "horizontalPadding": 32,
+          "mobileHorizontalPadding": 16,
+          "rules": [
+            {
+              "id": "initial_state",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "待检验"
+                }
+              ]
+            },
+            {
+              "id": "required_1",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EQ",
+                  "value": "已确认"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "REQUIRED",
+                  "field": "attachments"
+                }
+              ]
+            }
+          ]
+        },
+        "workspace": {
+          "eyebrow": "营销协同",
+          "subtitle": "单据、进度与责任统一管理",
+          "createLabel": "新增样品检验",
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "task",
+                "quantity",
+                "accepted",
+                "rejected",
+                "status"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我负责的",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "task",
+                "quantity",
+                "accepted",
+                "rejected",
+                "status"
+              ],
+              "userField": "owner"
+            },
+            {
+              "id": "global",
+              "name": "全局样品检验",
+              "type": "ANALYSIS",
+              "columns": [
+                "title",
+                "task",
+                "quantity",
+                "accepted",
+                "rejected",
+                "status"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "shipments",
+              "title": "合格品寄送",
+              "model": "mk_shipping",
+              "field": "inspection",
+              "columns": [
+                "title",
+                "quantity",
+                "tracking",
+                "status"
+              ],
+              "create": true
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "记录总数",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "shield",
+              "unit": "条"
+            },
+            {
+              "id": "open",
+              "label": "当前办理",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "clipboard",
+              "unit": "条",
+              "filters": {
+                "status": "待检验"
+              }
+            }
+          ],
+          "summaryFields": [
+            "title",
+            "task",
+            "quantity",
+            "accepted",
+            "rejected",
+            "status"
+          ],
+          "appearance": {
+            "icon": "shield",
+            "accent": "blue",
+            "density": "comfortable",
+            "secondaryFields": [],
+            "showCounts": true,
+            "columnStyles": [
+              {
+                "field": "status",
+                "width": 150,
+                "tones": {
+                  "待检验": "blue",
+                  "已确认": "teal"
+                }
+              }
+            ]
+          },
+          "statusField": "status",
+          "ownerField": "owner",
+          "entryReference": "task",
+          "entryMappings": {
+            "sample": "sample",
+            "quantity": "quantity",
+            "sales_owner": "owner"
+          }
+        },
+        "serialization": {
+          "group": "marketing_collaboration",
+          "field": "title"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "MK_ENGINEER",
+        "RD_MANAGER",
+        "RD_MEMBER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_QUALITY"
+      ],
+      "readAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_EXECUTIVE",
+        "RD_MANAGER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_ENGINEER"
+      ],
+      "editAllRoles": [
+        "ADMIN",
+        "MK_MANAGER"
+      ],
+      "personalFields": [
+        "owner",
+        "sales_owner"
+      ],
+      "globalView": "global",
+      "protectedFields": [
+        "owner"
+      ]
+    },
+    {
+      "id": "mk_shipping",
+      "name": "样品寄送",
+      "description": "后台菜单、权限、流程、建模与门户配置应用。",
+      "group": "样品交付",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "样品寄送名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "inspection",
+            "label": "合格检验批次",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_sample_check"
+            }
+          },
+          {
+            "key": "sales_owner",
+            "label": "关联业务员",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "sample",
+            "label": "送样申请",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_sample"
+            }
+          },
+          {
+            "key": "owner",
+            "label": "寄送负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "quantity",
+            "label": "寄送数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "recipient",
+            "label": "客户收件人",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "address",
+            "label": "收件地址",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "carrier",
+            "label": "承运商",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "tracking",
+            "label": "运单号码",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "shipped_on",
+            "label": "寄送日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_end",
+            "label": "预计反馈日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "寄送凭证",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "办理状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待寄送",
+              "已寄送"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 160
+            },
+            {
+              "field": "sample",
+              "width": 160
+            },
+            {
+              "field": "quantity",
+              "width": 160
+            },
+            {
+              "field": "carrier",
+              "width": 160
+            },
+            {
+              "field": "tracking",
+              "width": 160
+            },
+            {
+              "field": "status",
+              "width": 160
+            },
+            {
+              "field": "plan_end",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "constraints": [
+          {
+            "type": "REFERENCE_GUARD",
+            "reference": "inspection",
+            "approved": false,
+            "message": "请完成来源审批及前置办理。",
+            "stateField": "status",
+            "states": [
+              "已确认"
+            ]
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "inspection",
+            "mappings": {
+              "sample": "sample"
+            },
+            "message": "来源客户、需求或上游单据与当前填写不一致。"
+          },
+          {
+            "type": "REFERENCE_LIMIT",
+            "reference": "inspection",
+            "field": "quantity",
+            "source": "accepted",
+            "mappings": {},
+            "message": "累计执行数量不能超过来源额度（含草稿和历史版本）。"
+          },
+          {
+            "type": "RANGE",
+            "field": "quantity",
+            "min": 0.0001,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "TRANSITION",
+            "actionOnly": true,
+            "field": "status",
+            "initial": "待寄送",
+            "rules": [
+              {
+                "from": "待寄送",
+                "to": "已寄送",
+                "permission": "action:mk_shipping_send_v2:execute"
+              }
+            ],
+            "message": "状态必须通过已授权的办理按钮或审批动作推进。"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已寄送"
+            ],
+            "message": "已完成记录不能直接修改，请通过变更或冲销流程处理。",
+            "except": []
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "inspection",
+            "mappings": {
+              "sales_owner": "sales_owner"
+            },
+            "message": "来源客户、需求或上游单据与当前填写不一致。"
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "horizontalPadding": 32,
+          "mobileHorizontalPadding": 16,
+          "rules": [
+            {
+              "id": "initial_state",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "待寄送"
+                }
+              ]
+            },
+            {
+              "id": "required_1",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EQ",
+                  "value": "已寄送"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "REQUIRED",
+                  "field": "carrier"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "tracking"
+                },
+                {
+                  "type": "REQUIRED",
+                  "field": "attachments"
+                }
+              ]
+            }
+          ]
+        },
+        "workspace": {
+          "eyebrow": "营销协同",
+          "subtitle": "单据、进度与责任统一管理",
+          "createLabel": "新增样品寄送",
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "sample",
+                "quantity",
+                "carrier",
+                "tracking",
+                "status",
+                "plan_end"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我负责的",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "sample",
+                "quantity",
+                "carrier",
+                "tracking",
+                "status",
+                "plan_end"
+              ],
+              "userField": "owner"
+            },
+            {
+              "id": "global",
+              "name": "全局样品寄送",
+              "type": "ANALYSIS",
+              "columns": [
+                "title",
+                "sample",
+                "quantity",
+                "carrier",
+                "tracking",
+                "status",
+                "plan_end"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "feedback",
+              "title": "客户验证反馈",
+              "model": "mk_feedback",
+              "field": "shipment",
+              "columns": [
+                "title",
+                "result",
+                "status",
+                "feedback_date"
+              ],
+              "create": true
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "记录总数",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "truck",
+              "unit": "条"
+            },
+            {
+              "id": "open",
+              "label": "当前办理",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "clipboard",
+              "unit": "条",
+              "filters": {
+                "status": "待寄送"
+              }
+            }
+          ],
+          "summaryFields": [
+            "title",
+            "sample",
+            "quantity",
+            "carrier",
+            "tracking",
+            "status"
+          ],
+          "appearance": {
+            "icon": "truck",
+            "accent": "blue",
+            "density": "comfortable",
+            "secondaryFields": [],
+            "showCounts": true,
+            "columnStyles": [
+              {
+                "field": "status",
+                "width": 150,
+                "tones": {
+                  "待寄送": "blue",
+                  "已寄送": "teal"
+                }
+              }
+            ]
+          },
+          "statusField": "status",
+          "ownerField": "owner",
+          "entryReference": "inspection",
+          "entryMappings": {
+            "sample": "sample",
+            "quantity": "accepted",
+            "sales_owner": "sales_owner"
+          }
+        },
+        "serialization": {
+          "group": "marketing_collaboration",
+          "field": "title"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "MK_ENGINEER",
+        "RD_MANAGER",
+        "RD_MEMBER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_LOGISTICS"
+      ],
+      "readAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_EXECUTIVE",
+        "RD_MANAGER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_ENGINEER"
+      ],
+      "editAllRoles": [
+        "ADMIN",
+        "MK_MANAGER"
+      ],
+      "personalFields": [
+        "owner",
+        "sales_owner"
+      ],
+      "globalView": "global",
+      "protectedFields": [
+        "owner"
+      ]
+    },
+    {
+      "id": "mk_feedback",
+      "name": "客户验证反馈",
+      "description": "后台菜单、权限、流程、建模与门户配置应用。",
+      "group": "客户与研发协同",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "客户验证反馈名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "shipment",
+            "label": "寄送记录",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_shipping"
+            }
+          },
+          {
+            "key": "sample",
+            "label": "送样申请",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_sample"
+            }
+          },
+          {
+            "key": "owner",
+            "label": "业务负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "feedback_date",
+            "label": "反馈日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "result",
+            "label": "客户结论",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "验收通过",
+              "需要改版",
+              "重新送样"
+            ]
+          },
+          {
+            "key": "content",
+            "label": "反馈内容 / 验收依据",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "客户确认凭证",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "办理状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待确认",
+              "已确认"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 160
+            },
+            {
+              "field": "sample",
+              "width": 160
+            },
+            {
+              "field": "result",
+              "width": 160
+            },
+            {
+              "field": "feedback_date",
+              "width": 160
+            },
+            {
+              "field": "owner",
+              "width": 160
+            },
+            {
+              "field": "status",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "result",
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "constraints": [
+          {
+            "type": "REFERENCE_GUARD",
+            "reference": "shipment",
+            "approved": false,
+            "message": "请完成来源审批及前置办理。",
+            "stateField": "status",
+            "states": [
+              "已寄送"
+            ]
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "shipment",
+            "mappings": {
+              "sample": "sample"
+            },
+            "message": "来源客户、需求或上游单据与当前填写不一致。"
+          },
+          {
+            "type": "TRANSITION",
+            "actionOnly": true,
+            "field": "status",
+            "initial": "待确认",
+            "rules": [
+              {
+                "from": "待确认",
+                "to": "已确认",
+                "permission": "action:mk_feedback_step1:execute"
+              }
+            ],
+            "message": "状态必须通过已授权的办理按钮或审批动作推进。"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已确认"
+            ],
+            "message": "已完成记录不能直接修改，请通过变更或冲销流程处理。",
+            "except": []
+          },
+          {
+            "type": "UNIQUE",
+            "id": "shipment_feedback",
+            "fields": [
+              "shipment"
+            ],
+            "message": "每次寄送保留一份最终客户确认，过程说明写入本单。"
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "horizontalPadding": 32,
+          "mobileHorizontalPadding": 16,
+          "rules": [
+            {
+              "id": "initial_state",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "待确认"
+                }
+              ]
+            },
+            {
+              "id": "required_1",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EQ",
+                  "value": "已确认"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "REQUIRED",
+                  "field": "attachments"
+                }
+              ]
+            }
+          ]
+        },
+        "workspace": {
+          "eyebrow": "营销协同",
+          "subtitle": "单据、进度与责任统一管理",
+          "createLabel": "新增客户验证反馈",
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "sample",
+                "result",
+                "feedback_date",
+                "owner",
+                "status"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我负责的",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "sample",
+                "result",
+                "feedback_date",
+                "owner",
+                "status"
+              ],
+              "userField": "owner"
+            },
+            {
+              "id": "global",
+              "name": "全局客户验证反馈",
+              "type": "ANALYSIS",
+              "columns": [
+                "title",
+                "sample",
+                "result",
+                "feedback_date",
+                "owner",
+                "status"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "rework",
+              "title": "改版与重送申请",
+              "model": "mk_rework",
+              "field": "feedback",
+              "columns": [
+                "title",
+                "status",
+                "plan_end"
+              ],
+              "create": true
+            },
+            {
+              "id": "new_rounds",
+              "title": "新一轮送样",
+              "model": "mk_sample",
+              "field": "previous_feedback",
+              "columns": [
+                "title",
+                "status",
+                "quantity",
+                "plan_end"
+              ],
+              "create": true
+            }
+          ],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "记录总数",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "messageSquare",
+              "unit": "条"
+            },
+            {
+              "id": "open",
+              "label": "当前办理",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "clipboard",
+              "unit": "条",
+              "filters": {
+                "status": "待确认"
+              }
+            }
+          ],
+          "summaryFields": [
+            "title",
+            "sample",
+            "result",
+            "feedback_date",
+            "owner",
+            "status"
+          ],
+          "appearance": {
+            "icon": "messageSquare",
+            "accent": "blue",
+            "density": "comfortable",
+            "secondaryFields": [],
+            "showCounts": true,
+            "columnStyles": [
+              {
+                "field": "status",
+                "width": 150,
+                "tones": {
+                  "待确认": "blue",
+                  "已确认": "teal"
+                }
+              }
+            ]
+          },
+          "statusField": "status",
+          "ownerField": "owner",
+          "entryReference": "shipment",
+          "entryMappings": {
+            "sample": "sample"
+          }
+        },
+        "serialization": {
+          "group": "marketing_collaboration",
+          "field": "title"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "MK_ENGINEER",
+        "RD_MANAGER",
+        "RD_MEMBER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES"
+      ],
+      "readAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_EXECUTIVE",
+        "RD_MANAGER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_ENGINEER"
+      ],
+      "editAllRoles": [
+        "ADMIN",
+        "MK_MANAGER"
+      ],
+      "personalFields": [
+        "owner"
+      ],
+      "globalView": "global",
+      "protectedFields": [
+        "owner"
+      ]
+    },
+    {
+      "id": "mk_rework",
+      "name": "改版与重新送样",
+      "description": "后台菜单、权限、流程、建模与门户配置应用。",
+      "group": "客户与研发协同",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "改版与重新送样名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "feedback",
+            "label": "客户反馈",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_feedback"
+            }
+          },
+          {
+            "key": "sample",
+            "label": "原送样申请",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_sample"
+            }
+          },
+          {
+            "key": "demand",
+            "label": "客户需求",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "mk_demand"
+            }
+          },
+          {
+            "key": "customer",
+            "label": "CRM 客户",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "customers"
+            }
+          },
+          {
+            "key": "product",
+            "label": "产品",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "CRM",
+              "target": "products"
+            }
+          },
+          {
+            "key": "owner",
+            "label": "业务负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "制样负责人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "quantity",
+            "label": "本轮申请数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "plan_end",
+            "label": "本轮交付期限",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "requirements",
+            "label": "改版方案与复验标准",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "改版附件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "办理状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待评估",
+              "已批准"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 160
+            },
+            {
+              "field": "sample",
+              "width": 160
+            },
+            {
+              "field": "quantity",
+              "width": 160
+            },
+            {
+              "field": "status",
+              "width": 160
+            },
+            {
+              "field": "owner",
+              "width": 160
+            },
+            {
+              "field": "plan_end",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "constraints": [
+          {
+            "type": "REFERENCE_GUARD",
+            "reference": "feedback",
+            "approved": false,
+            "message": "请完成来源审批及前置办理。",
+            "stateField": "status",
+            "states": [
+              "已确认"
+            ]
+          },
+          {
+            "type": "REFERENCE_GUARD",
+            "reference": "feedback",
+            "approved": false,
+            "message": "请完成来源审批及前置办理。",
+            "stateField": "result",
+            "states": [
+              "需要改版",
+              "重新送样"
+            ]
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "feedback",
+            "mappings": {
+              "sample": "sample"
+            },
+            "message": "来源客户、需求或上游单据与当前填写不一致。"
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "sample",
+            "mappings": {
+              "customer": "customer",
+              "product": "product",
+              "demand": "demand"
+            },
+            "message": "来源客户、需求或上游单据与当前填写不一致。"
+          },
+          {
+            "type": "RANGE",
+            "field": "quantity",
+            "min": 0.0001,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "TRANSITION",
+            "actionOnly": true,
+            "field": "status",
+            "initial": "待评估",
+            "rules": [
+              {
+                "from": "待评估",
+                "to": "已批准",
+                "permission": "action:mk_rework_approved:execute"
+              }
+            ],
+            "message": "状态必须通过已授权的办理按钮或审批动作推进。"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已批准"
+            ],
+            "message": "已完成记录不能直接修改，请通过变更或冲销流程处理。",
+            "except": []
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "horizontalPadding": 32,
+          "mobileHorizontalPadding": 16,
+          "rules": [
+            {
+              "id": "initial_state",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "待评估"
+                }
+              ]
+            }
+          ]
+        },
+        "workspace": {
+          "eyebrow": "营销协同",
+          "subtitle": "单据、进度与责任统一管理",
+          "createLabel": "新增改版与重新送样",
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "sample",
+                "quantity",
+                "status",
+                "owner",
+                "plan_end"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我负责的",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "sample",
+                "quantity",
+                "status",
+                "owner",
+                "plan_end"
+              ],
+              "userField": "owner"
+            },
+            {
+              "id": "global",
+              "name": "全局改版与重新送样",
+              "type": "ANALYSIS",
+              "columns": [
+                "title",
+                "sample",
+                "quantity",
+                "status",
+                "owner",
+                "plan_end"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "total",
+              "label": "记录总数",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "wrench",
+              "unit": "条"
+            },
+            {
+              "id": "open",
+              "label": "当前办理",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "clipboard",
+              "unit": "条",
+              "filters": {
+                "status": "待评估"
+              }
+            }
+          ],
+          "summaryFields": [
+            "title",
+            "sample",
+            "quantity",
+            "status",
+            "owner",
+            "plan_end"
+          ],
+          "appearance": {
+            "icon": "wrench",
+            "accent": "blue",
+            "density": "comfortable",
+            "secondaryFields": [],
+            "showCounts": true,
+            "columnStyles": [
+              {
+                "field": "status",
+                "width": 150,
+                "tones": {
+                  "待评估": "blue",
+                  "已批准": "teal"
+                }
+              }
+            ]
+          },
+          "statusField": "status",
+          "ownerField": "owner",
+          "entryReference": "feedback",
+          "entryMappings": {
+            "sample": "sample",
+            "owner": "owner"
+          },
+          "workflowId": "mk_rework_approval"
+        },
+        "serialization": {
+          "group": "marketing_collaboration",
+          "field": "title"
+        },
+        "alerts": [
+          {
+            "id": "overdue",
+            "name": "办理逾期",
+            "enabled": true,
+            "ownerField": "owner",
+            "roles": [
+              "MK_MANAGER"
+            ],
+            "conditions": [
+              {
+                "field": "plan_end",
+                "op": "DAYS_AFTER",
+                "value": 1
+              },
+              {
+                "field": "status",
+                "op": "NE",
+                "value": "已批准"
+              }
+            ]
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "MK_ENGINEER",
+        "RD_MANAGER",
+        "RD_MEMBER",
+        "MK_QUALITY",
+        "MK_LOGISTICS",
+        "MK_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ],
+      "readAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_EXECUTIVE",
+        "RD_MANAGER"
+      ],
+      "editAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "RD_MANAGER"
+      ],
+      "personalFields": [
+        "owner"
+      ],
+      "globalView": "global",
+      "protectedFields": [
+        "owner",
+        "manager"
+      ]
+    },
+    {
+      "id": "mk_person_target",
+      "name": "个人销售目标",
+      "description": "后台菜单、权限、流程、建模与门户配置应用。",
+      "group": "目标与经营",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "个人销售目标名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "owner",
+            "label": "目标人员",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "期间 YYYY-MM / YYYY-Q1",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "currency",
+            "label": "币种",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "CNY",
+              "USD",
+              "EUR",
+              "HKD"
+            ]
+          },
+          {
+            "key": "order_target",
+            "label": "订单目标",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "receipt_target",
+            "label": "回款目标",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "order_actual",
+            "label": "已审批订单（登记期）",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "receipt_actual",
+            "label": "已登记回款（到账期）",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "forecast",
+            "label": "未赢单加权预测",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "order_rate",
+            "label": "订单达成 %",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "order_actual/order_target*100",
+              "scale": 2
+            }
+          },
+          {
+            "key": "receipt_rate",
+            "label": "回款达成 %",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "receipt_actual/receipt_target*100",
+              "scale": 2
+            }
+          },
+          {
+            "key": "as_of",
+            "label": "统计截至日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "note",
+            "label": "目标说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "办理状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "执行中"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 160
+            },
+            {
+              "field": "owner",
+              "width": 160
+            },
+            {
+              "field": "period",
+              "width": 160
+            },
+            {
+              "field": "currency",
+              "width": 160
+            },
+            {
+              "field": "order_target",
+              "width": 160
+            },
+            {
+              "field": "order_actual",
+              "width": 160
+            },
+            {
+              "field": "receipt_actual",
+              "width": 160
+            },
+            {
+              "field": "forecast",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "currency",
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "constraints": [
+          {
+            "type": "FORMAT",
+            "field": "period",
+            "format": "MONTH_OR_QUARTER",
+            "message": "期间填写 YYYY-MM 或 YYYY-Q1 至 YYYY-Q4。"
+          },
+          {
+            "type": "UNIQUE",
+            "id": "subject_period_currency",
+            "fields": [
+              "owner",
+              "period",
+              "currency"
+            ],
+            "message": "同一人员或部门、期间、币种只保留一个目标。"
+          },
+          {
+            "type": "RANGE",
+            "field": "order_target",
+            "min": 0.01,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "RANGE",
+            "field": "receipt_target",
+            "min": 0.01,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "horizontalPadding": 32,
+          "mobileHorizontalPadding": 16,
+          "rules": [
+            {
+              "id": "initial_state",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "执行中"
+                }
+              ]
+            }
+          ]
+        },
+        "workspace": {
+          "eyebrow": "营销协同",
+          "subtitle": "单据、进度与责任统一管理",
+          "createLabel": "新增个人销售目标",
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "owner",
+                "period",
+                "currency",
+                "order_target",
+                "order_actual",
+                "receipt_actual",
+                "forecast"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我负责的",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "owner",
+                "period",
+                "currency",
+                "order_target",
+                "order_actual",
+                "receipt_actual",
+                "forecast"
+              ],
+              "userField": "owner"
+            },
+            {
+              "id": "global",
+              "name": "全局个人销售目标",
+              "type": "ANALYSIS",
+              "columns": [
+                "title",
+                "owner",
+                "period",
+                "currency",
+                "order_target",
+                "order_actual",
+                "receipt_actual",
+                "forecast"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "目标数量",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "goal",
+              "unit": "条"
+            }
+          ],
+          "summaryFields": [
+            "title",
+            "owner",
+            "period",
+            "currency",
+            "order_target",
+            "order_actual"
+          ],
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "secondaryFields": [],
+            "showCounts": true,
+            "columnStyles": [
+              {
+                "field": "status",
+                "width": 150,
+                "tones": {
+                  "执行中": "teal"
+                }
+              }
+            ]
+          },
+          "statusField": "status",
+          "ownerField": "owner",
+          "sourceNotice": "保存或点击重新核对时按最新 CRM 统计；统计负责人须有完整 CRM 读取范围与安全等级 100。季度例如 2026-Q4。订单按登记日期、回款按到账日期、预测按预计成交日归期；币种分别核算，不自动汇兑，不等同金蝶确认收入。"
+        },
+        "serialization": {
+          "group": "marketing_collaboration",
+          "field": "title"
+        },
+        "recordSources": [
+          {
+            "id": "orders",
+            "name": "审批订单",
+            "sourceType": "CRM",
+            "modelId": "orders",
+            "version": 1,
+            "mode": "AGGREGATE",
+            "empty": "DEFAULT",
+            "requireAll": true,
+            "conditions": [
+              {
+                "field": "record_business_owner",
+                "op": "EQ",
+                "source": "owner"
+              },
+              {
+                "field": "currency",
+                "op": "EQ",
+                "source": "currency"
+              },
+              {
+                "field": "record_created",
+                "op": "GE",
+                "source": "period",
+                "transform": "PERIOD_START"
+              },
+              {
+                "field": "record_created",
+                "op": "LE",
+                "source": "period",
+                "transform": "PERIOD_END"
+              },
+              {
+                "field": "record_status",
+                "op": "IN",
+                "value": [
+                  "已通过",
+                  "待交付",
+                  "部分交付",
+                  "已交付"
+                ]
+              }
+            ],
+            "mappings": [
+              {
+                "target": "order_actual",
+                "field": "amount",
+                "op": "SUM"
+              }
+            ]
+          },
+          {
+            "id": "payments",
+            "name": "登记回款",
+            "sourceType": "CRM",
+            "modelId": "payments",
+            "version": 1,
+            "mode": "AGGREGATE",
+            "empty": "DEFAULT",
+            "requireAll": true,
+            "conditions": [
+              {
+                "field": "record_business_owner",
+                "op": "EQ",
+                "source": "owner"
+              },
+              {
+                "field": "currency",
+                "op": "EQ",
+                "source": "currency"
+              },
+              {
+                "field": "paid_date",
+                "op": "GE",
+                "source": "period",
+                "transform": "PERIOD_START"
+              },
+              {
+                "field": "paid_date",
+                "op": "LE",
+                "source": "period",
+                "transform": "PERIOD_END"
+              },
+              {
+                "field": "record_status",
+                "op": "IN",
+                "value": [
+                  "已登记"
+                ]
+              }
+            ],
+            "mappings": [
+              {
+                "target": "receipt_actual",
+                "field": "amount",
+                "op": "SUM"
+              }
+            ]
+          },
+          {
+            "id": "opportunities",
+            "name": "加权商机",
+            "sourceType": "CRM",
+            "modelId": "opportunities",
+            "version": 1,
+            "mode": "AGGREGATE",
+            "empty": "DEFAULT",
+            "requireAll": true,
+            "conditions": [
+              {
+                "field": "record_business_owner",
+                "op": "EQ",
+                "source": "owner"
+              },
+              {
+                "field": "currency",
+                "op": "EQ",
+                "source": "currency"
+              },
+              {
+                "field": "expected_date",
+                "op": "GE",
+                "source": "period",
+                "transform": "PERIOD_START"
+              },
+              {
+                "field": "expected_date",
+                "op": "LE",
+                "source": "period",
+                "transform": "PERIOD_END"
+              },
+              {
+                "field": "record_status",
+                "op": "IN",
+                "value": [
+                  "需求确认",
+                  "方案评估",
+                  "报价送样",
+                  "商务谈判"
+                ]
+              }
+            ],
+            "mappings": [
+              {
+                "target": "forecast",
+                "field": "weighted_amount",
+                "op": "SUM"
+              }
+            ]
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "MK_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "MK_MANAGER"
+      ],
+      "readAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_EXECUTIVE"
+      ],
+      "editAllRoles": [
+        "ADMIN",
+        "MK_MANAGER"
+      ],
+      "personalFields": [
+        "owner"
+      ],
+      "globalView": "global",
+      "departmentScopes": [],
+      "financialFields": [
+        "order_target",
+        "receipt_target",
+        "order_actual",
+        "receipt_actual",
+        "forecast",
+        "order_rate",
+        "receipt_rate"
+      ],
+      "protectedFields": [
+        "owner"
+      ]
+    },
+    {
+      "id": "mk_department_target",
+      "name": "部门销售目标",
+      "description": "后台菜单、权限、流程、建模与门户配置应用。",
+      "group": "目标与经营",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "部门销售目标名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "目标部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "期间 YYYY-MM / YYYY-Q1",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "currency",
+            "label": "币种",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "CNY",
+              "USD",
+              "EUR",
+              "HKD"
+            ]
+          },
+          {
+            "key": "order_target",
+            "label": "订单目标",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "receipt_target",
+            "label": "回款目标",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "order_actual",
+            "label": "已审批订单（登记期）",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "receipt_actual",
+            "label": "已登记回款（到账期）",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "forecast",
+            "label": "未赢单加权预测",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "order_rate",
+            "label": "订单达成 %",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "order_actual/order_target*100",
+              "scale": 2
+            }
+          },
+          {
+            "key": "receipt_rate",
+            "label": "回款达成 %",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "receipt_actual/receipt_target*100",
+              "scale": 2
+            }
+          },
+          {
+            "key": "as_of",
+            "label": "统计截至日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "note",
+            "label": "目标说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "办理状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "执行中"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 160
+            },
+            {
+              "field": "department",
+              "width": 160
+            },
+            {
+              "field": "period",
+              "width": 160
+            },
+            {
+              "field": "currency",
+              "width": 160
+            },
+            {
+              "field": "order_target",
+              "width": 160
+            },
+            {
+              "field": "order_actual",
+              "width": 160
+            },
+            {
+              "field": "receipt_actual",
+              "width": 160
+            },
+            {
+              "field": "forecast",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "currency",
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ]
+        },
+        "constraints": [
+          {
+            "type": "FORMAT",
+            "field": "period",
+            "format": "MONTH_OR_QUARTER",
+            "message": "期间填写 YYYY-MM 或 YYYY-Q1 至 YYYY-Q4。"
+          },
+          {
+            "type": "UNIQUE",
+            "id": "subject_period_currency",
+            "fields": [
+              "department",
+              "period",
+              "currency"
+            ],
+            "message": "同一人员或部门、期间、币种只保留一个目标。"
+          },
+          {
+            "type": "RANGE",
+            "field": "order_target",
+            "min": 0.01,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "RANGE",
+            "field": "receipt_target",
+            "min": 0.01,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "horizontalPadding": 32,
+          "mobileHorizontalPadding": 16,
+          "rules": [
+            {
+              "id": "initial_state",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "执行中"
+                }
+              ]
+            }
+          ]
+        },
+        "workspace": {
+          "eyebrow": "营销协同",
+          "subtitle": "单据、进度与责任统一管理",
+          "createLabel": "新增部门销售目标",
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "department",
+                "period",
+                "currency",
+                "order_target",
+                "order_actual",
+                "receipt_actual",
+                "forecast"
+              ]
+            },
+            {
+              "id": "global",
+              "name": "全局部门销售目标",
+              "type": "ANALYSIS",
+              "columns": [
+                "title",
+                "department",
+                "period",
+                "currency",
+                "order_target",
+                "order_actual",
+                "receipt_actual",
+                "forecast"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "目标数量",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "goal",
+              "unit": "条"
+            }
+          ],
+          "summaryFields": [
+            "title",
+            "department",
+            "period",
+            "currency",
+            "order_target",
+            "order_actual"
+          ],
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "secondaryFields": [],
+            "showCounts": true,
+            "columnStyles": [
+              {
+                "field": "status",
+                "width": 150,
+                "tones": {
+                  "执行中": "teal"
+                }
+              }
+            ]
+          },
+          "statusField": "status",
+          "sourceNotice": "保存或点击重新核对时按最新 CRM 统计；统计负责人须有完整 CRM 读取范围与安全等级 100。季度例如 2026-Q4。订单按登记日期、回款按到账日期、预测按预计成交日归期；币种分别核算，不自动汇兑，不等同金蝶确认收入。"
+        },
+        "serialization": {
+          "group": "marketing_collaboration",
+          "field": "title"
+        },
+        "recordSources": [
+          {
+            "id": "orders",
+            "name": "审批订单",
+            "sourceType": "CRM",
+            "modelId": "orders",
+            "version": 1,
+            "mode": "AGGREGATE",
+            "empty": "DEFAULT",
+            "requireAll": true,
+            "conditions": [
+              {
+                "field": "record_business_department",
+                "op": "EQ",
+                "source": "department"
+              },
+              {
+                "field": "currency",
+                "op": "EQ",
+                "source": "currency"
+              },
+              {
+                "field": "record_created",
+                "op": "GE",
+                "source": "period",
+                "transform": "PERIOD_START"
+              },
+              {
+                "field": "record_created",
+                "op": "LE",
+                "source": "period",
+                "transform": "PERIOD_END"
+              },
+              {
+                "field": "record_status",
+                "op": "IN",
+                "value": [
+                  "已通过",
+                  "待交付",
+                  "部分交付",
+                  "已交付"
+                ]
+              }
+            ],
+            "mappings": [
+              {
+                "target": "order_actual",
+                "field": "amount",
+                "op": "SUM"
+              }
+            ]
+          },
+          {
+            "id": "payments",
+            "name": "登记回款",
+            "sourceType": "CRM",
+            "modelId": "payments",
+            "version": 1,
+            "mode": "AGGREGATE",
+            "empty": "DEFAULT",
+            "requireAll": true,
+            "conditions": [
+              {
+                "field": "record_business_department",
+                "op": "EQ",
+                "source": "department"
+              },
+              {
+                "field": "currency",
+                "op": "EQ",
+                "source": "currency"
+              },
+              {
+                "field": "paid_date",
+                "op": "GE",
+                "source": "period",
+                "transform": "PERIOD_START"
+              },
+              {
+                "field": "paid_date",
+                "op": "LE",
+                "source": "period",
+                "transform": "PERIOD_END"
+              },
+              {
+                "field": "record_status",
+                "op": "IN",
+                "value": [
+                  "已登记"
+                ]
+              }
+            ],
+            "mappings": [
+              {
+                "target": "receipt_actual",
+                "field": "amount",
+                "op": "SUM"
+              }
+            ]
+          },
+          {
+            "id": "opportunities",
+            "name": "加权商机",
+            "sourceType": "CRM",
+            "modelId": "opportunities",
+            "version": 1,
+            "mode": "AGGREGATE",
+            "empty": "DEFAULT",
+            "requireAll": true,
+            "conditions": [
+              {
+                "field": "record_business_department",
+                "op": "EQ",
+                "source": "department"
+              },
+              {
+                "field": "currency",
+                "op": "EQ",
+                "source": "currency"
+              },
+              {
+                "field": "expected_date",
+                "op": "GE",
+                "source": "period",
+                "transform": "PERIOD_START"
+              },
+              {
+                "field": "expected_date",
+                "op": "LE",
+                "source": "period",
+                "transform": "PERIOD_END"
+              },
+              {
+                "field": "record_status",
+                "op": "IN",
+                "value": [
+                  "需求确认",
+                  "方案评估",
+                  "报价送样",
+                  "商务谈判"
+                ]
+              }
+            ],
+            "mappings": [
+              {
+                "target": "forecast",
+                "field": "weighted_amount",
+                "op": "SUM"
+              }
+            ]
+          }
+        ]
+      },
+      "readRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "MK_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "MK_MANAGER"
+      ],
+      "readAllRoles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_EXECUTIVE"
+      ],
+      "editAllRoles": [
+        "ADMIN",
+        "MK_MANAGER"
+      ],
+      "personalFields": [],
+      "globalView": "global",
+      "departmentScopes": [
+        "department"
+      ],
+      "financialFields": [
+        "order_target",
+        "receipt_target",
+        "order_actual",
+        "receipt_actual",
+        "forecast",
+        "order_rate",
+        "receipt_rate"
+      ],
+      "protectedFields": []
+    }
+  ],
+  "actions": [
+    {
+      "id": "mk_demand_approved_v3",
+      "name": "审批通过",
+      "modelId": "mk_demand",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "HOOK",
+        "fields": {
+          "status": {
+            "value": "已确认"
+          }
+        },
+        "confirm": "确认审批通过？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待评估"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "mk_demand_step1_v3",
+      "name": "转为研发跟进",
+      "modelId": "mk_demand",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "研发跟进"
+          }
+        },
+        "confirm": "确认转为研发跟进？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "已确认"
+          }
+        ],
+        "match": "ANY",
+        "afterApprovalFields": [
+          "status",
+          "actual_end",
+          "closure_note"
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "mk_demand_step2_v3",
+      "name": "转为已验收",
+      "modelId": "mk_demand",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "已验收"
+          },
+          "actual_end": {
+            "context": "TODAY"
+          }
+        },
+        "confirm": "确认转为已验收？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "研发跟进"
+          }
+        ],
+        "match": "ANY",
+        "afterApprovalFields": [
+          "status",
+          "actual_end",
+          "closure_note"
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "mk_demand_step3_v3",
+      "name": "转为已关闭",
+      "modelId": "mk_demand",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "已关闭"
+          }
+        },
+        "confirm": "确认转为已关闭？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "已验收"
+          }
+        ],
+        "match": "ANY",
+        "afterApprovalFields": [
+          "status",
+          "actual_end",
+          "closure_note"
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "mk_sample_approved_v2",
+      "name": "审批通过",
+      "modelId": "mk_sample",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "HOOK",
+        "fields": {
+          "status": {
+            "value": "已批准"
+          }
+        },
+        "confirm": "确认审批通过？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待申请"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "mk_sample_close_v2",
+      "name": "验收结案",
+      "modelId": "mk_sample",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "已关闭"
+          }
+        },
+        "confirm": "确认验收结案？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "已批准"
+          }
+        ],
+        "match": "ANY",
+        "afterApprovalFields": [
+          "status",
+          "close_note"
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES"
+      ]
+    },
+    {
+      "id": "mk_sample_task_start",
+      "name": "开始制样",
+      "modelId": "mk_sample_task",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "制样中"
+          },
+          "actual_start": {
+            "context": "TODAY",
+            "ifEmpty": true
+          }
+        },
+        "confirm": "确认开始制样？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待制样"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_ENGINEER",
+        "RD_MANAGER",
+        "RD_MEMBER"
+      ]
+    },
+    {
+      "id": "mk_sample_task_finish",
+      "name": "提交检验",
+      "modelId": "mk_sample_task",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "已完成"
+          },
+          "actual_end": {
+            "context": "TODAY"
+          }
+        },
+        "confirm": "确认提交检验？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "制样中"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_ENGINEER",
+        "RD_MANAGER",
+        "RD_MEMBER"
+      ]
+    },
+    {
+      "id": "mk_sample_check_step1_v2",
+      "name": "转为已确认",
+      "modelId": "mk_sample_check",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "已确认"
+          }
+        },
+        "confirm": "确认转为已确认？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待检验"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_QUALITY"
+      ]
+    },
+    {
+      "id": "mk_shipping_send_v2",
+      "name": "确认寄送",
+      "modelId": "mk_shipping",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "已寄送"
+          },
+          "shipped_on": {
+            "context": "TODAY"
+          }
+        },
+        "confirm": "确认确认寄送？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待寄送"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_LOGISTICS"
+      ]
+    },
+    {
+      "id": "mk_feedback_step1",
+      "name": "转为已确认",
+      "modelId": "mk_feedback",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "已确认"
+          }
+        },
+        "confirm": "确认转为已确认？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待确认"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES"
+      ]
+    },
+    {
+      "id": "mk_rework_approved",
+      "name": "审批通过",
+      "modelId": "mk_rework",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "HOOK",
+        "fields": {
+          "status": {
+            "value": "已批准"
+          }
+        },
+        "confirm": "确认审批通过？",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "待评估"
+          }
+        ],
+        "match": "ANY"
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "mk_rework_new_sample_v2",
+      "name": "创建新一轮送样申请",
+      "modelId": "mk_rework",
+      "modelVersion": 1,
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER"
+      ],
+      "definition": {
+        "type": "CREATE_BUNDLE",
+        "placement": "HOOK",
+        "steps": [
+          {
+            "id": "new_sample",
+            "targetModel": "mk_sample",
+            "targetVersion": 1,
+            "fields": {
+              "title": {
+                "source": "title"
+              },
+              "demand": {
+                "source": "demand"
+              },
+              "customer": {
+                "source": "customer"
+              },
+              "product": {
+                "source": "product"
+              },
+              "owner": {
+                "source": "owner"
+              },
+              "manager": {
+                "source": "manager"
+              },
+              "quantity": {
+                "source": "quantity"
+              },
+              "plan_end": {
+                "source": "plan_end"
+              },
+              "requirements": {
+                "source": "requirements"
+              },
+              "attachments": {
+                "source": "attachments"
+              },
+              "status": {
+                "value": "待申请"
+              },
+              "previous_feedback": {
+                "source": "feedback"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mk_person_target_refresh_v2",
+      "name": "重新核对 CRM 统计",
+      "modelId": "mk_person_target",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "as_of": {
+            "context": "TODAY"
+          }
+        },
+        "confirm": "确认重新核对 CRM 统计？"
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER"
+      ]
+    },
+    {
+      "id": "mk_department_target_refresh_v2",
+      "name": "重新核对 CRM 统计",
+      "modelId": "mk_department_target",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "as_of": {
+            "context": "TODAY"
+          }
+        },
+        "confirm": "确认重新核对 CRM 统计？"
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "mk_demand_approval",
+      "name": "客户需求审批",
+      "group": "客户与研发协同",
+      "definition": {
+        "modelId": "mk_demand",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "n_review",
+            "name": "业务审批",
+            "approver": {
+              "type": "ROLE",
+              "id": "MK_MANAGER",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "opportunity": "READ",
+              "customer": "READ",
+              "contact": "READ",
+              "owner": "READ",
+              "manager": "READ",
+              "priority": "READ",
+              "power": "READ",
+              "protocol": "READ",
+              "plan_start": "READ",
+              "plan_end": "READ",
+              "actual_start": "READ",
+              "actual_end": "READ",
+              "requirements": "READ",
+              "attachments": "READ",
+              "closure_note": "READ",
+              "status": "EDIT"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "hooks": {
+              "after": [
+                {
+                  "id": "mk_demand_approved_v3",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "mk_sample_approval",
+      "name": "送样申请审批",
+      "group": "样品交付",
+      "definition": {
+        "modelId": "mk_sample",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "n_review",
+            "name": "业务审批",
+            "approver": {
+              "type": "ROLE",
+              "id": "MK_MANAGER",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "demand": "READ",
+              "customer": "READ",
+              "project": "READ",
+              "product": "READ",
+              "previous_feedback": "READ",
+              "owner": "READ",
+              "manager": "READ",
+              "quantity": "READ",
+              "plan_start": "READ",
+              "plan_end": "READ",
+              "actual_start": "READ",
+              "actual_end": "READ",
+              "requirements": "READ",
+              "attachments": "READ",
+              "close_note": "READ",
+              "status": "EDIT"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "hooks": {
+              "after": [
+                {
+                  "id": "mk_sample_approved_v2",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ]
+    },
+    {
+      "id": "mk_rework_approval",
+      "name": "改版与重新送样审批",
+      "group": "客户与研发协同",
+      "definition": {
+        "modelId": "mk_rework",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "n_review",
+            "name": "业务审批",
+            "approver": {
+              "type": "ROLE",
+              "id": "MK_MANAGER",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "feedback": "READ",
+              "sample": "READ",
+              "demand": "READ",
+              "customer": "READ",
+              "product": "READ",
+              "owner": "READ",
+              "manager": "READ",
+              "quantity": "READ",
+              "plan_end": "READ",
+              "requirements": "READ",
+              "attachments": "READ",
+              "status": "EDIT"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "hooks": {
+              "after": [
+                {
+                  "id": "mk_rework_approved",
+                  "version": 1
+                },
+                {
+                  "id": "mk_rework_new_sample_v2",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES",
+        "RD_MANAGER"
+      ]
+    }
+  ],
+  "menus": [],
+  "portals": [
+    {
+      "name": "营销业务工作台",
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_SALES"
+      ],
+      "models": [
+        "mk_demand",
+        "mk_sample",
+        "mk_person_target"
+      ],
+      "widgets": [
+        {
+          "id": "crm_customers",
+          "type": "crmRecords",
+          "title": "我的客户",
+          "sourceId": "customers",
+          "mode": "mine",
+          "span": 6
+        },
+        {
+          "id": "crm_opportunities",
+          "type": "crmRecords",
+          "title": "我的商机",
+          "sourceId": "opportunities",
+          "mode": "mine",
+          "span": 6
+        },
+        {
+          "id": "crm_activities",
+          "type": "crmRecords",
+          "title": "我的跟进计划",
+          "sourceId": "activities",
+          "mode": "mine",
+          "span": 6
+        },
+        {
+          "id": "crm_quotes",
+          "type": "crmRecords",
+          "title": "我的报价",
+          "sourceId": "quotes",
+          "mode": "mine",
+          "span": 6
+        }
+      ]
+    },
+    {
+      "name": "营销管理门户",
+      "roles": [
+        "ADMIN",
+        "MK_MANAGER",
+        "MK_EXECUTIVE"
+      ],
+      "models": [
+        "mk_demand",
+        "mk_sample",
+        "mk_department_target"
+      ],
+      "widgets": [
+        {
+          "id": "crm_orders",
+          "type": "crmRecords",
+          "title": "可见销售订单",
+          "sourceId": "orders",
+          "mode": "all",
+          "span": 6
+        },
+        {
+          "id": "crm_payments",
+          "type": "crmRecords",
+          "title": "已登记回款",
+          "sourceId": "payments",
+          "mode": "all",
+          "span": 6
+        }
+      ]
+    }
+  ],
+  "globalRoles": [
+    "ADMIN",
+    "MK_MANAGER",
+    "MK_EXECUTIVE"
+  ],
+  "financialRoles": [
+    "ADMIN",
+    "MK_MANAGER",
+    "MK_SALES",
+    "MK_EXECUTIVE"
+  ],
+  "sourceNotice": "客户与商机取自 CRM；订单、已登记回款与概率预测分别展示，按币种和期间核对。金蝶云星空未接通，这些数据不代表已确认营业收入、库存或财务过账。"
+}

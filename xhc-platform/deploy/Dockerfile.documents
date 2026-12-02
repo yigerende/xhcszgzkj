@@ -1,0 +1,8 @@
+FROM node:24.22.0-bookworm-slim
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
+COPY packages/shared/document-schema.mjs ./packages/shared/document-schema.mjs
+COPY scripts/document-transform.mjs ./scripts/document-transform.mjs
+USER node
+CMD ["node", "scripts/document-transform.mjs"]

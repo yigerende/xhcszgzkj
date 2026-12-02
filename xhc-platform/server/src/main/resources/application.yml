@@ -1,0 +1,90 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  application:
+    name: xhc-platform
+  datasource:
+    url: ${XHC_DB_URL}
+    username: ${XHC_DB_USER}
+    password: ${XHC_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 12
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  session:
+    timeout: 8h
+    data:
+      redis:
+        namespace: ${XHC_REDIS_PREFIX:xhc:dev}:sessions
+        repository-type: default
+        flush-mode: immediate
+        save-mode: on-set-attribute
+  data:
+    redis:
+      host: ${XHC_REDIS_HOST:127.0.0.1}
+      port: ${XHC_REDIS_PORT:16379}
+      password: ${XHC_REDIS_PASSWORD}
+      database: ${XHC_REDIS_DATABASE:0}
+      connect-timeout: 2s
+      timeout: 2s
+  sql:
+    init:
+      mode: never
+server:
+  compression:
+    enabled: true
+    min-response-size: 2KB
+    mime-types: application/json,application/javascript,text/html,text/css,text/plain
+  address: ${XHC_BIND_ADDRESS:127.0.0.1}
+  port: ${XHC_API_PORT:18080}
+  servlet:
+    session:
+      cookie:
+        name: XHC_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${XHC_COOKIE_SECURE:false}
+  error:
+    include-message: never
+    include-stacktrace: never
+flowable:
+  database-schema-update: ${XHC_FLOWABLE_SCHEMA_UPDATE:false}
+  async-executor-activate: true
+  check-process-definitions: true
+  history-level: audit
+  idm:
+    enabled: false
+  eventregistry:
+    enabled: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+      roles: ADMIN
+springdoc:
+  swagger-ui:
+    path: /api/docs
+  api-docs:
+    path: /api/openapi
+xhc:
+  redis:
+    prefix: ${XHC_REDIS_PREFIX:xhc:dev}
+  login-limit:
+    window-seconds: ${XHC_LOGIN_LIMIT_WINDOW_SECONDS:300}
+    account-attempts: ${XHC_LOGIN_LIMIT_ACCOUNT_ATTEMPTS:20}
+    ip-attempts: ${XHC_LOGIN_LIMIT_IP_ATTEMPTS:120}
+  bootstrap:
+    enabled: ${XHC_BOOTSTRAP_ENABLED:false}
+    admin-password: ${XHC_ADMIN_PASSWORD:}
+    employee-password: ${XHC_EMPLOYEE_PASSWORD:}
+logging:
+  level:
+    org.flowable: warn
+    com.xinhuachao: info

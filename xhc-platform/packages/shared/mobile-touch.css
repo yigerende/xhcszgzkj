@@ -1,0 +1,12 @@
+/* Shared mobile ergonomics. Dense form grid geometry remains unchanged. */
+@media (max-width: 700px) {
+ .m-crm-title button,.m-crm-filters select,.m-crm-back button,.m-crm-search button,
+ .m-crm-actions button,.record-action-toggle,.mobile .record-actions button,
+ .mobile .picker-dialog button,.mobile .picker-dialog select,.mobile .picker-dialog input,
+ .mobile .cw-link,.mobile .cw-btn,.mobile .pdirectory-all,.mobile .pdirectory-person-link {
+  min-height:44px;
+ }
+ .m-crm-title button,.mobile .picker-dialog header button,.mobile .clear-picker {min-width:44px}
+ .m-crm-search input,.m-crm-filters select{font-size:16px}
+ button:focus-visible,a:focus-visible,select:focus-visible {outline:2px solid #4e82ce;outline-offset:2px}
+}

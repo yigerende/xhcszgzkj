@@ -1,0 +1,629 @@
+{
+  "models": [
+    {
+      "id": "fin_profit",
+      "name": "经营损益核对",
+      "description": "通过通用建模与审批配置维护，供财务门户和 CEO 同源取数。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "核对单名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "company",
+            "label": "核算主体",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "currency",
+            "label": "币种",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "CNY"
+            ]
+          },
+          {
+            "key": "period",
+            "label": "会计期间（月首日）",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "business_line",
+            "label": "业务板块",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "PD 快充",
+              "GaN 快充",
+              "工控电源"
+            ]
+          },
+          {
+            "key": "revenue",
+            "label": "营业收入（不含税）",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "operating_cost",
+            "label": "营业成本",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "selling_expense",
+            "label": "销售费用",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "admin_expense",
+            "label": "管理费用",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "research_expense",
+            "label": "研发费用",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "finance_expense",
+            "label": "财务费用",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "other_income",
+            "label": "其他收益",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "income_tax",
+            "label": "所得税费用",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period_expense",
+            "label": "期间费用",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "selling_expense + admin_expense + research_expense + finance_expense",
+              "scale": 2
+            }
+          },
+          {
+            "key": "gross_profit",
+            "label": "毛利",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "revenue - operating_cost",
+              "scale": 2
+            }
+          },
+          {
+            "key": "net_profit",
+            "label": "净利润",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "revenue - operating_cost - selling_expense - admin_expense - research_expense - finance_expense + other_income - income_tax",
+              "scale": 2
+            }
+          },
+          {
+            "key": "basis",
+            "label": "取数依据与复核说明",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "核对资料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "rules": []
+        },
+        "view": {
+          "columns": [
+            {
+              "field": "period",
+              "width": 160
+            },
+            {
+              "field": "business_line",
+              "width": 160
+            },
+            {
+              "field": "revenue",
+              "width": 160
+            },
+            {
+              "field": "operating_cost",
+              "width": 160
+            },
+            {
+              "field": "gross_profit",
+              "width": 160
+            },
+            {
+              "field": "net_profit",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "company",
+            "period"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "constraints": [
+          {
+            "id": "unique_report",
+            "type": "UNIQUE",
+            "fields": [
+              "company",
+              "period",
+              "business_line"
+            ],
+            "message": "同一核算主体、期间与业务口径不能重复登记"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "财务管理 / 经营报表",
+          "subtitle": "财务录入、审批复核，门户按已批准业务记录汇总",
+          "createLabel": "新增核对单",
+          "workflowId": "fin_profit_review",
+          "summaryFields": [
+            "period",
+            "business_line",
+            "revenue",
+            "operating_cost",
+            "gross_profit",
+            "net_profit"
+          ],
+          "sourceNotice": "人工财务核对台账；当前演示资料明确标注，不代表金蝶同步、凭证过账或正式财务报表。",
+          "metrics": [
+            {
+              "id": "count",
+              "op": "COUNT",
+              "unit": "份",
+              "label": "授权核对单",
+              "source": "SELF"
+            }
+          ],
+          "relations": [],
+          "views": [
+            {
+              "id": "main",
+              "name": "经营损益核对",
+              "type": "LIST",
+              "columns": [
+                "period",
+                "business_line",
+                "revenue",
+                "operating_cost",
+                "gross_profit",
+                "net_profit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fin_position",
+      "name": "资产负债与资金快照",
+      "description": "通过通用建模与审批配置维护，供财务门户和 CEO 同源取数。",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "核对单名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "company",
+            "label": "核算主体",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "currency",
+            "label": "币种",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "CNY"
+            ]
+          },
+          {
+            "key": "as_of",
+            "label": "报表时点",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cash",
+            "label": "货币资金",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "receivables",
+            "label": "应收账款",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "inventory",
+            "label": "存货",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "other_current_assets",
+            "label": "其他流动资产",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "noncurrent_assets",
+            "label": "非流动资产",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "current_liabilities",
+            "label": "流动负债",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "noncurrent_liabilities",
+            "label": "非流动负债",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "assets",
+            "label": "资产合计",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "cash + receivables + inventory + other_current_assets + noncurrent_assets",
+              "scale": 2
+            }
+          },
+          {
+            "key": "liabilities",
+            "label": "负债合计",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "current_liabilities + noncurrent_liabilities",
+              "scale": 2
+            }
+          },
+          {
+            "key": "equity",
+            "label": "所有者权益",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "cash + receivables + inventory + other_current_assets + noncurrent_assets - current_liabilities - noncurrent_liabilities",
+              "scale": 2
+            }
+          },
+          {
+            "key": "basis",
+            "label": "取数依据与复核说明",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "核对资料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "rules": []
+        },
+        "view": {
+          "columns": [
+            {
+              "field": "as_of",
+              "width": 160
+            },
+            {
+              "field": "company",
+              "width": 160
+            },
+            {
+              "field": "cash",
+              "width": 160
+            },
+            {
+              "field": "assets",
+              "width": 160
+            },
+            {
+              "field": "liabilities",
+              "width": 160
+            },
+            {
+              "field": "equity",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "company",
+            "as_of"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "constraints": [
+          {
+            "id": "unique_report",
+            "type": "UNIQUE",
+            "fields": [
+              "company",
+              "as_of"
+            ],
+            "message": "同一核算主体、期间与业务口径不能重复登记"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "财务管理 / 经营报表",
+          "subtitle": "财务录入、审批复核，门户按已批准业务记录汇总",
+          "createLabel": "新增核对单",
+          "workflowId": "fin_position_review",
+          "summaryFields": [
+            "as_of",
+            "company",
+            "cash",
+            "assets",
+            "liabilities",
+            "equity"
+          ],
+          "sourceNotice": "人工财务核对台账；当前演示资料明确标注，不代表金蝶同步、凭证过账或正式财务报表。",
+          "metrics": [
+            {
+              "id": "count",
+              "op": "COUNT",
+              "unit": "份",
+              "label": "授权核对单",
+              "source": "SELF"
+            }
+          ],
+          "relations": [],
+          "views": [
+            {
+              "id": "main",
+              "name": "资产负债与资金快照",
+              "type": "LIST",
+              "columns": [
+                "as_of",
+                "company",
+                "cash",
+                "assets",
+                "liabilities",
+                "equity"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "fin_profit_review",
+      "name": "经营损益核对审批",
+      "definition": {
+        "modelId": "fin_profit",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nfinance_review",
+            "name": "财务复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "FINANCE_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "company": "READ",
+              "currency": "READ",
+              "period": "READ",
+              "business_line": "READ",
+              "revenue": "READ",
+              "operating_cost": "READ",
+              "selling_expense": "READ",
+              "admin_expense": "READ",
+              "research_expense": "READ",
+              "finance_expense": "READ",
+              "other_income": "READ",
+              "income_tax": "READ",
+              "period_expense": "READ",
+              "gross_profit": "READ",
+              "net_profit": "READ",
+              "basis": "READ",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY"
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      }
+    },
+    {
+      "id": "fin_position_review",
+      "name": "资产负债与资金快照审批",
+      "definition": {
+        "modelId": "fin_position",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nfinance_review",
+            "name": "财务复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "FINANCE_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "company": "READ",
+              "currency": "READ",
+              "as_of": "READ",
+              "cash": "READ",
+              "receivables": "READ",
+              "inventory": "READ",
+              "other_current_assets": "READ",
+              "noncurrent_assets": "READ",
+              "current_liabilities": "READ",
+              "noncurrent_liabilities": "READ",
+              "assets": "READ",
+              "liabilities": "READ",
+              "equity": "READ",
+              "basis": "READ",
+              "attachments": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY"
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      }
+    }
+  ]
+}

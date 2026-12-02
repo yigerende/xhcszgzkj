@@ -1,0 +1,5466 @@
+{
+  "version": 2,
+  "application": "人事与工资连续核算增强",
+  "models": [
+    {
+      "id": "hr_profile",
+      "name": "员工档案",
+      "group": "人事·人员",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "employee_no",
+            "label": "工号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "position",
+            "label": "岗位",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "employment",
+            "label": "用工类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "正式",
+              "试用",
+              "实习",
+              "劳务"
+            ]
+          },
+          {
+            "key": "status",
+            "label": "在职状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "在职",
+              "待入职",
+              "离职"
+            ]
+          },
+          {
+            "key": "join_date",
+            "label": "入职日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "probation_end",
+            "label": "试用到期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "contract_end",
+            "label": "合同到期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "education",
+            "label": "学历",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "phone",
+            "label": "联系方式",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "emergency",
+            "label": "紧急联系人",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "skills",
+            "label": "专业技能 / 资质",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "档案附件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "group",
+            "label": "工资组",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "end_date",
+            "label": "离职生效日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "employee_no",
+              "width": 160
+            },
+            {
+              "field": "department",
+              "width": 160
+            },
+            {
+              "field": "position",
+              "width": 160
+            },
+            {
+              "field": "status",
+              "width": 160
+            },
+            {
+              "field": "join_date",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "人事管理 / 人事·人员",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "person",
+            "employee_no",
+            "department",
+            "position",
+            "status",
+            "join_date"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "员工档案",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "employee_no",
+                "department",
+                "position",
+                "status",
+                "join_date"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "employee_no",
+                "department",
+                "position",
+                "status",
+                "join_date"
+              ],
+              "userField": "person"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "人事审批可按生效日期更新关联档案。组织账号变更须单独配置并具备目录权限；飞书同步尚未接通。",
+          "statusField": "status"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "initial_status",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "在职"
+                }
+              ]
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "person",
+            "fields": [
+              "person"
+            ],
+            "message": "同一业务键不能重复登记"
+          },
+          {
+            "type": "UNIQUE",
+            "id": "employee_no",
+            "fields": [
+              "employee_no"
+            ],
+            "message": "同一业务键不能重复登记"
+          }
+        ]
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true
+    },
+    {
+      "id": "hr_onboarding",
+      "name": "入职办理",
+      "group": "人事·人员",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "effective_date",
+            "label": "计划生效日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "目标 / 所属部门",
+            "type": "department",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "position",
+            "label": "目标 / 所属岗位",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "reason",
+            "label": "办理原因与说明",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "handover",
+            "label": "办理 / 交接清单",
+            "type": "subtable",
+            "required": false,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "item",
+                  "label": "事项",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "owner",
+                  "label": "负责人",
+                  "type": "person",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "done",
+                  "label": "已完成",
+                  "type": "boolean",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "note",
+                  "label": "说明",
+                  "type": "text",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                }
+              ]
+            }
+          },
+          {
+            "key": "attachments",
+            "label": "支持材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "profile",
+            "label": "关联员工档案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_profile"
+            }
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "effective_date",
+              "width": 160
+            },
+            {
+              "field": "department",
+              "width": 160
+            },
+            {
+              "field": "position",
+              "width": 160
+            }
+          ],
+          "filters": [],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "人事管理 / 人事·人员",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "person",
+            "effective_date",
+            "department",
+            "position"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "入职办理",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "effective_date",
+                "department",
+                "position"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "effective_date",
+                "department",
+                "position"
+              ],
+              "userField": "person"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "审批通过后按生效日期自动更新关联档案，办理任务显示成功或异常；版本冲突须核对后重新申请。组织账号变更默认不启用，可在后台动作中配置并按实际职责授权。",
+          "workflowId": "hr_onboarding_approval"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": []
+        },
+        "constraints": [
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:hr_delegate:execute",
+            "message": "只能为本人申请，HR 可经授权代办"
+          },
+          {
+            "type": "REFERENCE_MATCH",
+            "reference": "profile",
+            "source": "person",
+            "target": "person",
+            "message": "办理员工必须与关联档案一致"
+          }
+        ]
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ],
+      "personal": true
+    },
+    {
+      "id": "hr_probation",
+      "name": "转正申请",
+      "group": "人事·人员",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "effective_date",
+            "label": "计划生效日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "目标 / 所属部门",
+            "type": "department",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "position",
+            "label": "目标 / 所属岗位",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "reason",
+            "label": "办理原因与说明",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "handover",
+            "label": "办理 / 交接清单",
+            "type": "subtable",
+            "required": false,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "item",
+                  "label": "事项",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "owner",
+                  "label": "负责人",
+                  "type": "person",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "done",
+                  "label": "已完成",
+                  "type": "boolean",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "note",
+                  "label": "说明",
+                  "type": "text",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                }
+              ]
+            }
+          },
+          {
+            "key": "attachments",
+            "label": "支持材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "profile",
+            "label": "关联员工档案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_profile"
+            }
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "effective_date",
+              "width": 160
+            },
+            {
+              "field": "department",
+              "width": 160
+            },
+            {
+              "field": "position",
+              "width": 160
+            }
+          ],
+          "filters": [],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "人事管理 / 人事·人员",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "person",
+            "effective_date",
+            "department",
+            "position"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "转正申请",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "effective_date",
+                "department",
+                "position"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "effective_date",
+                "department",
+                "position"
+              ],
+              "userField": "person"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "审批通过后按生效日期自动更新关联档案，办理任务显示成功或异常；版本冲突须核对后重新申请。组织账号变更默认不启用，可在后台动作中配置并按实际职责授权。",
+          "workflowId": "hr_probation_approval"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": []
+        },
+        "constraints": [
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:hr_delegate:execute",
+            "message": "只能为本人申请，HR 可经授权代办"
+          },
+          {
+            "type": "REFERENCE_MATCH",
+            "reference": "profile",
+            "source": "person",
+            "target": "person",
+            "message": "办理员工必须与关联档案一致"
+          }
+        ]
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true
+    },
+    {
+      "id": "hr_transfer",
+      "name": "调岗调薪申请",
+      "group": "人事·人员",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "effective_date",
+            "label": "计划生效日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "目标 / 所属部门",
+            "type": "department",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "position",
+            "label": "目标 / 所属岗位",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "reason",
+            "label": "办理原因与说明",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "handover",
+            "label": "办理 / 交接清单",
+            "type": "subtable",
+            "required": false,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "item",
+                  "label": "事项",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "owner",
+                  "label": "负责人",
+                  "type": "person",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "done",
+                  "label": "已完成",
+                  "type": "boolean",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "note",
+                  "label": "说明",
+                  "type": "text",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                }
+              ]
+            }
+          },
+          {
+            "key": "attachments",
+            "label": "支持材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "profile",
+            "label": "关联员工档案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_profile"
+            }
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "effective_date",
+              "width": 160
+            },
+            {
+              "field": "department",
+              "width": 160
+            },
+            {
+              "field": "position",
+              "width": 160
+            }
+          ],
+          "filters": [],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "人事管理 / 人事·人员",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "person",
+            "effective_date",
+            "department",
+            "position"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "调岗调薪申请",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "effective_date",
+                "department",
+                "position"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "effective_date",
+                "department",
+                "position"
+              ],
+              "userField": "person"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "审批通过后按生效日期自动更新关联档案，办理任务显示成功或异常；版本冲突须核对后重新申请。组织账号变更默认不启用，可在后台动作中配置并按实际职责授权。",
+          "workflowId": "hr_transfer_approval"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": []
+        },
+        "constraints": [
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:hr_delegate:execute",
+            "message": "只能为本人申请，HR 可经授权代办"
+          },
+          {
+            "type": "REFERENCE_MATCH",
+            "reference": "profile",
+            "source": "person",
+            "target": "person",
+            "message": "办理员工必须与关联档案一致"
+          }
+        ]
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true
+    },
+    {
+      "id": "hr_offboarding",
+      "name": "离职交接",
+      "group": "人事·人员",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "effective_date",
+            "label": "计划生效日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "目标 / 所属部门",
+            "type": "department",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "position",
+            "label": "目标 / 所属岗位",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "reason",
+            "label": "办理原因与说明",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "handover",
+            "label": "办理 / 交接清单",
+            "type": "subtable",
+            "required": false,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "item",
+                  "label": "事项",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "owner",
+                  "label": "负责人",
+                  "type": "person",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "done",
+                  "label": "已完成",
+                  "type": "boolean",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "note",
+                  "label": "说明",
+                  "type": "text",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                }
+              ]
+            }
+          },
+          {
+            "key": "attachments",
+            "label": "支持材料",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "profile",
+            "label": "关联员工档案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "hr_profile"
+            }
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "effective_date",
+              "width": 160
+            },
+            {
+              "field": "department",
+              "width": 160
+            },
+            {
+              "field": "position",
+              "width": 160
+            }
+          ],
+          "filters": [],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "人事管理 / 人事·人员",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "person",
+            "effective_date",
+            "department",
+            "position"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "离职交接",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "effective_date",
+                "department",
+                "position"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "effective_date",
+                "department",
+                "position"
+              ],
+              "userField": "person"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "审批通过后按生效日期自动更新关联档案，办理任务显示成功或异常；版本冲突须核对后重新申请。组织账号变更默认不启用，可在后台动作中配置并按实际职责授权。",
+          "workflowId": "hr_offboarding_approval"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": []
+        },
+        "constraints": [
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:hr_delegate:execute",
+            "message": "只能为本人申请，HR 可经授权代办"
+          },
+          {
+            "type": "REFERENCE_MATCH",
+            "reference": "profile",
+            "source": "person",
+            "target": "person",
+            "message": "办理员工必须与关联档案一致"
+          }
+        ]
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true
+    },
+    {
+      "id": "pay_standard",
+      "name": "薪酬标准",
+      "group": "财务·薪酬",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "核算部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "group",
+            "label": "工资组",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "effective_from",
+            "label": "生效日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "effective_to",
+            "label": "失效日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "标准状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待确认",
+              "启用",
+              "停用"
+            ]
+          },
+          {
+            "key": "base",
+            "label": "基本工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "post",
+            "label": "岗位工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "allowance",
+            "label": "固定津贴",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "social_self",
+            "label": "个人社保",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "fund_self",
+            "label": "个人公积金",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "social_company",
+            "label": "企业社保",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "fund_company",
+            "label": "企业公积金",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "exemption",
+            "label": "当期基本减除费用",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "special_deduct",
+            "label": "当期专项附加扣除",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "other_tax_deduct",
+            "label": "当期其他税前扣除",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "policy_basis",
+            "label": "薪酬 / 社保 / 税务口径依据",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "确认依据",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "department",
+              "width": 160
+            },
+            {
+              "field": "group",
+              "width": 160
+            },
+            {
+              "field": "effective_from",
+              "width": 160
+            },
+            {
+              "field": "status",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "status",
+            "group"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "财务管理 / 财务·薪酬",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "person",
+            "department",
+            "group",
+            "effective_from",
+            "status"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "薪酬标准",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "department",
+                "group",
+                "effective_from",
+                "status"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "核算按员工、工资组及当期有效期自动选取唯一标准。月中变薪或交叠标准会停止生成，须先确认分段计薪方案，不擅自按整月套用。",
+          "statusField": "status"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "initial_status",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "待确认"
+                }
+              ]
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "person_effective_from",
+            "fields": [
+              "person",
+              "effective_from"
+            ],
+            "message": "同一业务键不能重复登记"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "effective_from",
+            "end": "effective_to",
+            "message": "失效日期不能早于生效日期"
+          }
+        ],
+        "serialization": {
+          "group": "payroll_group",
+          "field": "group"
+        }
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pay_batch",
+      "name": "工资核算批次",
+      "group": "财务·薪酬",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "工资期间",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "group",
+            "label": "工资组",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "payment_date",
+            "label": "计划发薪日期",
+            "type": "date",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "basis",
+            "label": "批次口径与来源说明",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "批次状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "核算中",
+              "已关账"
+            ]
+          },
+          {
+            "key": "expected_count",
+            "label": "应核算人数",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "generated_count",
+            "label": "已生成核算单",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "confirmed_count",
+            "label": "已确认人数",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "confirmed_gross",
+            "label": "已确认应发",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "confirmed_net",
+            "label": "已确认实发",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "confirmed_cost",
+            "label": "已确认企业成本",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "period",
+              "width": 160
+            },
+            {
+              "field": "group",
+              "width": 160
+            },
+            {
+              "field": "payment_date",
+              "width": 160
+            },
+            {
+              "field": "status",
+              "width": 140
+            },
+            {
+              "field": "expected_count",
+              "width": 140
+            },
+            {
+              "field": "generated_count",
+              "width": 140
+            },
+            {
+              "field": "confirmed_count",
+              "width": 140
+            }
+          ],
+          "filters": [
+            "period",
+            "group"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "财务管理 / 财务·薪酬",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "period",
+            "group",
+            "status",
+            "expected_count",
+            "generated_count",
+            "confirmed_count"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "工资核算批次",
+              "type": "LIST",
+              "columns": [
+                "period",
+                "group",
+                "status",
+                "expected_count",
+                "generated_count",
+                "confirmed_count"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "calculations",
+              "title": "人员核算单",
+              "model": "pay_calculation",
+              "field": "batch",
+              "columns": [
+                "person",
+                "period",
+                "gross",
+                "tax",
+                "net"
+              ],
+              "create": false
+            },
+            {
+              "id": "results",
+              "title": "确认结果",
+              "model": "pay_result",
+              "field": "batch",
+              "columns": [
+                "person",
+                "period",
+                "net",
+                "company_cost"
+              ],
+              "create": false
+            }
+          ],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "按当前工资组在职档案生成草稿，标准缺失或期间冲突整批拒绝。刷新汇总后核对遗漏与异常，所有人员确认后关账；已关账原批次不可改写。",
+          "statusField": "status"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "initial_status_v2",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "核算中"
+                }
+              ]
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "period_group",
+            "fields": [
+              "period",
+              "group"
+            ],
+            "message": "同一业务键不能重复登记"
+          },
+          {
+            "type": "FORMAT",
+            "field": "period",
+            "format": "PERIOD",
+            "message": "期间请使用 YYYY-MM 格式"
+          },
+          {
+            "type": "FIELD_COMPARE",
+            "left": "expected_count",
+            "right": "generated_count",
+            "op": "EQ",
+            "when": {
+              "field": "status",
+              "value": "已关账"
+            },
+            "message": "应核算人数、已生成与已确认人数必须一致才能关账"
+          },
+          {
+            "type": "FIELD_COMPARE",
+            "left": "generated_count",
+            "right": "confirmed_count",
+            "op": "EQ",
+            "when": {
+              "field": "status",
+              "value": "已关账"
+            },
+            "message": "应核算人数、已生成与已确认人数必须一致才能关账"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已关账"
+            ],
+            "except": [],
+            "message": "已确认记录不可改写，请使用更正流程"
+          }
+        ],
+        "serialization": {
+          "group": "payroll_group",
+          "field": "group"
+        },
+        "recordSources": [
+          {
+            "id": "expected",
+            "name": "工资组在职人员",
+            "modelId": "hr_profile",
+            "version": 2,
+            "conditions": [
+              {
+                "field": "group",
+                "op": "EQ",
+                "source": "group"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "在职"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "expected_count",
+                "op": "COUNT"
+              }
+            ],
+            "mode": "AGGREGATE",
+            "empty": "DEFAULT",
+            "requireAll": true
+          },
+          {
+            "id": "generated",
+            "name": "批次核算进度",
+            "modelId": "pay_calculation",
+            "version": 2,
+            "conditions": [
+              {
+                "field": "batch",
+                "op": "EQ",
+                "source": "$record"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "generated_count",
+                "op": "COUNT"
+              }
+            ],
+            "mode": "AGGREGATE",
+            "empty": "DEFAULT",
+            "requireAll": true
+          },
+          {
+            "id": "confirmed",
+            "name": "确认结果汇总",
+            "modelId": "pay_result",
+            "version": 2,
+            "conditions": [
+              {
+                "field": "batch",
+                "op": "EQ",
+                "source": "$record"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "confirmed_count",
+                "op": "COUNT"
+              },
+              {
+                "target": "confirmed_gross",
+                "op": "SUM",
+                "field": "gross"
+              },
+              {
+                "target": "confirmed_net",
+                "op": "SUM",
+                "field": "net"
+              },
+              {
+                "target": "confirmed_cost",
+                "op": "SUM",
+                "field": "company_cost"
+              }
+            ],
+            "mode": "AGGREGATE",
+            "empty": "DEFAULT",
+            "requireAll": true
+          }
+        ]
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pay_calculation",
+      "name": "工资核算单",
+      "group": "财务·薪酬",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "工资期间",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "batch",
+            "label": "核算批次",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pay_batch"
+            }
+          },
+          {
+            "key": "standard",
+            "label": "工资标准来源",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pay_standard"
+            }
+          },
+          {
+            "key": "department",
+            "label": "核算部门",
+            "type": "department",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "base",
+            "label": "基本工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "post",
+            "label": "岗位工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "performance",
+            "label": "绩效工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "bonus",
+            "label": "奖金 / 提成",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "allowance",
+            "label": "津贴补贴",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "overtime",
+            "label": "加班工资（已按政策确认）",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "absence",
+            "label": "缺勤扣款",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "adjustment",
+            "label": "其他应发调整（可负数）",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "other_deduction",
+            "label": "其他税后扣款",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "social_self",
+            "label": "个人社保",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "fund_self",
+            "label": "个人公积金",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "social_company",
+            "label": "企业社保",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "fund_company",
+            "label": "企业公积金",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "exemption",
+            "label": "当期基本减除费用",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "special_deduct",
+            "label": "当期专项附加扣除",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "other_tax_deduct",
+            "label": "当期其他税前扣除",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "prior_taxable",
+            "label": "本年以前累计税基（自动）",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "prior_tax",
+            "label": "本年以前累计实扣税额（自动）",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "prior_basis",
+            "label": "历史来源与本期差异核对依据",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "policy_check",
+            "label": "政策核对",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "未核对",
+              "已核对"
+            ]
+          },
+          {
+            "key": "note",
+            "label": "本期差异与核算说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "gross",
+            "label": "应发工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "base + post + performance + bonus + allowance + overtime + adjustment - absence",
+              "scale": 2
+            }
+          },
+          {
+            "key": "month_taxable",
+            "label": "本期应税所得增量",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "gross - social_self - fund_self - exemption - special_deduct - other_tax_deduct",
+              "scale": 2
+            }
+          },
+          {
+            "key": "cumulative_basis",
+            "label": "本年累计税基（保留负值）",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "prior_taxable + month_taxable",
+              "scale": 2
+            }
+          },
+          {
+            "key": "taxable",
+            "label": "累计应纳税所得额",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "MAX(0, cumulative_basis)",
+              "scale": 2
+            }
+          },
+          {
+            "key": "cumulative_tax",
+            "label": "累计预扣税额",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "BRACKETS",
+              "input": "taxable",
+              "scale": 2,
+              "bands": [
+                {
+                  "max": 36000,
+                  "rate": 0.03,
+                  "deduction": 0
+                },
+                {
+                  "max": 144000,
+                  "rate": 0.1,
+                  "deduction": 2520
+                },
+                {
+                  "max": 300000,
+                  "rate": 0.2,
+                  "deduction": 16920
+                },
+                {
+                  "max": 420000,
+                  "rate": 0.25,
+                  "deduction": 31920
+                },
+                {
+                  "max": 660000,
+                  "rate": 0.3,
+                  "deduction": 52920
+                },
+                {
+                  "max": 960000,
+                  "rate": 0.35,
+                  "deduction": 85920
+                },
+                {
+                  "max": null,
+                  "rate": 0.45,
+                  "deduction": 181920
+                }
+              ]
+            }
+          },
+          {
+            "key": "tax",
+            "label": "本期应预扣个税",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "MAX(0, cumulative_tax - prior_tax)",
+              "scale": 2
+            }
+          },
+          {
+            "key": "net",
+            "label": "实发工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "gross - social_self - fund_self - other_deduction - tax",
+              "scale": 2
+            }
+          },
+          {
+            "key": "company_cost",
+            "label": "企业人工成本",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "gross + social_company + fund_company",
+              "scale": 2
+            }
+          },
+          {
+            "key": "group",
+            "label": "工资组",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "paid_tax_total",
+            "label": "本年累计实扣税额",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "prior_tax + tax",
+              "scale": 2
+            }
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "period",
+              "width": 160
+            },
+            {
+              "field": "gross",
+              "width": 160
+            },
+            {
+              "field": "tax",
+              "width": 160
+            },
+            {
+              "field": "net",
+              "width": 160
+            },
+            {
+              "field": "company_cost",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "period"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "财务管理 / 财务·薪酬",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "person",
+            "period",
+            "gross",
+            "tax",
+            "net",
+            "company_cost"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "工资核算单",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "period",
+                "gross",
+                "tax",
+                "net",
+                "company_cost"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "保存与审批时重新读取有效标准、同年度最近确认结果及已批准补发追扣。无历史时累计从零开始；年中迁入的历史须先经专项确认，不可默认为全年零收入。飞书和税务申报未接通。",
+          "workflowId": "pay_calculation_approval"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "policy_must_confirm",
+              "conditions": [
+                {
+                  "field": "policy_check",
+                  "op": "NE",
+                  "value": "已核对"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "VALIDATE",
+                  "field": "policy_check",
+                  "message": "请先核对本期薪酬、社保与税务口径"
+                }
+              ]
+            }
+          ],
+          "fields": {
+            "title": {
+              "group": "基本信息"
+            },
+            "person": {
+              "group": "基本信息"
+            },
+            "period": {
+              "group": "基本信息"
+            },
+            "batch": {
+              "group": "基本信息"
+            },
+            "standard": {
+              "group": "基本信息"
+            },
+            "department": {
+              "group": "基本信息"
+            },
+            "base": {
+              "group": "工资与扣除"
+            },
+            "post": {
+              "group": "工资与扣除"
+            },
+            "performance": {
+              "group": "工资与扣除"
+            },
+            "bonus": {
+              "group": "工资与扣除"
+            },
+            "allowance": {
+              "group": "工资与扣除"
+            },
+            "overtime": {
+              "group": "工资与扣除"
+            },
+            "absence": {
+              "group": "工资与扣除"
+            },
+            "adjustment": {
+              "group": "工资与扣除"
+            },
+            "other_deduction": {
+              "group": "工资与扣除"
+            },
+            "social_self": {
+              "group": "工资与扣除"
+            },
+            "fund_self": {
+              "group": "工资与扣除"
+            },
+            "social_company": {
+              "group": "工资与扣除"
+            },
+            "fund_company": {
+              "group": "工资与扣除"
+            },
+            "exemption": {
+              "group": "工资与扣除"
+            },
+            "special_deduct": {
+              "group": "工资与扣除"
+            },
+            "other_tax_deduct": {
+              "group": "工资与扣除"
+            },
+            "prior_taxable": {
+              "group": "累计与核算结果"
+            },
+            "prior_tax": {
+              "group": "累计与核算结果"
+            },
+            "prior_basis": {
+              "group": "核对说明"
+            },
+            "policy_check": {
+              "group": "核对说明"
+            },
+            "note": {
+              "group": "核对说明"
+            },
+            "gross": {
+              "group": "累计与核算结果"
+            },
+            "month_taxable": {
+              "group": "累计与核算结果"
+            },
+            "cumulative_basis": {
+              "group": "累计与核算结果"
+            },
+            "taxable": {
+              "group": "累计与核算结果"
+            },
+            "cumulative_tax": {
+              "group": "累计与核算结果"
+            },
+            "tax": {
+              "group": "累计与核算结果"
+            },
+            "net": {
+              "group": "累计与核算结果"
+            },
+            "company_cost": {
+              "group": "累计与核算结果"
+            },
+            "group": {
+              "group": "基本信息"
+            },
+            "paid_tax_total": {
+              "group": "累计与核算结果"
+            }
+          }
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "person_period",
+            "fields": [
+              "person",
+              "period"
+            ],
+            "message": "同一业务键不能重复登记"
+          },
+          {
+            "type": "FORMAT",
+            "field": "period",
+            "format": "PERIOD",
+            "message": "期间请使用 YYYY-MM 格式"
+          },
+          {
+            "type": "RANGE",
+            "field": "gross",
+            "min": 0,
+            "max": 999999999999,
+            "message": "请检查数值范围"
+          },
+          {
+            "type": "RANGE",
+            "field": "net",
+            "min": 0,
+            "max": 999999999999,
+            "message": "请检查数值范围"
+          }
+        ],
+        "serialization": {
+          "group": "payroll_group",
+          "field": "group"
+        },
+        "recordSources": [
+          {
+            "id": "standard_values",
+            "name": "当期整月有效薪酬标准",
+            "modelId": "pay_standard",
+            "version": 2,
+            "conditions": [
+              {
+                "field": "person",
+                "op": "EQ",
+                "source": "person"
+              },
+              {
+                "field": "group",
+                "op": "EQ",
+                "source": "group"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "启用"
+              },
+              {
+                "field": "effective_from",
+                "op": "LE",
+                "source": "period",
+                "transform": "MONTH_START"
+              },
+              {
+                "field": "effective_to",
+                "op": "GE",
+                "source": "period",
+                "transform": "MONTH_END",
+                "allowEmpty": true
+              }
+            ],
+            "mappings": [
+              {
+                "target": "base",
+                "op": "VALUE",
+                "field": "base"
+              },
+              {
+                "target": "post",
+                "op": "VALUE",
+                "field": "post"
+              },
+              {
+                "target": "allowance",
+                "op": "VALUE",
+                "field": "allowance"
+              },
+              {
+                "target": "social_self",
+                "op": "VALUE",
+                "field": "social_self"
+              },
+              {
+                "target": "fund_self",
+                "op": "VALUE",
+                "field": "fund_self"
+              },
+              {
+                "target": "social_company",
+                "op": "VALUE",
+                "field": "social_company"
+              },
+              {
+                "target": "fund_company",
+                "op": "VALUE",
+                "field": "fund_company"
+              },
+              {
+                "target": "exemption",
+                "op": "VALUE",
+                "field": "exemption"
+              },
+              {
+                "target": "special_deduct",
+                "op": "VALUE",
+                "field": "special_deduct"
+              },
+              {
+                "target": "other_tax_deduct",
+                "op": "VALUE",
+                "field": "other_tax_deduct"
+              },
+              {
+                "target": "department",
+                "op": "VALUE",
+                "field": "department"
+              }
+            ],
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": true,
+            "message": "当期无覆盖整月的启用标准；月中变薪请先核对分段计薪"
+          },
+          {
+            "id": "standard_overlap",
+            "name": "标准有效期交叠检查",
+            "modelId": "pay_standard",
+            "version": 2,
+            "conditions": [
+              {
+                "field": "person",
+                "op": "EQ",
+                "source": "person"
+              },
+              {
+                "field": "group",
+                "op": "EQ",
+                "source": "group"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "启用"
+              },
+              {
+                "field": "effective_from",
+                "op": "LE",
+                "source": "period",
+                "transform": "MONTH_END"
+              },
+              {
+                "field": "effective_to",
+                "op": "GE",
+                "source": "period",
+                "transform": "MONTH_START",
+                "allowEmpty": true
+              }
+            ],
+            "mappings": [
+              {
+                "target": "standard",
+                "op": "REFERENCE"
+              }
+            ],
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": true
+          },
+          {
+            "id": "prior_result",
+            "name": "同年度最近确认结果",
+            "modelId": "pay_result",
+            "version": 2,
+            "conditions": [
+              {
+                "field": "person",
+                "op": "EQ",
+                "source": "person"
+              },
+              {
+                "field": "period",
+                "op": "LT",
+                "source": "period"
+              },
+              {
+                "field": "period",
+                "op": "GE",
+                "source": "period",
+                "transform": "YEAR_START"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "prior_taxable",
+                "op": "VALUE",
+                "field": "cumulative_basis",
+                "default": 0
+              },
+              {
+                "target": "prior_tax",
+                "op": "VALUE",
+                "field": "paid_tax_total",
+                "default": 0
+              }
+            ],
+            "mode": "LAST",
+            "empty": "DEFAULT",
+            "requireAll": true,
+            "orderBy": "period"
+          },
+          {
+            "id": "later_result",
+            "name": "后续期间检查",
+            "modelId": "pay_result",
+            "version": 2,
+            "conditions": [
+              {
+                "field": "person",
+                "op": "EQ",
+                "source": "person"
+              },
+              {
+                "field": "period",
+                "op": "GT",
+                "source": "period"
+              }
+            ],
+            "mappings": [],
+            "mode": "ASSERT_EMPTY",
+            "empty": "ERROR",
+            "requireAll": true,
+            "message": "已有后续期间确认结果，禁止倒序回补；请使用更正申请"
+          },
+          {
+            "id": "batch_open",
+            "name": "核算批次开放检查",
+            "modelId": "pay_batch",
+            "version": 2,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "batch"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "核算中"
+              },
+              {
+                "field": "group",
+                "op": "EQ",
+                "source": "group"
+              },
+              {
+                "field": "period",
+                "op": "EQ",
+                "source": "period"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "batch",
+                "op": "REFERENCE"
+              }
+            ],
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": true,
+            "message": "批次已关账或期间、工资组不匹配"
+          },
+          {
+            "id": "adjustments",
+            "name": "已批准补发追扣",
+            "modelId": "pay_adjustment",
+            "version": 2,
+            "conditions": [
+              {
+                "field": "person",
+                "op": "EQ",
+                "source": "person"
+              },
+              {
+                "field": "apply_period",
+                "op": "EQ",
+                "source": "period"
+              },
+              {
+                "field": "apply_mode",
+                "op": "EQ",
+                "value": "下一期工资"
+              },
+              {
+                "field": "$approval",
+                "op": "EQ",
+                "value": "APPROVED"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "adjustment",
+                "op": "SUM",
+                "field": "amount"
+              }
+            ],
+            "mode": "AGGREGATE",
+            "empty": "DEFAULT",
+            "requireAll": true
+          }
+        ]
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pay_result",
+      "name": "工资确认结果",
+      "group": "财务·薪酬",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "工资期间",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "batch",
+            "label": "核算批次",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pay_batch"
+            }
+          },
+          {
+            "key": "calculation",
+            "label": "审批核算来源",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pay_calculation"
+            }
+          },
+          {
+            "key": "department",
+            "label": "核算部门",
+            "type": "department",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "base",
+            "label": "基本工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "post",
+            "label": "岗位工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "performance",
+            "label": "绩效工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "bonus",
+            "label": "奖金 / 提成",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "allowance",
+            "label": "津贴补贴",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "overtime",
+            "label": "加班工资（已按政策确认）",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "absence",
+            "label": "缺勤扣款",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "other_deduction",
+            "label": "其他税后扣款",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "social_self",
+            "label": "个人社保",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "fund_self",
+            "label": "个人公积金",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "social_company",
+            "label": "企业社保",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "fund_company",
+            "label": "企业公积金",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "exemption",
+            "label": "当期基本减除费用",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "special_deduct",
+            "label": "当期专项附加扣除",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "other_tax_deduct",
+            "label": "当期其他税前扣除",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "prior_tax",
+            "label": "本年以前累计已预扣税额",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "gross",
+            "label": "应发工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "taxable",
+            "label": "累计应纳税所得额",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cumulative_tax",
+            "label": "累计预扣税额",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "tax",
+            "label": "本期应预扣个税",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "net",
+            "label": "实发工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "company_cost",
+            "label": "企业人工成本",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cumulative_basis",
+            "label": "累计税基（含负值）",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "adjustment",
+            "label": "应发调整",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "确认状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "已确认"
+            ]
+          },
+          {
+            "key": "group",
+            "label": "工资组",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "paid_tax_total",
+            "label": "本年累计实扣税额",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "period",
+              "width": 160
+            },
+            {
+              "field": "gross",
+              "width": 160
+            },
+            {
+              "field": "tax",
+              "width": 160
+            },
+            {
+              "field": "net",
+              "width": 160
+            },
+            {
+              "field": "company_cost",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "status",
+            "period"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "财务管理 / 财务·薪酬",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "person",
+            "period",
+            "gross",
+            "tax",
+            "net",
+            "company_cost"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "工资确认结果",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "period",
+                "gross",
+                "tax",
+                "net",
+                "company_cost"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "只由薪酬复核节点生成，不可直接新增、修改或归档；差错通过补发 / 调整单留痕处理。",
+          "statusField": "status"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "initial_status",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "已确认"
+                }
+              ]
+            }
+          ],
+          "fields": {
+            "title": {
+              "group": "基本信息"
+            },
+            "person": {
+              "group": "基本信息"
+            },
+            "period": {
+              "group": "基本信息"
+            },
+            "batch": {
+              "group": "基本信息"
+            },
+            "calculation": {
+              "group": "基本信息"
+            },
+            "department": {
+              "group": "基本信息"
+            },
+            "base": {
+              "group": "工资与扣除"
+            },
+            "post": {
+              "group": "工资与扣除"
+            },
+            "performance": {
+              "group": "工资与扣除"
+            },
+            "bonus": {
+              "group": "工资与扣除"
+            },
+            "allowance": {
+              "group": "工资与扣除"
+            },
+            "overtime": {
+              "group": "工资与扣除"
+            },
+            "absence": {
+              "group": "工资与扣除"
+            },
+            "other_deduction": {
+              "group": "工资与扣除"
+            },
+            "social_self": {
+              "group": "工资与扣除"
+            },
+            "fund_self": {
+              "group": "工资与扣除"
+            },
+            "social_company": {
+              "group": "工资与扣除"
+            },
+            "fund_company": {
+              "group": "工资与扣除"
+            },
+            "exemption": {
+              "group": "工资与扣除"
+            },
+            "special_deduct": {
+              "group": "工资与扣除"
+            },
+            "other_tax_deduct": {
+              "group": "工资与扣除"
+            },
+            "prior_tax": {
+              "group": "累计与核算结果"
+            },
+            "gross": {
+              "group": "累计与核算结果"
+            },
+            "taxable": {
+              "group": "累计与核算结果"
+            },
+            "cumulative_tax": {
+              "group": "累计与核算结果"
+            },
+            "tax": {
+              "group": "累计与核算结果"
+            },
+            "net": {
+              "group": "累计与核算结果"
+            },
+            "company_cost": {
+              "group": "累计与核算结果"
+            },
+            "cumulative_basis": {
+              "group": "累计与核算结果"
+            },
+            "adjustment": {
+              "group": "工资与扣除"
+            },
+            "status": {
+              "group": "核对说明"
+            },
+            "group": {
+              "group": "基本信息"
+            },
+            "paid_tax_total": {
+              "group": "累计与核算结果"
+            }
+          }
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "person_period",
+            "fields": [
+              "person",
+              "period"
+            ],
+            "message": "同一业务键不能重复登记"
+          },
+          {
+            "type": "UNIQUE",
+            "id": "calculation",
+            "fields": [
+              "calculation"
+            ],
+            "message": "同一业务键不能重复登记"
+          },
+          {
+            "type": "FORMAT",
+            "field": "period",
+            "format": "PERIOD",
+            "message": "期间请使用 YYYY-MM 格式"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已确认"
+            ],
+            "except": [],
+            "message": "已确认记录不可改写，请使用更正流程"
+          },
+          {
+            "type": "CREATION_ACTION",
+            "actions": [
+              "pay_confirm_result_v2"
+            ],
+            "hookOnly": true,
+            "message": "只能由指定审批节点生成，不能直接新增结果"
+          }
+        ],
+        "serialization": {
+          "group": "payroll_group",
+          "field": "group"
+        }
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "ADMIN",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pay_payment",
+      "name": "工资发放办理",
+      "group": "财务·发放",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "result",
+            "label": "工资确认结果",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pay_result"
+            }
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "工资期间",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "amount",
+            "label": "实际付款金额",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "paid_on",
+            "label": "实际付款日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "method",
+            "label": "付款方式",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "银行代发",
+              "银行转账",
+              "现金"
+            ]
+          },
+          {
+            "key": "bank_reference",
+            "label": "银行 / 付款凭证号",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "付款凭证",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "note",
+            "label": "发放说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "base",
+            "label": "基本工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "post",
+            "label": "岗位工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "performance",
+            "label": "绩效工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "bonus",
+            "label": "奖金 / 提成",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "allowance",
+            "label": "津贴补贴",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "overtime",
+            "label": "加班工资（已按政策确认）",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "absence",
+            "label": "缺勤扣款",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "gross",
+            "label": "应发工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "social_self",
+            "label": "个人社保",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "fund_self",
+            "label": "个人公积金",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "other_deduction",
+            "label": "其他税后扣款",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "tax",
+            "label": "本期应预扣个税",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "adjustment",
+            "label": "应发调整",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "period",
+              "width": 160
+            },
+            {
+              "field": "amount",
+              "width": 160
+            },
+            {
+              "field": "paid_on",
+              "width": 160
+            },
+            {
+              "field": "bank_reference",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "period"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "财务管理 / 财务·发放",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "person",
+            "period",
+            "amount",
+            "paid_on",
+            "bank_reference"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "工资发放办理",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "period",
+                "amount",
+                "paid_on",
+                "bank_reference"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "这里只登记实际付款凭证，不连接银行、不自动转账。复核通过后发布员工工资单。",
+          "workflowId": "pay_payment_approval"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [],
+          "dataLinks": [
+            {
+              "id": "result_0",
+              "name": "带出工资确认结果 1",
+              "trigger": "result",
+              "source": {
+                "type": "MODEL",
+                "modelId": "pay_result",
+                "version": 2
+              },
+              "matches": [
+                {
+                  "source": "$id",
+                  "field": "result"
+                }
+              ],
+              "conditions": [],
+              "match": "ALL",
+              "mappings": [
+                {
+                  "source": "base",
+                  "target": "base"
+                },
+                {
+                  "source": "post",
+                  "target": "post"
+                },
+                {
+                  "source": "performance",
+                  "target": "performance"
+                },
+                {
+                  "source": "bonus",
+                  "target": "bonus"
+                },
+                {
+                  "source": "allowance",
+                  "target": "allowance"
+                },
+                {
+                  "source": "overtime",
+                  "target": "overtime"
+                },
+                {
+                  "source": "absence",
+                  "target": "absence"
+                },
+                {
+                  "source": "gross",
+                  "target": "gross"
+                },
+                {
+                  "source": "social_self",
+                  "target": "social_self"
+                },
+                {
+                  "source": "fund_self",
+                  "target": "fund_self"
+                },
+                {
+                  "source": "other_deduction",
+                  "target": "other_deduction"
+                },
+                {
+                  "source": "tax",
+                  "target": "tax"
+                }
+              ],
+              "empty": "ERROR",
+              "multiple": "ERROR"
+            },
+            {
+              "id": "result_1",
+              "name": "带出工资确认结果 2",
+              "trigger": "result",
+              "source": {
+                "type": "MODEL",
+                "modelId": "pay_result",
+                "version": 2
+              },
+              "matches": [
+                {
+                  "source": "$id",
+                  "field": "result"
+                }
+              ],
+              "conditions": [],
+              "match": "ALL",
+              "mappings": [
+                {
+                  "source": "adjustment",
+                  "target": "adjustment"
+                },
+                {
+                  "source": "person",
+                  "target": "person"
+                },
+                {
+                  "source": "period",
+                  "target": "period"
+                },
+                {
+                  "source": "net",
+                  "target": "amount"
+                }
+              ],
+              "empty": "ERROR",
+              "multiple": "ERROR"
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "result",
+            "fields": [
+              "result"
+            ],
+            "message": "同一业务键不能重复登记"
+          },
+          {
+            "type": "FORMAT",
+            "field": "period",
+            "format": "PERIOD",
+            "message": "期间请使用 YYYY-MM 格式"
+          },
+          {
+            "type": "REFERENCE_FIELDS",
+            "reference": "result",
+            "mappings": {
+              "base": "base",
+              "post": "post",
+              "performance": "performance",
+              "bonus": "bonus",
+              "allowance": "allowance",
+              "overtime": "overtime",
+              "absence": "absence",
+              "gross": "gross",
+              "social_self": "social_self",
+              "fund_self": "fund_self",
+              "other_deduction": "other_deduction",
+              "tax": "tax",
+              "adjustment": "adjustment",
+              "person": "person",
+              "period": "period",
+              "net": "amount"
+            },
+            "message": "发放明细须与已确认工资一致"
+          }
+        ]
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PAYROLL_CASHIER"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PAYROLL_CASHIER"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pay_slip",
+      "name": "个人工资单",
+      "group": "财务·发放",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "工资期间",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "paid_on",
+            "label": "付款日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "payment_reference",
+            "label": "付款凭证号",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "base",
+            "label": "基本工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "post",
+            "label": "岗位工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "performance",
+            "label": "绩效工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "bonus",
+            "label": "奖金 / 提成",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "allowance",
+            "label": "津贴",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "overtime",
+            "label": "加班工资",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "absence",
+            "label": "缺勤扣款",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "gross",
+            "label": "应发",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "social_self",
+            "label": "个人社保",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "fund_self",
+            "label": "个人公积金",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "other_deduction",
+            "label": "其他扣款",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "tax",
+            "label": "个税",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "net",
+            "label": "实发",
+            "type": "money",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "adjustment",
+            "label": "应发调整",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "发布状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "已发布"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "period",
+              "width": 160
+            },
+            {
+              "field": "gross",
+              "width": 160
+            },
+            {
+              "field": "tax",
+              "width": 160
+            },
+            {
+              "field": "net",
+              "width": 160
+            },
+            {
+              "field": "paid_on",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "status",
+            "period"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "财务管理 / 财务·发放",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "person",
+            "period",
+            "gross",
+            "tax",
+            "net",
+            "paid_on"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "个人工资单",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "period",
+                "gross",
+                "tax",
+                "net",
+                "paid_on"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "period",
+                "gross",
+                "tax",
+                "net",
+                "paid_on"
+              ],
+              "userField": "person"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "仅本人可查看已发布工资单。未审批核算草稿不对员工开放；付款凭证不包含银行卡号。",
+          "statusField": "status"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "initial_status",
+              "conditions": [
+                {
+                  "field": "status",
+                  "op": "EMPTY"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "SET",
+                  "field": "status",
+                  "value": "已发布"
+                }
+              ]
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "person_period",
+            "fields": [
+              "person",
+              "period"
+            ],
+            "message": "同一业务键不能重复登记"
+          },
+          {
+            "type": "FORMAT",
+            "field": "period",
+            "format": "PERIOD",
+            "message": "期间请使用 YYYY-MM 格式"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已发布"
+            ],
+            "except": [],
+            "message": "已确认记录不可改写，请使用更正流程"
+          },
+          {
+            "type": "CREATION_ACTION",
+            "actions": [
+              "pay_publish_slip_v2"
+            ],
+            "hookOnly": true,
+            "message": "只能由指定审批节点生成，不能直接新增结果"
+          }
+        ]
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PAYROLL_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PAYROLL_REVIEW"
+      ],
+      "personal": true
+    },
+    {
+      "id": "pay_adjustment",
+      "name": "工资调整与补发",
+      "group": "财务·发放",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "单据 / 记录名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "调整归属期间",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "original",
+            "label": "原确认结果",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pay_result"
+            }
+          },
+          {
+            "key": "amount",
+            "label": "补发 / 追扣金额（可负数）",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "调整类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "补发",
+              "追扣",
+              "税额更正",
+              "社保更正"
+            ]
+          },
+          {
+            "key": "reason",
+            "label": "更正原因与计算依据",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "payment_reference",
+            "label": "补发 / 追扣凭证",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "依据附件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "group",
+            "label": "工资组",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "apply_mode",
+            "label": "办理方式",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "下一期工资",
+              "独立凭证办理"
+            ]
+          },
+          {
+            "key": "apply_period",
+            "label": "执行期间",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "person",
+              "width": 160
+            },
+            {
+              "field": "period",
+              "width": 160
+            },
+            {
+              "field": "kind",
+              "width": 160
+            },
+            {
+              "field": "amount",
+              "width": 160
+            },
+            {
+              "field": "original",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "period",
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC"
+        },
+        "workspace": {
+          "eyebrow": "财务管理 / 财务·发放",
+          "subtitle": "统一业务台账、审批与责任追溯",
+          "summaryFields": [
+            "person",
+            "period",
+            "kind",
+            "amount",
+            "original"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "工资调整与补发",
+              "type": "LIST",
+              "columns": [
+                "person",
+                "period",
+                "kind",
+                "amount",
+                "original"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "授权范围内记录",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条"
+            }
+          ],
+          "createLabel": "新增记录",
+          "sourceNotice": "补发/追扣经审批后按执行期间自动汇入核算，保留原确认结果；同一员工同一期间唯一核算。税额与社保差错须单独核对，不自动反向改写已申报历史。",
+          "workflowId": "pay_adjustment_approval"
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "mobileColumns": 1,
+          "rules": [
+            {
+              "id": "next_only_pay",
+              "conditions": [
+                {
+                  "field": "apply_mode",
+                  "op": "EQ",
+                  "value": "下一期工资"
+                },
+                {
+                  "field": "kind",
+                  "op": "NE",
+                  "value": "补发"
+                },
+                {
+                  "field": "kind",
+                  "op": "NE",
+                  "value": "追扣"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "VALIDATE",
+                  "field": "kind",
+                  "message": "税额、社保更正须独立核对，不直接并入应发工资"
+                }
+              ]
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "type": "FORMAT",
+            "field": "period",
+            "format": "PERIOD",
+            "message": "期间请使用 YYYY-MM 格式"
+          },
+          {
+            "type": "REFERENCE_MATCH",
+            "reference": "original",
+            "source": "person",
+            "target": "person",
+            "message": "更正员工须与原工资一致"
+          },
+          {
+            "type": "FORMAT",
+            "field": "apply_period",
+            "format": "PERIOD",
+            "message": "期间请使用 YYYY-MM 格式"
+          }
+        ],
+        "serialization": {
+          "group": "payroll_group",
+          "field": "group"
+        },
+        "recordSources": [
+          {
+            "id": "confirmed_period",
+            "name": "更正执行期间检查",
+            "modelId": "pay_result",
+            "version": 2,
+            "conditions": [
+              {
+                "field": "person",
+                "op": "EQ",
+                "source": "person"
+              },
+              {
+                "field": "period",
+                "op": "GE",
+                "source": "apply_period"
+              }
+            ],
+            "mappings": [],
+            "mode": "ASSERT_EMPTY",
+            "empty": "ERROR",
+            "requireAll": true,
+            "message": "执行期间或后续期间已确认，请选择尚未核算期间",
+            "when": {
+              "field": "apply_mode",
+              "value": "下一期工资"
+            }
+          }
+        ]
+      },
+      "description": "正式空配置；通过平台通用建模、流程、权限和门户维护。",
+      "readRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ],
+      "personal": false
+    }
+  ],
+  "actions": [
+    {
+      "id": "hr_onboarding_apply_v2",
+      "name": "审批通过 · 按生效日期更新档案",
+      "modelId": "hr_onboarding",
+      "modelVersion": 2,
+      "definition": {
+        "type": "APPLY_CHANGE",
+        "placement": "HOOK",
+        "targetReference": "profile",
+        "targetVersion": 2,
+        "effectiveDate": "effective_date",
+        "fields": {
+          "status": {
+            "value": "在职"
+          },
+          "join_date": {
+            "source": "effective_date"
+          },
+          "department": {
+            "source": "department"
+          },
+          "position": {
+            "source": "position"
+          }
+        }
+      },
+      "roles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_probation_apply_v2",
+      "name": "审批通过 · 按生效日期更新档案",
+      "modelId": "hr_probation",
+      "modelVersion": 2,
+      "definition": {
+        "type": "APPLY_CHANGE",
+        "placement": "HOOK",
+        "targetReference": "profile",
+        "targetVersion": 2,
+        "effectiveDate": "effective_date",
+        "fields": {
+          "status": {
+            "value": "在职"
+          },
+          "employment": {
+            "value": "正式"
+          }
+        }
+      },
+      "roles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_transfer_apply_v2",
+      "name": "审批通过 · 按生效日期更新档案",
+      "modelId": "hr_transfer",
+      "modelVersion": 2,
+      "definition": {
+        "type": "APPLY_CHANGE",
+        "placement": "HOOK",
+        "targetReference": "profile",
+        "targetVersion": 2,
+        "effectiveDate": "effective_date",
+        "fields": {
+          "status": {
+            "value": "在职"
+          },
+          "department": {
+            "source": "department"
+          },
+          "position": {
+            "source": "position"
+          }
+        }
+      },
+      "roles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_offboarding_apply_v2",
+      "name": "审批通过 · 按生效日期更新档案",
+      "modelId": "hr_offboarding",
+      "modelVersion": 2,
+      "definition": {
+        "type": "APPLY_CHANGE",
+        "placement": "HOOK",
+        "targetReference": "profile",
+        "targetVersion": 2,
+        "effectiveDate": "effective_date",
+        "fields": {
+          "status": {
+            "value": "离职"
+          },
+          "end_date": {
+            "source": "effective_date"
+          }
+        }
+      },
+      "roles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "pay_confirm_result_v2",
+      "name": "核算复核通过 · 确认工资",
+      "modelId": "pay_calculation",
+      "modelVersion": 2,
+      "definition": {
+        "type": "CREATE_RECORD",
+        "placement": "HOOK",
+        "targetModel": "pay_result",
+        "targetVersion": 2,
+        "fields": {
+          "title": {
+            "source": "title"
+          },
+          "person": {
+            "source": "person"
+          },
+          "period": {
+            "source": "period"
+          },
+          "batch": {
+            "source": "batch"
+          },
+          "department": {
+            "source": "department"
+          },
+          "base": {
+            "source": "base"
+          },
+          "post": {
+            "source": "post"
+          },
+          "performance": {
+            "source": "performance"
+          },
+          "bonus": {
+            "source": "bonus"
+          },
+          "allowance": {
+            "source": "allowance"
+          },
+          "overtime": {
+            "source": "overtime"
+          },
+          "absence": {
+            "source": "absence"
+          },
+          "other_deduction": {
+            "source": "other_deduction"
+          },
+          "social_self": {
+            "source": "social_self"
+          },
+          "fund_self": {
+            "source": "fund_self"
+          },
+          "social_company": {
+            "source": "social_company"
+          },
+          "fund_company": {
+            "source": "fund_company"
+          },
+          "exemption": {
+            "source": "exemption"
+          },
+          "special_deduct": {
+            "source": "special_deduct"
+          },
+          "other_tax_deduct": {
+            "source": "other_tax_deduct"
+          },
+          "prior_tax": {
+            "source": "prior_tax"
+          },
+          "gross": {
+            "source": "gross"
+          },
+          "taxable": {
+            "source": "taxable"
+          },
+          "cumulative_tax": {
+            "source": "cumulative_tax"
+          },
+          "tax": {
+            "source": "tax"
+          },
+          "net": {
+            "source": "net"
+          },
+          "company_cost": {
+            "source": "company_cost"
+          },
+          "cumulative_basis": {
+            "source": "cumulative_basis"
+          },
+          "adjustment": {
+            "source": "adjustment"
+          },
+          "group": {
+            "source": "group"
+          },
+          "paid_tax_total": {
+            "source": "paid_tax_total"
+          },
+          "calculation": {
+            "context": "RECORD"
+          },
+          "status": {
+            "value": "已确认"
+          }
+        }
+      },
+      "roles": [
+        "ADMIN",
+        "PAYROLL_REVIEW"
+      ]
+    },
+    {
+      "id": "pay_generate_v2",
+      "name": "按在职人员生成核算草稿",
+      "modelId": "pay_batch",
+      "modelVersion": 2,
+      "definition": {
+        "type": "CREATE_BUNDLE",
+        "placement": "DETAIL",
+        "confirm": "按当前工资组在职档案生成草稿，缺标准、交叠或重复将整批停止。",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "核算中"
+          }
+        ],
+        "steps": [
+          {
+            "id": "drafts",
+            "targetModel": "pay_calculation",
+            "targetVersion": 2,
+            "draft": true,
+            "query": {
+              "modelId": "hr_profile",
+              "version": 2,
+              "filters": {
+                "group": {
+                  "source": "group"
+                },
+                "status": {
+                  "value": "在职"
+                }
+              }
+            },
+            "fields": {
+              "title": {
+                "source": "title"
+              },
+              "period": {
+                "source": "period"
+              },
+              "group": {
+                "source": "group"
+              },
+              "batch": {
+                "context": "RECORD"
+              },
+              "person": {
+                "row": "person"
+              },
+              "policy_check": {
+                "value": "未核对"
+              }
+            }
+          }
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ]
+    },
+    {
+      "id": "pay_refresh_v2",
+      "name": "刷新人数与金额汇总",
+      "modelId": "pay_batch",
+      "modelVersion": 2,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "核算中"
+          }
+        ],
+        "fields": {
+          "status": {
+            "value": "核算中"
+          }
+        },
+        "confirm": "将重新核对人员和确认结果。"
+      },
+      "roles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ]
+    },
+    {
+      "id": "pay_close_v2",
+      "name": "核对完成 · 关闭批次",
+      "modelId": "pay_batch",
+      "modelVersion": 2,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "核算中"
+          }
+        ],
+        "fields": {
+          "status": {
+            "value": "已关账"
+          }
+        },
+        "confirm": "将重新核对人员和确认结果。关账后不能修改原批次。"
+      },
+      "roles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ]
+    },
+    {
+      "id": "pay_publish_slip_v2",
+      "name": "付款复核 · 发布个人工资单",
+      "modelId": "pay_payment",
+      "modelVersion": 2,
+      "definition": {
+        "type": "CREATE_RECORD",
+        "placement": "HOOK",
+        "targetModel": "pay_slip",
+        "targetVersion": 2,
+        "fields": {
+          "title": {
+            "source": "title"
+          },
+          "person": {
+            "source": "person"
+          },
+          "period": {
+            "source": "period"
+          },
+          "paid_on": {
+            "source": "paid_on"
+          },
+          "base": {
+            "source": "base"
+          },
+          "post": {
+            "source": "post"
+          },
+          "performance": {
+            "source": "performance"
+          },
+          "bonus": {
+            "source": "bonus"
+          },
+          "allowance": {
+            "source": "allowance"
+          },
+          "overtime": {
+            "source": "overtime"
+          },
+          "absence": {
+            "source": "absence"
+          },
+          "gross": {
+            "source": "gross"
+          },
+          "social_self": {
+            "source": "social_self"
+          },
+          "fund_self": {
+            "source": "fund_self"
+          },
+          "other_deduction": {
+            "source": "other_deduction"
+          },
+          "tax": {
+            "source": "tax"
+          },
+          "adjustment": {
+            "source": "adjustment"
+          },
+          "payment_reference": {
+            "source": "bank_reference"
+          },
+          "net": {
+            "source": "amount"
+          },
+          "status": {
+            "value": "已发布"
+          }
+        }
+      },
+      "roles": [
+        "ADMIN",
+        "PAYROLL_REVIEW"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "hr_onboarding_approval",
+      "name": "入职办理审批",
+      "group": "人事管理",
+      "definition": {
+        "modelId": "hr_onboarding",
+        "modelVersion": 2,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "入职办理审批",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "effective_date": "READ",
+              "department": "READ",
+              "position": "READ",
+              "reason": "READ",
+              "handover": "READ",
+              "attachments": "READ",
+              "profile": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "hooks": {
+              "after": [
+                {
+                  "id": "hr_onboarding_apply_v2",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "HR_OPERATOR",
+        "HR_REVIEW"
+      ]
+    },
+    {
+      "id": "hr_probation_approval",
+      "name": "转正申请审批",
+      "group": "人事管理",
+      "definition": {
+        "modelId": "hr_probation",
+        "modelVersion": 2,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "转正申请审批",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "effective_date": "READ",
+              "department": "READ",
+              "position": "READ",
+              "reason": "READ",
+              "handover": "READ",
+              "attachments": "READ",
+              "profile": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "hooks": {
+              "after": [
+                {
+                  "id": "hr_probation_apply_v2",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ]
+    },
+    {
+      "id": "hr_transfer_approval",
+      "name": "调岗调薪申请审批",
+      "group": "人事管理",
+      "definition": {
+        "modelId": "hr_transfer",
+        "modelVersion": 2,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "调岗调薪申请审批",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "effective_date": "READ",
+              "department": "READ",
+              "position": "READ",
+              "reason": "READ",
+              "handover": "READ",
+              "attachments": "READ",
+              "profile": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "hooks": {
+              "after": [
+                {
+                  "id": "hr_transfer_apply_v2",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ]
+    },
+    {
+      "id": "hr_offboarding_approval",
+      "name": "离职交接审批",
+      "group": "人事管理",
+      "definition": {
+        "modelId": "hr_offboarding",
+        "modelVersion": 2,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "离职交接审批",
+            "approver": {
+              "type": "ROLE",
+              "id": "HR_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "effective_date": "READ",
+              "department": "READ",
+              "position": "READ",
+              "reason": "READ",
+              "handover": "READ",
+              "attachments": "READ",
+              "profile": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "hooks": {
+              "after": [
+                {
+                  "id": "hr_offboarding_apply_v2",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "TRAINING_MANAGER",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PAYROLL_CASHIER",
+        "PEOPLE_EXECUTIVE"
+      ]
+    },
+    {
+      "id": "pay_calculation_approval",
+      "name": "工资核算复核",
+      "group": "财务管理",
+      "definition": {
+        "modelId": "pay_calculation",
+        "modelVersion": 2,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "工资核算复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "PAYROLL_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "period": "READ",
+              "batch": "READ",
+              "standard": "READ",
+              "department": "READ",
+              "base": "READ",
+              "post": "READ",
+              "performance": "READ",
+              "bonus": "READ",
+              "allowance": "READ",
+              "overtime": "READ",
+              "absence": "READ",
+              "adjustment": "READ",
+              "other_deduction": "READ",
+              "social_self": "READ",
+              "fund_self": "READ",
+              "social_company": "READ",
+              "fund_company": "READ",
+              "exemption": "READ",
+              "special_deduct": "READ",
+              "other_tax_deduct": "READ",
+              "prior_taxable": "READ",
+              "prior_tax": "READ",
+              "prior_basis": "READ",
+              "policy_check": "READ",
+              "note": "READ",
+              "gross": "READ",
+              "month_taxable": "READ",
+              "cumulative_basis": "READ",
+              "taxable": "READ",
+              "cumulative_tax": "READ",
+              "tax": "READ",
+              "net": "READ",
+              "company_cost": "READ",
+              "group": "READ",
+              "paid_tax_total": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "hooks": {
+              "after": [
+                {
+                  "id": "pay_confirm_result_v2",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ]
+    },
+    {
+      "id": "pay_payment_approval",
+      "name": "工资付款凭证复核",
+      "group": "财务管理",
+      "definition": {
+        "modelId": "pay_payment",
+        "modelVersion": 2,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "工资付款凭证复核",
+            "approver": {
+              "type": "ROLE",
+              "id": "PAYROLL_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "result": "READ",
+              "person": "READ",
+              "period": "READ",
+              "amount": "READ",
+              "paid_on": "READ",
+              "method": "READ",
+              "bank_reference": "READ",
+              "attachments": "READ",
+              "note": "READ",
+              "base": "READ",
+              "post": "READ",
+              "performance": "READ",
+              "bonus": "READ",
+              "allowance": "READ",
+              "overtime": "READ",
+              "absence": "READ",
+              "gross": "READ",
+              "social_self": "READ",
+              "fund_self": "READ",
+              "other_deduction": "READ",
+              "tax": "READ",
+              "adjustment": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "hooks": {
+              "after": [
+                {
+                  "id": "pay_publish_slip_v2",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "PAYROLL_CASHIER"
+      ]
+    },
+    {
+      "id": "pay_adjustment_approval",
+      "name": "工资差异更正审批",
+      "group": "财务管理",
+      "definition": {
+        "modelId": "pay_adjustment",
+        "modelVersion": 2,
+        "nodes": [
+          {
+            "id": "nreview",
+            "name": "工资差异更正审批",
+            "approver": {
+              "type": "ROLE",
+              "id": "PAYROLL_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "period": "READ",
+              "original": "READ",
+              "amount": "READ",
+              "kind": "READ",
+              "reason": "READ",
+              "payment_reference": "READ",
+              "attachments": "READ",
+              "group": "READ",
+              "apply_mode": "READ",
+              "apply_period": "READ"
+            },
+            "condition": null,
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY"
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "PAYROLL_OPERATOR"
+      ]
+    }
+  ]
+}

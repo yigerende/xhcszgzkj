@@ -1,0 +1,151 @@
+/* The operations suite uses the same published models, palettes and field order as the classic view. */
+html[data-system-suite=operations] {
+  --op-blue:#2464eb; --op-green:#158d79; --op-violet:#7856c4; --op-gold:#ad6518; --op-red:#bc4454;
+  --op-radius:9px; --sys-bg:#f4f7fb; --sys-line:#e1e7ef; --sys-primary:var(--op-blue);
+}
+html[data-system-suite=operations][data-theme=dark] {
+  --op-blue:#82aeff; --op-green:#61c7b4; --op-violet:#bd9df3; --op-gold:#edbb7c; --op-red:#fc9aa7;
+  --sys-bg:#111b2a; --sys-line:#354458; --sys-primary:var(--op-blue);
+}
+html[data-system-suite=operations] :is(.ep-module-nav .portal-menu-line>a,.ep-module-nav>a,.ep-admin .ep-admin-nav) {min-height:33px;border-radius:6px;padding-block:6px}
+html[data-system-suite=operations] :is(.ep-admin,.ep-portal) #content {padding:16px 20px}
+html[data-system-suite=operations] :is(.ep-page-head,.cw-header,.crm-page-head,.mw-heading){margin-bottom:12px}
+html[data-system-suite=operations] :is(.ep-page-head,.cw-header,.crm-page-head,.mw-heading,.m-page-title,.m-crm-title) h1{font-size:clamp(20px,1.9vw,28px);line-height:1.3}
+html[data-system-suite=operations] :is(.panel,.cw-panel,.mw .mw-panel,.crm-workspace .crm-list-card,.crm-workspace .crm-card) {border-radius:var(--op-radius);border:1px solid var(--sys-line);box-shadow:none}
+html[data-system-suite=operations] :is(.po-heading,.pd-overview) {--po-wash:var(--sys-bg);--po-paper:var(--sys-surface);--po-rule:var(--sys-line);--po-blue:var(--op-blue);--po-ink:var(--sys-ink);--po-muted:var(--sys-muted)}
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) .pb-headlines,
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) .po-counts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:8px;background:none;padding:0}
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) :is(.pb-metric,.po-counts button),
+html[data-system-suite=operations] :is(.mw .mw-metrics article,.crm-metrics article,.m-crm-metrics article) {
+  --signal:var(--op-blue);border:1px solid var(--sys-line);border-inline-start:3px solid var(--signal);border-radius:var(--op-radius);background:var(--sys-surface);box-shadow:none;min-width:0;
+}
+html[data-system-suite=operations] :is(.pb-metric-group:nth-child(5n+2) .pb-metric,.po-counts button:nth-child(5n+2),.mw-metrics article[data-tone=teal],.crm-metrics article:nth-child(2)) {--signal:var(--op-green)}
+html[data-system-suite=operations] :is(.pb-metric-group:nth-child(5n+3) .pb-metric,.po-counts button:nth-child(5n+3),.mw-metrics article[data-tone=violet],.crm-metrics article:nth-child(3)) {--signal:var(--op-violet)}
+html[data-system-suite=operations] :is(.pb-metric-group:nth-child(5n+4) .pb-metric,.po-counts button:nth-child(5n+4),.mw-metrics article[data-tone=amber]) {--signal:var(--op-gold)}
+html[data-system-suite=operations] :is(.pb-metric-group:nth-child(5n+5) .pb-metric,.po-counts button:nth-child(5n+5),.mw-metrics article[data-tone=red],.crm-metrics article.attention) {--signal:var(--op-red)}
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) .pb-metric>summary,html[data-system-suite=operations] .po-counts button {padding:10px 11px;gap:3px}
+html[data-system-suite=operations] .pb-metric-label .pb-metric-icon {display:inline-flex;box-sizing:border-box;width:23px;height:23px;padding:4px;border-radius:6px;color:var(--signal);background:color-mix(in srgb,var(--signal) 11%,var(--sys-surface))}
+html[data-system-suite=operations] .pd-overview :is(.pa,.pew,.portal-widget,.portal-directory) {border:1px solid var(--sys-line);border-radius:var(--op-radius);background:var(--sys-surface);box-shadow:none}
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout=panorama]) :is(.pa,.pew,.portal-widget,.portal-directory)>header h2,
+html[data-system-suite=operations] :is(.crm-card>header h2,.mw-list-heading h2) {border-inline-start:3px solid var(--op-blue);padding-inline-start:8px;line-height:1.2}
+html[data-system-suite=operations] :is(.mw .mw-metrics,.mw .mw-metric-row) {gap:9px;margin-block:0 10px}
+html[data-system-suite=operations] .mw .mw-metric-row {margin:0}
+html[data-system-suite=operations] .mw .mw-metrics article {min-height:0;padding:9px 13px}
+html[data-system-suite=operations] .mw .mw-metric-label {justify-content:flex-start;gap:8px;color:var(--sys-ink);font-size:12px}
+html[data-system-suite=operations] .mw .mw-metric-label i {order:-1;width:25px;height:25px;color:var(--signal);background:color-mix(in srgb,var(--signal) 10%,var(--sys-surface))}
+html[data-system-suite=operations] .mw .mw-metrics strong {font-size:24px;margin:4px 0;line-height:1.1}
+html[data-system-suite=operations] .mw .mw-metrics article p {margin:0;font-size:11px}
+html[data-system-suite=operations] .mw .mw-list-heading {padding:10px 14px}
+html[data-system-suite=operations] .mw .mw-tabs {margin:8px 0;padding-inline:13px}
+html[data-system-suite=operations] .mw .mw-tabs a {padding:9px 0}
+html[data-system-suite=operations] .mw .operations-filters {display:grid;grid-template-columns:minmax(105px,145px) minmax(0,1fr);align-items:end;gap:8px 12px;padding:10px 13px;margin-bottom:10px;border:1px solid var(--sys-line);border-radius:var(--op-radius);background:var(--sys-surface)}
+html[data-system-suite=operations] .operations-filters .mw-search label {display:grid;gap:4px;font-size:12px;color:var(--sys-muted)}
+html[data-system-suite=operations] .operations-filters .mw-search input {width:145px;min-width:0}
+html[data-system-suite=operations] .operations-filters .record-filters {width:100%;min-width:0;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:7px 10px;border:0;padding:0;margin:0;background:transparent}
+html[data-system-suite=operations] .operations-filters .filter-field {width:auto;flex:1 1 128px;max-width:205px;gap:4px}
+html[data-system-suite=operations] .operations-filters :is(input,select,button) {min-height:29px;font-size:12px}
+html[data-system-suite=operations] .operations-filters .filter-op {min-height:20px;height:20px;padding:0 3px;border:0;background:transparent;color:var(--sys-muted);font-size:11px}
+html[data-system-suite=operations] :is(.mw-rows,.po-record-table,.el-table,.cw-table) th {background:var(--sys-soft);font-weight:600;color:var(--sys-ink)}
+html[data-system-suite=operations] .mw-rows:not(.mobile) :is(th,td) {padding-block:7px}
+html[data-system-suite=operations] .crm-workspace .crm-metrics {gap:9px;margin:8px 0 12px}
+html[data-system-suite=operations] .crm-workspace .crm-metrics article {min-height:82px;padding:12px 16px}
+html[data-system-suite=operations] .crm-workspace .crm-metrics strong {margin-block:5px;font-size:25px}
+html[data-system-suite=operations] .crm-workspace .crm-metrics article>.icon {color:var(--signal);background:color-mix(in srgb,var(--signal) 10%,var(--sys-surface));width:28px;height:28px;padding:5px;border-radius:7px}
+html[data-system-suite=operations] .crm-workspace .crm-filter-bar {padding:9px 13px;background:var(--sys-surface);border-bottom:1px solid var(--sys-line)}
+html[data-system-suite=operations] .pd-editorial .pd-grid>:is(.portal-widget,.pew,.journal-history) {border-radius:var(--op-radius);border-color:var(--sys-line)}
+html[data-system-suite=operations] :is(.workspace-tabs,.workspace-tab-strip) {background:var(--sys-surface);color:var(--sys-ink)}
+@media(prefers-reduced-motion:no-preference){
+ html[data-system-suite=operations] :is(.crm-list-card,.mw-list-hero,.cw-header,.ep-page-head,.operations-filters) {animation:op-enter 210ms ease-out}
+ html[data-system-suite=operations] :is(.mw-metric-row,.crm-metrics) article {animation:op-enter 320ms cubic-bezier(.2,.72,.25,1) backwards}
+ html[data-system-suite=operations] :is(.mw-metric-row,.crm-metrics) article:nth-child(2){animation-delay:45ms}
+ html[data-system-suite=operations] :is(.mw-metric-row,.crm-metrics) article:nth-child(n+3){animation-delay:85ms}
+ html[data-system-suite=operations] .workspace-tab.selected {animation:op-tab-in 130ms ease-out}
+ @keyframes op-enter {from{opacity:.74;translate:0 5px}to{opacity:1;translate:0 0}}
+ @keyframes op-tab-in {from{opacity:.7}to{opacity:1}}
+}
+@media(max-width:700px){
+ html[data-system-suite=operations] :is(.ep-admin,.ep-portal) #content{padding:11px}
+ html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) :is(.pb-headlines,.po-counts){grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) .pb-headlines:has(details[open]) .pb-metric[open]{grid-column:1/-1}
+ html[data-system-suite=operations] .mw.mobile .mw-metrics article{min-height:0;padding:8px 10px}
+}
+html[data-system-suite=operations] .mw .operations-filters:has(.mw-search:only-child){grid-template-columns:1fr}
+html[data-system-suite=operations] .mw .operations-filters .mw-search{min-width:0;width:auto;margin:0;padding:0}
+html[data-system-suite=operations] .mw .operations-filters .mw-search input{box-sizing:border-box;width:100%}
+html[data-system-suite=operations] .operations-filters .filter-chips{grid-column:1/-1;margin:0}
+html[data-system-suite=operations] .operations-filters .filter-buttons{flex-wrap:wrap;gap:5px}
+html[data-system-suite=operations] .operations-filters .filter-buttons button{padding:5px 9px}
+html[data-system-suite=operations] .mw:not(.mobile) .mw-rows .mw-entity{gap:6px}
+html[data-system-suite=operations] .mw:not(.mobile) .mw-entity>div{flex:1;width:0}
+html[data-system-suite=operations] .mw-entity :is(.mw-record-title,small){display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-system-suite=operations] .mw-entity-icon{width:24px;height:24px}
+html[data-system-suite=operations] .mw-entity-icon .icon{width:15px;height:15px}
+html[data-system-suite=operations] .mw:not(.mobile) .mw-list-heading{padding:9px 14px 6px}
+html[data-system-suite=operations] .mw:not(.mobile) .mw-list-heading>div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+html[data-system-suite=operations] .mw:not(.mobile) .mw-list-heading h2{margin:0}
+html[data-system-suite=operations] .mw:not(.mobile) .mw-panel>.personal-views{margin:0;padding:5px 14px 8px}
+html[data-system-suite=operations] .mw:not(.mobile) .personal-view-bar :is(select,button){min-height:27px;padding:4px 8px}
+html[data-system-suite=operations] .mw:not(.mobile) .mw-list-hero{margin:0 0 12px}
+html[data-system-suite=operations] .mw:not(.mobile) .mw-list-hero h1{margin:4px 0}
+html[data-system-suite=operations] .mw:not(.mobile) .mw-tabs a{padding:5px 0}
+html[data-system-suite=operations] .workspace-entry-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:9px}
+html[data-system-suite=operations] .workspace-entry-grid .menu-workspace-entry{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;align-content:center;gap:3px 10px;min-height:56px;padding:10px 12px}
+html[data-system-suite=operations] .workspace-entry-grid .ep-app-icon{grid-row:1/3;align-self:center;width:32px;height:32px;border-radius:8px}
+html[data-system-suite=operations] .workspace-entry-grid :is(h3,p){margin:0;align-self:center}
+@media(max-width:900px){html[data-system-suite=operations] .mw .operations-filters{grid-template-columns:minmax(95px,115px) minmax(0,1fr)}}
+/* Dashboard signals share the same visual vocabulary across lists and touch cards. */
+html[data-system-suite=operations]{--op-blue:#2863ed;--op-green:#008978;--op-cyan:#0888aa;--op-violet:#8051ce;--op-gold:#ba6309;--op-red:#d93e53;--op-gray:#62738a}
+html[data-system-suite=operations][data-theme=dark]{--op-blue:#94b7ff;--op-green:#73d9bf;--op-cyan:#6dcfe3;--op-violet:#c7a5ff;--op-gold:#f4bd73;--op-red:#ff9ca9;--op-gray:#b1bfd1}
+html[data-system-suite=operations] :is([data-status-tone],.wc-tag){
+ --state-ink:var(--op-gray);display:inline-flex;align-items:center;width:max-content;max-width:100%;box-sizing:border-box;border:0;border-radius:5px;padding:3px 8px;line-height:1.45;font-weight:550;font-size:12px;white-space:nowrap;
+ color:var(--state-ink);background:color-mix(in srgb,var(--state-ink) 11%,var(--sys-surface,#fff))
+}
+html[data-system-suite=operations] :is([data-status-tone=danger],.wc-tag[data-tone=red]){--state-ink:var(--op-red)}
+html[data-system-suite=operations] :is([data-status-tone=active],.wc-tag[data-tone=blue]){--state-ink:var(--op-blue)}
+html[data-system-suite=operations] :is([data-status-tone=warning],.wc-tag[data-tone=amber]){--state-ink:var(--op-gold)}
+html[data-system-suite=operations] :is([data-status-tone=success],.wc-tag[data-tone=teal]){--state-ink:var(--op-green)}
+html[data-system-suite=operations] :is([data-status-tone=trial],.wc-tag[data-tone=violet]){--state-ink:var(--op-violet)}
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) .pb-headlines .pb-metric{position:relative;border:1px solid var(--sys-line);border-radius:9px}
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) .pb-headlines .pb-metric:before{content:'';position:absolute;inset:11px auto 11px 0;width:3px;border-radius:2px;background:var(--signal,var(--op-blue));pointer-events:none}
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) .pb-headlines .pb-metric>summary{padding:12px;gap:6px}
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) .pb-metric-label .pb-metric-icon{width:31px;height:31px;padding:7px;border-radius:8px;stroke-width:1.65;color:var(--signal);background:color-mix(in srgb,var(--signal) 11%,var(--sys-surface))}
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) .pb-metric>summary strong{color:var(--sys-ink);font-variant-numeric:tabular-nums}
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) .pb-metric>summary em[data-comparison=bad]{color:var(--op-red)}
+html[data-system-suite=operations] .pd-overview:not([data-desktop-layout]) .pb-metric>summary em[data-comparison=good]{color:var(--op-green)}
+html[data-system-suite=operations] .pd-overview .pa-bar-track,html[data-system-suite=operations] .pd-overview .pa-stage-track{height:6px;border-radius:6px;background:var(--sys-soft,#edf1f7);overflow:hidden}
+html[data-system-suite=operations] .pd-overview :is(.pa-bar-track>span,.pa-stage-track>i){border-radius:inherit;display:block;height:100%}
+html[data-system-suite=operations] .pd-overview .pb-analysis:has(>.trend:first-child):has(>:nth-child(3):last-child){grid-template-columns:minmax(0,1.65fr) repeat(2,minmax(0,1fr))}
+html[data-system-suite=operations] .pb-aging:has(svg){padding:8px 14px}
+html[data-system-suite=operations] .op-aging-gauge{display:block;width:100%;height:clamp(100px,9vw,135px);overflow:visible}
+html[data-system-suite=operations] .op-gauge-unit{font-size:12px;fill:var(--sys-muted)}
+html[data-system-suite=operations] .op-gauge-total{font-size:25px;font-weight:650;fill:var(--sys-ink)}
+html[data-system-suite=operations] .op-aging-gauge+.pb-aging-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:5px 0}
+html[data-system-suite=operations] .op-aging-gauge+.pb-aging-legend>div{display:flex;align-items:baseline;justify-content:space-between;gap:3px}
+html[data-system-suite=operations] .op-aging-gauge+.pb-aging-legend strong{font-size:12px;white-space:nowrap}
+html[data-system-suite=operations] .pd-overview .pa.ranking .pa-bar-row{display:grid;grid-template-columns:minmax(64px,1.1fr) minmax(40px,1fr) auto;align-items:center;gap:9px}
+html[data-system-suite=operations] .pd-overview .pa.ranking .pa-bar-row>div:first-child{display:contents}
+html[data-system-suite=operations] .pd-overview .pa.ranking .pa-bar-row i{display:none}
+html[data-system-suite=operations] .pd-overview .pa.ranking .pa-bar-row b{grid-column:3;grid-row:1;text-align:right}
+html[data-system-suite=operations] .pd-overview .pa.ranking .pa-bar-track{grid-column:2;grid-row:1}
+@media(max-width:800px){html[data-system-suite=operations] .pd-overview .pb-analysis:has(>.trend:first-child):has(>:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}}
+html[data-system-suite=operations] .pa-progress{height:6px;border-radius:6px;overflow:hidden;background:var(--sys-soft)}
+html[data-system-suite=operations] .pa .pa-progress>span{background:var(--op-blue);border-radius:inherit}
+html[data-system-suite=operations] .pa .pa-progress>span.over{background:var(--op-red)}
+html[data-system-suite=operations] .crm-funnel>div>div{border-radius:6px;overflow:hidden}
+html[data-system-suite=operations] .crm-funnel>div>div i{background:var(--op-blue);border-radius:6px}
+html[data-system-suite=operations] .crm-funnel>div:nth-child(2)>div i{background:#548bff}
+html[data-system-suite=operations] .crm-funnel>div:nth-child(3)>div i{background:#73a2fb}
+html[data-system-suite=operations] .crm-funnel>div:nth-child(n+4)>div i{background:#94b5f9}
+html[data-system-suite=operations] .pd-grid .pw-marker{width:31px;height:31px;border-radius:8px;color:var(--op-blue);background:color-mix(in srgb,currentColor 10%,var(--sys-surface))}
+html[data-system-suite=operations] .pw-marker[data-event-tone=success]{color:var(--op-green)}
+html[data-system-suite=operations] .pw-marker[data-event-tone=warning]{color:var(--op-gold)}
+html[data-system-suite=operations] .pw-marker[data-event-tone=danger]{color:var(--op-red)}
+html[data-system-suite=operations] :is(.el-tag,.van-tag){border-radius:5px}
+html[data-system-suite=operations] .el-tag{--el-tag-text-color:var(--op-blue)}
+html[data-system-suite=operations] .el-tag--success{--el-tag-text-color:var(--op-green)}
+html[data-system-suite=operations] .el-tag--warning{--el-tag-text-color:var(--op-gold)}
+html[data-system-suite=operations] .el-tag--danger{--el-tag-text-color:var(--op-red)}
+html[data-system-suite=operations] .el-tag--info{--el-tag-text-color:var(--op-gray)}
+html[data-system-suite=operations] .el-tag:not(.el-tag--dark){--el-tag-bg-color:color-mix(in srgb,var(--el-tag-text-color) 10%,var(--sys-surface));--el-tag-border-color:transparent}
+html[data-system-suite=operations] .el-tag--dark{--el-tag-text-color:white}
+@media print{.workspace-tabs{display:none!important}}

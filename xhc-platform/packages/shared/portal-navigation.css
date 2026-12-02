@@ -1,0 +1,77 @@
+/* One shared section-navigation treatment for every configured portal. */
+.pd-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px 20px;
+  padding: 10px 12px;
+  margin: 0 0 22px;
+  border: 1px solid #e3e9f2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 6px #253b5903;
+}
+.pd-tools:empty { display: none; }
+.pd-tools .pd-pages {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-wrap: nowrap;
+  order: 0;
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pd-tools .pd-pages button {
+  flex: none;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #62718a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pd-tools .pd-pages button:hover { background: #f3f6fb; color: #2d568e; }
+.pd-tools .pd-pages button.active {
+  border-color: #d9e6fc;
+  background: #edf4ff;
+  color: #255ec4;
+  font-weight: 600;
+}
+.pd-tools .pd-pages button:focus-visible {
+  outline: 2px solid #648bd4;
+  outline-offset: 2px;
+}
+:is(.ep-portal-page, .pd-mobile) .pd-tools > .ed-controls {
+  order: 1;
+  flex: 0 0 auto;
+  min-width: 0;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  gap: 10px;
+}
+.pd-tools > .pd-error { order: 2; flex-basis: 100%; margin: 0; }
+.pd-mobile .pd-tools { padding: 5px; gap: 10px; margin-bottom: 16px; }
+.pd-mobile .pd-tools .pd-pages {
+  flex-basis: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none !important;
+  gap: 4px;
+}
+.pd-mobile .pd-tools .pd-pages::-webkit-scrollbar { display: none; }
+.pd-mobile .pd-tools .pd-pages button { padding: 10px 12px; }
+
+.pd-tools{position:relative;z-index:5}.pd-tools .pd-pages::-webkit-scrollbar{display:none}.pd-tools .pd-pages button{transition:background-color .16s,color .16s,border-color .16s}.pd-tools>.ed-controls{flex-wrap:nowrap!important}.pd-tools .ed-period{display:flex;flex:none;white-space:nowrap}.pd-tools .ed-period button{padding:8px 12px!important}.pd-tools>.pd-error{position:absolute;right:12px;top:100%;z-index:10;background:#fff7f5}.pd-date-popover{position:relative;flex:none}.pd-date-popover>summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border:1px solid #dfe7f3;border-radius:7px;background:#fff;color:#6680a5;font-size:11px;cursor:pointer}.pd-date-popover>summary::-webkit-details-marker{display:none}.pd-date-popover .icon{width:14px;height:14px}.pd-tools .pd-date-popover>.ed-dates{position:absolute;z-index:100;right:0;top:calc(100% + 10px);display:flex;align-items:center;gap:8px;padding:16px;border:1px solid #dfe7f3;border-radius:10px;background:#fff;box-shadow:0 12px 30px #23477624;width:max-content}.pd-tools .pd-date-popover>.ed-dates input{width:122px}@media(prefers-reduced-motion:reduce){.pd-tools .pd-pages button{transition:none}}

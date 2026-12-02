@@ -1,0 +1,34 @@
+{
+  "method": "original-threejs-3d-render",
+  "resolution": [
+    2400,
+    960
+  ],
+  "reference": "Composition and industry direction only; no BPS brand or reference pixels used",
+  "assets": [
+    {
+      "id": "7dac380e-d8be-4760-8d6a-79ae3848ba57",
+      "path": "design\\company-carousel-20261110\\images\\power-chip.jpg",
+      "bytes": 152075,
+      "sha256": "a76cda3ae66a552551867acc5988a59d333b2342ecd982e884cac1189f46e35c"
+    },
+    {
+      "id": "78273171-5d17-4813-a0e6-a7c918f82512",
+      "path": "design\\company-carousel-20261110\\images\\power-applications.jpg",
+      "bytes": 115957,
+      "sha256": "b608f7b6d7e04d24f6fdc15ecedb5e3e6f599fb4d8a18dec5c5189fe041adada"
+    },
+    {
+      "id": "bd9492bf-5d6c-497f-8787-fab0de06592b",
+      "path": "design\\company-carousel-20261110\\images\\research-collaboration.jpg",
+      "bytes": 148283,
+      "sha256": "ebf58ed1b92de539054698ce56f2bc0409db41952543ce6e35e6973687e879f7"
+    },
+    {
+      "id": "f236b9d4-c785-450c-8344-d109fe3a3e8a",
+      "path": "design\\company-carousel-20261110\\images\\business-network.jpg",
+      "bytes": 156402,
+      "sha256": "37be1aa2c32d61471a41791df644ff6bc390585b03d4c6b28e233cb5a4415c48"
+    }
+  ]
+}

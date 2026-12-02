@@ -1,0 +1,37 @@
+# Optional staging overlay. Not executed on the current Windows development host.
+# docker compose --env-file .env -f compose.yml -f compose.documents.yml up -d --build
+services:
+  server:
+    environment:
+      XHC_CONNECTOR_KEY: ${XHC_CONNECTOR_KEY:?Set the persistent Base64 AES key used for encrypted credentials}
+      XHC_DOCUMENT_TRANSFORM_SECRET: ${XHC_DOCUMENT_TRANSFORM_SECRET:?Set a random 32+ character secret}
+      XHC_DOCUMENT_TRANSFORM_URL: http://127.0.0.1:18181
+      XHC_OFFICE_ALLOWED_ORIGINS: ${XHC_OFFICE_PUBLIC_ORIGIN:?Set the browser-facing Office origin},http://office,http://server:18080
+  document-transform:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.documents
+    # The transformer remains loopback-only, in the API container's network namespace.
+    network_mode: service:server
+    environment:
+      XHC_DOCUMENT_TRANSFORM_SECRET: ${XHC_DOCUMENT_TRANSFORM_SECRET:?Set a random 32+ character secret}
+    depends_on: [server]
+    restart: unless-stopped
+  office:
+    image: onlyoffice/documentserver:10.0.0
+    environment:
+      JWT_ENABLED: "true"
+      JWT_SECRET: ${XHC_OFFICE_JWT_SECRET:?Set a random 32+ character secret}
+      ALLOW_PRIVATE_IP_ADDRESS: "true"
+      ALLOW_META_IP_ADDRESS: "false"
+    ports:
+      - "127.0.0.1:18180:80"
+    volumes:
+      - office-data:/var/www/onlyoffice/Data
+      - office-cache:/var/lib/onlyoffice
+      - office-logs:/var/log/onlyoffice
+    restart: unless-stopped
+volumes:
+  office-data:
+  office-cache:
+  office-logs:

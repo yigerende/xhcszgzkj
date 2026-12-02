@@ -1,0 +1,13 @@
+{
+  "id": "crm",
+  "name": "客户管理",
+  "description": "客户、跟进与成交，掌握业务进展。",
+  "icon": "briefcase",
+  "menuId": "menu:crm",
+  "portalId": "000e63ce-788d-4619-815e-84711c918162",
+  "mode": "WORKBENCH",
+  "targetMenuId": null,
+  "enabled": true,
+  "sortOrder": 30,
+  "version": 1
+}

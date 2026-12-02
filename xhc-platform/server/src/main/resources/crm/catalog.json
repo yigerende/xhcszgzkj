@@ -1,0 +1,1456 @@
+[
+  {
+    "key": "customers",
+    "name": "客户管理",
+    "states": [
+      "潜在客户",
+      "商机推进",
+      "样品验证",
+      "合作中",
+      "暂停合作",
+      "未分类"
+    ],
+    "columns": [
+      "name",
+      "industry",
+      "level",
+      "region",
+      "internal_contact",
+      "contact",
+      "phone"
+    ],
+    "fields": [
+      {
+        "key": "credit_code",
+        "label": "统一社会信用代码",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "industry",
+        "label": "所属行业",
+        "type": "select",
+        "required": false,
+        "options": [
+          "电子制造",
+          "智能硬件",
+          "工业控制",
+          "汽车电子",
+          "其他"
+        ]
+      },
+      {
+        "key": "level",
+        "label": "客户等级",
+        "type": "select",
+        "required": true,
+        "options": [
+          "A 战略客户",
+          "B 重点客户",
+          "C 普通客户",
+          "未评级"
+        ]
+      },
+      {
+        "key": "region",
+        "label": "区域 / 城市",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "address",
+        "label": "详细地址",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "internal_contact",
+        "label": "内部协同联系人",
+        "type": "person",
+        "required": false
+      },
+      {
+        "key": "contact",
+        "label": "客户外部联系人",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "phone",
+        "label": "联系电话",
+        "type": "text",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "email",
+        "label": "邮箱",
+        "type": "text",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "source",
+        "label": "客户来源",
+        "type": "select",
+        "required": false,
+        "options": [
+          "展会活动",
+          "官网咨询",
+          "客户介绍",
+          "自主开发",
+          "渠道伙伴",
+          "其他"
+        ]
+      },
+      {
+        "key": "tags",
+        "label": "客户标签",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "credit_limit",
+        "label": "信用额度",
+        "type": "money",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "payment_terms",
+        "label": "结算条件",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "parent_customer",
+        "label": "上级集团客户",
+        "type": "reference",
+        "required": false,
+        "ref": "customers"
+      },
+      {
+        "key": "next_follow",
+        "label": "下次跟进日期",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": false
+  },
+  {
+    "key": "contacts",
+    "name": "联系人",
+    "states": [
+      "有效",
+      "离职",
+      "停用"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "position",
+      "decision_role",
+      "phone"
+    ],
+    "fields": [
+      {
+        "key": "position",
+        "label": "职务",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "decision_role",
+        "label": "决策角色",
+        "type": "select",
+        "required": false,
+        "options": [
+          "使用者",
+          "技术评估",
+          "采购决策",
+          "财务审批",
+          "最终决策",
+          "其他"
+        ]
+      },
+      {
+        "key": "phone",
+        "label": "手机",
+        "type": "text",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "email",
+        "label": "邮箱",
+        "type": "text",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "birthday",
+        "label": "生日",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  },
+  {
+    "key": "leads",
+    "name": "线索管理",
+    "states": [
+      "待跟进",
+      "已联系",
+      "已确认",
+      "已转化",
+      "无效"
+    ],
+    "columns": [
+      "name",
+      "company",
+      "source",
+      "phone",
+      "interest"
+    ],
+    "fields": [
+      {
+        "key": "company",
+        "label": "意向企业",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "contact",
+        "label": "联系人",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "phone",
+        "label": "联系电话",
+        "type": "text",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "source",
+        "label": "线索来源",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "campaign",
+        "label": "来源活动",
+        "type": "reference",
+        "required": false,
+        "ref": "campaigns"
+      },
+      {
+        "key": "interest",
+        "label": "意向产品 / 需求",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "region",
+        "label": "区域",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "score",
+        "label": "线索评分",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "next_follow",
+        "label": "下次跟进",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "invalid_reason",
+        "label": "无效原因",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": false
+  },
+  {
+    "key": "opportunities",
+    "name": "商机管理",
+    "states": [
+      "需求确认",
+      "方案评估",
+      "报价送样",
+      "商务谈判",
+      "赢单",
+      "丢单",
+      "暂停"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "amount",
+      "expected_date",
+      "probability"
+    ],
+    "fields": [
+      {
+        "key": "amount",
+        "label": "预计金额",
+        "type": "money",
+        "required": true,
+        "sensitive": true
+      },
+      {
+        "key": "currency",
+        "label": "币种",
+        "type": "select",
+        "required": true,
+        "options": [
+          "CNY",
+          "USD",
+          "EUR"
+        ]
+      },
+      {
+        "key": "expected_date",
+        "label": "预计成交日期",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "probability",
+        "label": "赢单概率 %",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "need",
+        "label": "客户需求",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "key": "competitor",
+        "label": "竞争对手",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "lost_reason",
+        "label": "丢单原因",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "next_follow",
+        "label": "下次跟进",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  },
+  {
+    "key": "activities",
+    "name": "跟进与拜访",
+    "states": [
+      "待完成",
+      "已完成",
+      "已取消"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "method",
+      "due_date",
+      "result"
+    ],
+    "fields": [
+      {
+        "key": "method",
+        "label": "跟进方式",
+        "type": "select",
+        "required": true,
+        "options": [
+          "电话",
+          "拜访",
+          "会议",
+          "邮件",
+          "其他"
+        ]
+      },
+      {
+        "key": "due_date",
+        "label": "计划日期",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "result",
+        "label": "沟通结果",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "next_follow",
+        "label": "下次跟进日期",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "location",
+        "label": "拜访地点",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "opportunity",
+        "label": "关联商机",
+        "type": "reference",
+        "required": false,
+        "ref": "opportunities"
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  },
+  {
+    "key": "products",
+    "name": "产品与价格",
+    "states": [
+      "在售",
+      "停用"
+    ],
+    "columns": [
+      "name",
+      "sku",
+      "category",
+      "unit",
+      "price"
+    ],
+    "fields": [
+      {
+        "key": "sku",
+        "label": "产品编码",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "category",
+        "label": "产品分类",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "specification",
+        "label": "产品规格",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "unit",
+        "label": "计量单位",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "price",
+        "label": "标准单价",
+        "type": "money",
+        "required": true,
+        "sensitive": true
+      },
+      {
+        "key": "currency",
+        "label": "币种",
+        "type": "select",
+        "required": true,
+        "options": [
+          "CNY",
+          "USD",
+          "EUR"
+        ]
+      },
+      {
+        "key": "tax_rate",
+        "label": "税率 %",
+        "type": "number",
+        "required": false
+      },
+      {
+        "key": "tier_prices",
+        "label": "阶梯价说明",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": false
+  },
+  {
+    "key": "quotes",
+    "name": "报价管理",
+    "states": [
+      "草稿",
+      "待审批",
+      "已通过",
+      "已拒绝",
+      "已终止",
+      "已确认",
+      "已失效"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "amount",
+      "currency",
+      "valid_until",
+      "revision"
+    ],
+    "fields": [
+      {
+        "key": "opportunity",
+        "label": "关联商机",
+        "type": "reference",
+        "required": false,
+        "ref": "opportunities"
+      },
+      {
+        "key": "currency",
+        "label": "币种",
+        "type": "select",
+        "required": true,
+        "options": [
+          "CNY",
+          "USD",
+          "EUR"
+        ]
+      },
+      {
+        "key": "valid_until",
+        "label": "报价有效期",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "items",
+        "label": "报价明细",
+        "type": "items",
+        "required": true,
+        "sensitive": true
+      },
+      {
+        "key": "amount",
+        "label": "含税总额",
+        "type": "computed",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "payment_terms",
+        "label": "付款条件",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "delivery_terms",
+        "label": "交付条件",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "revision",
+        "label": "报价版本",
+        "type": "computed",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  },
+  {
+    "key": "samples",
+    "name": "样品与技术协同",
+    "states": [
+      "待申请",
+      "待审批",
+      "已通过",
+      "已拒绝",
+      "已终止",
+      "待出库",
+      "已送样",
+      "验证中",
+      "验证通过",
+      "验证失败"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "product",
+      "quantity",
+      "expected_date",
+      "result"
+    ],
+    "fields": [
+      {
+        "key": "product",
+        "label": "送样产品",
+        "type": "reference",
+        "required": true,
+        "ref": "products"
+      },
+      {
+        "key": "opportunity",
+        "label": "关联商机",
+        "type": "reference",
+        "required": false,
+        "ref": "opportunities"
+      },
+      {
+        "key": "quantity",
+        "label": "样品数量",
+        "type": "number",
+        "required": true
+      },
+      {
+        "key": "expected_date",
+        "label": "期望交付日期",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "technical_need",
+        "label": "技术需求",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "result",
+        "label": "客户验证结果",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  },
+  {
+    "key": "contracts",
+    "name": "合同管理",
+    "states": [
+      "草稿",
+      "待审批",
+      "已通过",
+      "已拒绝",
+      "已终止",
+      "待签署",
+      "履行中",
+      "已完成",
+      "已终止"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "amount",
+      "currency",
+      "start_date",
+      "end_date"
+    ],
+    "fields": [
+      {
+        "key": "quote",
+        "label": "关联报价",
+        "type": "reference",
+        "required": false,
+        "ref": "quotes"
+      },
+      {
+        "key": "amount",
+        "label": "合同金额",
+        "type": "money",
+        "required": true,
+        "sensitive": true
+      },
+      {
+        "key": "currency",
+        "label": "币种",
+        "type": "select",
+        "required": true,
+        "options": [
+          "CNY",
+          "USD",
+          "EUR"
+        ]
+      },
+      {
+        "key": "start_date",
+        "label": "开始日期",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "end_date",
+        "label": "结束日期",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "payment_terms",
+        "label": "付款与账期条件",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "delivery_terms",
+        "label": "交付节点",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "contract_no",
+        "label": "外部合同编号",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  },
+  {
+    "key": "orders",
+    "name": "销售订单",
+    "states": [
+      "草稿",
+      "待审批",
+      "已通过",
+      "已拒绝",
+      "已终止",
+      "待交付",
+      "部分交付",
+      "已交付",
+      "已取消"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "amount",
+      "currency",
+      "expected_date",
+      "erp_no"
+    ],
+    "fields": [
+      {
+        "key": "contract",
+        "label": "关联合同",
+        "type": "reference",
+        "required": false,
+        "ref": "contracts"
+      },
+      {
+        "key": "items",
+        "label": "订单明细",
+        "type": "items",
+        "required": true,
+        "sensitive": true
+      },
+      {
+        "key": "amount",
+        "label": "含税总额",
+        "type": "computed",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "currency",
+        "label": "币种",
+        "type": "select",
+        "required": true,
+        "options": [
+          "CNY",
+          "USD",
+          "EUR"
+        ]
+      },
+      {
+        "key": "expected_date",
+        "label": "计划交付日期",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "delivery_terms",
+        "label": "交付说明",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "erp_no",
+        "label": "ERP 订单编号",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  },
+  {
+    "key": "receivables",
+    "name": "回款计划",
+    "states": [
+      "未到期",
+      "待回款",
+      "部分回款",
+      "已结清",
+      "已取消"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "amount",
+      "received",
+      "due_date",
+      "currency"
+    ],
+    "fields": [
+      {
+        "key": "contract",
+        "label": "关联合同",
+        "type": "reference",
+        "required": false,
+        "ref": "contracts"
+      },
+      {
+        "key": "order",
+        "label": "关联订单",
+        "type": "reference",
+        "required": false,
+        "ref": "orders"
+      },
+      {
+        "key": "amount",
+        "label": "计划应收金额",
+        "type": "money",
+        "required": true,
+        "sensitive": true
+      },
+      {
+        "key": "received",
+        "label": "已登记回款",
+        "type": "computed",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "currency",
+        "label": "币种",
+        "type": "select",
+        "required": true,
+        "options": [
+          "CNY",
+          "USD",
+          "EUR"
+        ]
+      },
+      {
+        "key": "due_date",
+        "label": "应收日期",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  },
+  {
+    "key": "payments",
+    "name": "回款登记",
+    "states": [
+      "已登记",
+      "已作废"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "receivable",
+      "amount",
+      "paid_date",
+      "reference"
+    ],
+    "fields": [
+      {
+        "key": "receivable",
+        "label": "对应应收计划",
+        "type": "reference",
+        "required": true,
+        "ref": "receivables"
+      },
+      {
+        "key": "amount",
+        "label": "本次回款金额",
+        "type": "money",
+        "required": true,
+        "sensitive": true
+      },
+      {
+        "key": "currency",
+        "label": "币种",
+        "type": "select",
+        "required": true,
+        "options": [
+          "CNY",
+          "USD",
+          "EUR"
+        ]
+      },
+      {
+        "key": "paid_date",
+        "label": "到账日期",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "reference",
+        "label": "财务凭证 / 银行流水",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  },
+  {
+    "key": "invoices",
+    "name": "开票申请",
+    "states": [
+      "草稿",
+      "待审批",
+      "已通过",
+      "已拒绝",
+      "已终止",
+      "已开票",
+      "已取消"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "amount",
+      "currency",
+      "tax_number",
+      "invoice_no"
+    ],
+    "fields": [
+      {
+        "key": "order",
+        "label": "关联订单",
+        "type": "reference",
+        "required": false,
+        "ref": "orders"
+      },
+      {
+        "key": "amount",
+        "label": "申请开票金额",
+        "type": "money",
+        "required": true,
+        "sensitive": true
+      },
+      {
+        "key": "currency",
+        "label": "币种",
+        "type": "select",
+        "required": true,
+        "options": [
+          "CNY",
+          "USD",
+          "EUR"
+        ]
+      },
+      {
+        "key": "tax_number",
+        "label": "纳税人识别号",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "title",
+        "label": "发票抬头",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "invoice_no",
+        "label": "发票号码",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  },
+  {
+    "key": "service",
+    "name": "售后与客户成功",
+    "states": [
+      "待受理",
+      "处理中",
+      "待客户反馈",
+      "已解决",
+      "已关闭"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "type",
+      "priority",
+      "due_date"
+    ],
+    "fields": [
+      {
+        "key": "type",
+        "label": "服务类型",
+        "type": "select",
+        "required": true,
+        "options": [
+          "技术支持",
+          "客诉",
+          "返修 RMA",
+          "现场服务",
+          "客户回访",
+          "续约复购"
+        ]
+      },
+      {
+        "key": "priority",
+        "label": "优先级",
+        "type": "select",
+        "required": true,
+        "options": [
+          "高",
+          "中",
+          "低"
+        ]
+      },
+      {
+        "key": "order",
+        "label": "关联订单",
+        "type": "reference",
+        "required": false,
+        "ref": "orders"
+      },
+      {
+        "key": "due_date",
+        "label": "响应截止日期",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "issue",
+        "label": "问题描述",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "key": "resolution",
+        "label": "处理结论",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "satisfaction",
+        "label": "满意度",
+        "type": "select",
+        "required": false,
+        "options": [
+          "满意",
+          "一般",
+          "不满意"
+        ]
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  },
+  {
+    "key": "campaigns",
+    "name": "市场营销",
+    "states": [
+      "计划中",
+      "执行中",
+      "已结束",
+      "已取消"
+    ],
+    "columns": [
+      "name",
+      "channel",
+      "budget",
+      "start_date",
+      "end_date"
+    ],
+    "fields": [
+      {
+        "key": "channel",
+        "label": "活动渠道",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "budget",
+        "label": "活动预算",
+        "type": "money",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "cost",
+        "label": "实际费用",
+        "type": "money",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "start_date",
+        "label": "开始日期",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "end_date",
+        "label": "结束日期",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "audience",
+        "label": "目标客户群",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "consent",
+        "label": "触达授权要求",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": false
+  },
+  {
+    "key": "partners",
+    "name": "渠道伙伴",
+    "states": [
+      "待评估",
+      "合作中",
+      "暂停合作",
+      "已终止"
+    ],
+    "columns": [
+      "name",
+      "type",
+      "region",
+      "level",
+      "contact",
+      "phone"
+    ],
+    "fields": [
+      {
+        "key": "type",
+        "label": "合作类型",
+        "type": "select",
+        "required": true,
+        "options": [
+          "经销商",
+          "方案合作伙伴",
+          "技术服务伙伴",
+          "其他"
+        ]
+      },
+      {
+        "key": "region",
+        "label": "授权区域",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "level",
+        "label": "伙伴等级",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "contact",
+        "label": "联系人",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "phone",
+        "label": "联系电话",
+        "type": "text",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "agreement_until",
+        "label": "协议到期",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "policy",
+        "label": "合作与返利政策",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": false
+  },
+  {
+    "key": "registrations",
+    "name": "渠道商机报备",
+    "states": [
+      "待审核",
+      "待审批",
+      "已通过",
+      "已拒绝",
+      "已终止",
+      "保护中",
+      "已失效"
+    ],
+    "columns": [
+      "name",
+      "customer",
+      "partner",
+      "amount",
+      "protect_until"
+    ],
+    "fields": [
+      {
+        "key": "partner",
+        "label": "渠道伙伴",
+        "type": "reference",
+        "required": true,
+        "ref": "partners"
+      },
+      {
+        "key": "amount",
+        "label": "预计金额",
+        "type": "money",
+        "required": false,
+        "sensitive": true
+      },
+      {
+        "key": "protect_until",
+        "label": "报备保护截止",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "requirement",
+        "label": "项目说明",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "key": "notes",
+        "label": "备注",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "files",
+        "label": "附件",
+        "type": "files",
+        "required": false
+      }
+    ],
+    "customerRequired": true
+  }
+]

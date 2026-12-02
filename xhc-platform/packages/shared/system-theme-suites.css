@@ -1,0 +1,170 @@
+/* 芯境 2026: one opt-in system design language. No business-specific selectors. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]){--sys-bg:#f5f7fb;--sys-surface:#fff;--sys-soft:#f5f8fe;--sys-ink:#24334c;--sys-muted:#75839b;--sys-line:#e4eaf3;--sys-primary:#356be8;--sys-hover:#2457cf;--sys-selected:#edf3ff;--sys-nav-active:#edf3ff;--sys-nav-on:#356be8;--sys-radius:10px;--sys-control:7px;--sys-shadow:0 3px 18px #28457104;color-scheme:light}
+html:is([data-system-suite=clarity],[data-system-suite=operations])[data-theme=dark]{--sys-bg:#101827;--sys-surface:#182337;--sys-soft:#202e44;--sys-ink:#e5edfa;--sys-muted:#a0b0c8;--sys-line:#2b3b55;--sys-primary:#88afff;--sys-hover:#a7c4ff;--sys-selected:#20375c;--sys-nav-active:#20375c;--sys-nav-on:#dbe8ff;--sys-shadow:none;color-scheme:dark}
+html:is([data-system-suite=clarity],[data-system-suite=operations]),html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-mode,.m-shell,.assistant-client){--bg:var(--sys-bg);--surface:var(--sys-surface);--white:var(--sys-surface);--surface-soft:var(--sys-soft);--ink:var(--sys-ink);--text:var(--sys-ink);--muted:var(--sys-muted);--line:var(--sys-line);--primary:var(--sys-primary);--primary-hover:var(--sys-hover);--primary-soft:var(--sys-selected);--blue:var(--sys-primary);--blue-soft:var(--sys-selected);--el-color-primary:var(--sys-primary);--el-color-primary-light-3:#7098ed;--el-color-primary-light-5:#9cb8f4;--el-color-primary-light-7:#cbdaf9;--el-color-primary-light-9:var(--sys-selected);--el-color-primary-dark-2:var(--sys-hover);--el-border-radius-base:var(--sys-control);--el-bg-color:var(--sys-surface);--el-bg-color-page:var(--sys-bg);--el-bg-color-overlay:var(--sys-surface);--el-fill-color-blank:var(--sys-surface);--el-fill-color-light:var(--sys-soft);--el-text-color-primary:var(--sys-ink);--el-text-color-regular:var(--sys-ink);--el-text-color-secondary:var(--sys-muted);--el-border-color:var(--sys-line);--el-border-color-light:var(--sys-line);--el-border-color-lighter:var(--sys-line);--el-font-family:"Segoe UI Variable","Segoe UI","Microsoft YaHei UI",sans-serif;--van-primary-color:var(--sys-primary);--van-background:var(--sys-bg);--van-background-2:var(--sys-surface);--van-cell-background:var(--sys-surface);--van-field-input-text-color:var(--sys-ink);--van-text-color:var(--sys-ink);--van-text-color-2:var(--sys-muted);--van-border-color:var(--sys-line);--van-active-color:var(--sys-selected)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) body{background:var(--sys-bg)!important;color:var(--sys-ink);font-family:"Segoe UI Variable","Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .icon{stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.app-main,.m-shell,.m-main,.assistant-client .main){background:var(--sys-bg)!important;color:var(--sys-ink)}
+/* Navigation: quieter surfaces, stronger selected state, deliberate grouping. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .sidebar{background:var(--sys-surface)!important;color:var(--sys-ink);border-right:1px solid var(--sys-line);box-shadow:none;padding-inline:15px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin :is(.ep-admin-brand b,.ep-admin-brand small,.ep-admin-company,.ep-sidebar-foot a){color:var(--sys-ink)!important}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-admin-company{background:var(--sys-soft);border:0;border-radius:11px;margin:0 0 24px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-nav-group{font-size:11px;font-weight:500;letter-spacing:.6px;color:var(--sys-muted);padding:13px 12px 9px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-admin-nav{border:0;border-radius:10px;min-height:42px;margin:3px 0;padding:10px 12px;color:var(--sys-muted)!important;font-size:13px;gap:12px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-admin-nav.active{background:var(--sys-nav-active)!important;color:var(--sys-nav-on)!important}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-admin-nav:before{display:none}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-admin-nav.active .icon{color:var(--sys-primary)!important}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-admin-nav:not(.active):hover{background:var(--sys-soft)!important;color:var(--sys-ink)!important}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-admin,.ep-portal) .topbar{background:var(--sys-surface)!important;border-bottom:1px solid var(--sys-line);box-shadow:none}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-admin,.ep-portal) #ep-header{gap:18px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-header-tools :is(.icon-button,.theme-toggle){width:36px;height:36px;border-radius:10px;background:var(--sys-soft);color:var(--sys-muted)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-portal-brand b,.ep-admin-header-left b,.ep-account){color:var(--sys-ink)!important}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .ep-top-nav>a{border:0;border-radius:0;padding:0 2px;margin-block:0;height:100%;font-size:13px;color:var(--sys-muted)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .ep-top-nav>a.active{color:var(--sys-primary)!important;background:transparent!important}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .ep-top-nav>a:after{bottom:0;height:3px;border-radius:3px;background:var(--sys-primary)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .ep-module-nav{background:var(--sys-surface)!important;border-right:1px solid var(--sys-line);box-shadow:none}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-module-title{color:var(--sys-ink)!important;font-size:15px;font-weight:600;padding-block:22px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-module-nav .portal-menu-line>a,.ep-module-nav>a){border-radius:10px;color:var(--sys-muted);font-size:13px;min-height:40px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-module-nav .portal-menu-line>a,.ep-module-nav>a).active{background:var(--sys-selected)!important;color:var(--sys-primary)!important;font-weight:600}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-module-nav .portal-menu-line>a,.ep-module-nav>a):hover{background:var(--sys-soft)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-module-nav,.sidebar) .icon{width:18px;height:18px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-module-foot{border-color:var(--sys-line);color:var(--sys-muted)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-admin,.ep-portal) #content{padding:22px 24px;max-width:none}
+/* Hierarchy and surfaces are shared by CRM, engines, ledgers, content and settings. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-page-head,.cw-header,.crm-page-head,.mw-heading){margin-bottom:20px;gap:16px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-page-head,.cw-header,.crm-page-head,.mw-heading,.m-page-title,.m-crm-title) h1{font-size:24px;letter-spacing:-.5px;font-weight:650;line-height:1.35;color:var(--sys-ink)!important}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-page-head,.cw-header,.crm-page-head,.mw-heading) p{font-size:13px;line-height:1.75;color:var(--sys-muted)!important;margin-top:8px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-eyebrow,.crm-breadcrumb,.mw-heading small){color:var(--sys-muted);letter-spacing:1px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.panel,.cw-panel,.mw-panel,.engine-categories,.fi-sidebar,.flow-category-card,.wd-paper,.crm-detail-drawer,.m-crm-record,.m-card){background:var(--sys-surface)!important;border-color:var(--sys-line)!important;border-radius:var(--sys-radius);box-shadow:var(--sys-shadow);color:var(--sys-ink)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-panel-head,.mw-list-heading,.flow-list-title,.crm-card>header,.wd-paper-heading){padding:17px 20px;border-color:var(--sys-line)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-panel h2,.mw-list-heading h2,.flow-list-title h2,.crm-card h2,.wd-paper-heading h2){color:var(--sys-ink)!important;font-size:16px;font-weight:600;letter-spacing:0}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-toolbar,.crm-toolbar,.crm-filter-bar,.mw-search,.flow-search){gap:10px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.crm-metrics>div,.crm-metrics>article,.mw-metrics article,.ep-admin-stats>div,.m-crm-stat){border-color:var(--sys-line);border-radius:10px;background:var(--sys-surface);box-shadow:none}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.crm-metrics,.mw-metrics,.ep-admin-stats) strong{color:var(--sys-ink);font-size:30px;font-weight:600;letter-spacing:-.8px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.crm-list-tabs,.mw-tabs,.ep-filter-tabs,.flow-tabs,.cw-tabs){border-color:var(--sys-line);gap:20px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.crm-list-tabs,.mw-tabs,.ep-filter-tabs,.flow-tabs,.cw-tabs) :is(a,button){color:var(--sys-muted);font-size:13px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.crm-list-tabs,.mw-tabs,.ep-filter-tabs,.flow-tabs,.cw-tabs) :is(.active,.router-link-active){color:var(--sys-primary)!important;border-color:var(--sys-primary)!important}
+/* Data tables: readable headers, calm rows and a clear action column. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .el-table{--el-table-header-bg-color:var(--sys-soft);--el-table-tr-bg-color:var(--sys-surface);--el-table-row-hover-bg-color:var(--sys-selected);--el-table-current-row-bg-color:var(--sys-selected);--el-table-border-color:var(--sys-line);--el-table-text-color:var(--sys-ink);--el-table-header-text-color:var(--sys-muted);font-size:13px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .el-table th.el-table__cell{background:var(--sys-soft)!important;font-weight:600;color:var(--sys-muted);padding:12px 0}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .el-table td.el-table__cell{padding:12px 0}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-table,.mw table,.crm-table-wrap table){font-size:13px;color:var(--sys-ink)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-table,.mw table,.crm-table-wrap table) th{background:var(--sys-soft)!important;color:var(--sys-muted);font-weight:600;font-size:12px;padding-block:14px;border-color:var(--sys-line)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-table,.mw table,.crm-table-wrap table) td{color:var(--sys-ink);padding-block:14px;border-color:var(--sys-line)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-table,.mw table,.crm-table-wrap table) tbody tr:hover{background:var(--sys-selected)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.page-bar,.crm-list-footer,.mw-pagination){background:transparent;border-color:var(--sys-line);color:var(--sys-muted);font-size:12px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.page-bar button,.page-bar select){border-radius:8px;border-color:var(--sys-line);color:var(--sys-ink);background:var(--sys-surface);min-height:30px}
+/* Form structure, per-field widths and configured device gutters remain authoritative. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.el-input__wrapper,.el-select__wrapper,.el-textarea__inner){border-radius:var(--sys-control);box-shadow:0 0 0 1px var(--sys-line) inset;background:var(--sys-surface);color:var(--sys-ink)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.el-input__wrapper,.el-select__wrapper):is(:hover,.is-focus,.is-focused){box-shadow:0 0 0 1px var(--sys-primary) inset}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.el-form-item__label,.cw-field>span,.model-field>label){color:var(--sys-ink);font-size:13px;font-weight:500}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-field,.cw-toolbar,.mw-search,.crm-filter-bar,.model-field) > :is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){border-radius:var(--sys-control);border-color:var(--sys-line);color:var(--sys-ink);background:var(--sys-surface)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .model-field :is(.field-help,small){color:var(--sys-muted)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.wd-document-header,.wd-toolbar,.document-operations){background:var(--sys-surface);border-color:var(--sys-line)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.document-notice,.mw-source){border-color:var(--sys-line);background:var(--sys-selected);color:var(--sys-primary);border-radius:10px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.el-button,.cw-btn,.mw-toolbar>button,.crm-toolbar>button,.primary-button){border-radius:var(--sys-control);font-size:12px;min-height:35px;font-weight:500}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.el-button--primary:not(.is-link):not(.is-text),.cw-btn.primary,.mw .primary,.primary-button){background:var(--sys-primary)!important;border-color:var(--sys-primary)!important;color:var(--sys-surface)!important;box-shadow:0 2px 4px #356be816}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.el-button.is-link,.el-button.is-text){min-height:unset;background:transparent!important;box-shadow:none;color:var(--sys-primary)!important}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-link,.mw-record-title,.crm-name-cell>button){color:var(--sys-primary)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.el-tag,.cw-tag,.mw-badge,.crm-badge,.run-badge){border-radius:6px;font-size:11px}
+/* Overlays use the same scale, focus ring and readable hierarchy. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.el-dialog,.el-message-box,.van-dialog,.van-popup--round){border-radius:14px;background:var(--sys-surface);box-shadow:0 20px 60px #233c5e24;color:var(--sys-ink)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.el-dialog__header,.el-message-box__header){padding:22px 24px 17px;border-bottom:1px solid var(--sys-line)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.el-dialog__title,.el-message-box__title){font-size:19px;font-weight:600;color:var(--sys-ink)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .el-dialog__body{padding:22px 24px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .el-dialog__footer{padding:16px 24px;border-top:1px solid var(--sys-line);background:var(--sys-soft);border-radius:0 0 14px 14px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.el-tree,.el-tree-node__content){background:transparent;color:var(--sys-ink)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .el-tree-node.is-current>.el-tree-node__content{background:var(--sys-selected);border-radius:8px;color:var(--sys-primary)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--sys-primary);outline-offset:3px}
+/* Independent mobile client keeps its own navigation and touch layout. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .m-header{background:var(--sys-surface)!important;border-bottom:1px solid var(--sys-line);box-shadow:none}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .m-brand strong{color:var(--sys-ink);font-size:19px;letter-spacing:-.5px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .m-brand small{color:var(--sys-muted);font-size:9px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.m-app-launcher,.m-message-link,.m-avatar){border-radius:13px;background:var(--sys-soft);color:var(--sys-ink);min-width:44px;min-height:44px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .m-avatar{background:var(--sys-selected);color:var(--sys-primary)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .m-main{padding-top:20px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.m-page-title,.m-crm-title) h1{font-size:25px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.m-crm-search,.m-crm-filters,.m-flow-search){border-radius:12px;border-color:var(--sys-line);background:var(--sys-surface)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.m-crm-record,.flow-run-row){border-radius:14px;border-color:var(--sys-line);background:var(--sys-surface);box-shadow:none}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.m-crm-record b,.flow-run-row b,.m-crm-record-main){color:var(--sys-ink)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .van-button{border-radius:10px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.m-sheet,.m-app-drawer,.m-crm-sheet){background:var(--sys-surface);color:var(--sys-ink)}
+/* Agent shares the palette and control language, retaining its task-first layout. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client :is(.sidebar,.topbar,.results,.composer,.chat-composer,.result-card,.expert-card,.settings-nav,.settings-content){background:var(--sys-surface);border-color:var(--sys-line);color:var(--sys-ink);box-shadow:none}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client :is(.composer,.chat-composer,.result-card,.expert-card){border-radius:14px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .nav-item.selected{background:var(--sys-selected);color:var(--sys-primary);border-radius:10px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .btn.primary{background:var(--sys-primary);border-color:var(--sys-primary);color:var(--sys-surface);border-radius:10px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.app-footer,.ep-environment){color:var(--sys-muted);opacity:.8}
+@media(min-width:1101px){html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .sidebar{width:228px}html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .app-main{margin-left:228px}html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .flow-document-shell .app-main{margin-left:0}}
+@media(max-width:800px){html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.ep-admin,.ep-portal) #content{padding:20px 16px}html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .app-main{margin-left:0}html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-header,.ep-page-head,.crm-page-head,.mw-heading) h1{font-size:24px}html:is([data-system-suite=clarity],[data-system-suite=operations]) .el-dialog__body{padding:18px}html:is([data-system-suite=clarity],[data-system-suite=operations]) .el-dialog__header{padding:20px 18px 15px}html:is([data-system-suite=clarity],[data-system-suite=operations]) .m-header{gap:5px}}
+@media(prefers-reduced-motion:no-preference){html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-btn,.el-button,.ep-admin-nav,.portal-menu-line>a,.ep-top-nav>a,.m-app-launcher){transition:background-color .16s ease,color .16s ease,box-shadow .16s ease}}
+
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin-brand b{white-space:nowrap}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .shell{--blue:var(--sys-primary);--bg:var(--sys-bg);--text:var(--sys-ink);--muted:var(--sys-muted);--line:var(--sys-line);background:var(--sys-bg)}
+
+/* Desktop composition: a white navigation shell and a compact working canvas. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .top-measure>span{font-size:13px;padding-inline:2px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .ep-portal-brand{min-width:174px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .ep-portal-brand b{font-size:21px;letter-spacing:.2px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .ep-portal-brand small{font-size:9px;color:var(--sys-muted);letter-spacing:1px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-header-tools .ep-avatar{background:var(--sys-selected);color:var(--sys-primary);border-radius:50%}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-module-nav .portal-menu-line>a{padding:10px 12px;gap:10px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-module-nav .portal-menu-line>a.active{box-shadow:inset 3px 0 var(--sys-primary);border-radius:6px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-module-nav>small{font-size:10px;color:var(--sys-muted);letter-spacing:.5px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-module-title>.icon{color:var(--sys-primary);background:var(--sys-selected);padding:7px;width:32px;height:32px;border-radius:9px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-module-toggle{border:1px solid var(--sys-line);box-shadow:0 2px 7px #29496a0b;background:var(--sys-surface);color:var(--sys-muted)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-admin-nav.active .icon{color:var(--sys-primary)!important}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-admin-brand{border-bottom:1px solid var(--sys-line);margin-bottom:16px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-admin-company{padding:11px 12px;margin-bottom:12px;font-size:12px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-admin-nav{min-height:38px;padding:9px 12px;border-radius:7px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-admin .ep-sidebar-foot{border-color:var(--sys-line)}
+/* KPI rails are visually separate from the searchable work list. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-breadcrumb{font-size:11px;letter-spacing:0;color:var(--sys-muted);margin-bottom:12px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-page-head{align-items:center}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-metrics{gap:12px;margin-bottom:18px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-metrics>article{position:relative;min-height:124px;padding:18px 20px;border:1px solid var(--sys-line);overflow:hidden}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-metrics>article:before{content:'';position:absolute;inset:16px auto 16px 0;width:3px;background:var(--sys-primary);border-radius:3px;opacity:.65}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-metrics>article>strong{font-size:30px;line-height:1.2;margin:12px 0 9px;font-weight:600;letter-spacing:-.7px;color:var(--sys-ink)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-metrics>article>.icon{width:33px;height:33px;top:17px;right:18px;padding:8px;border-radius:9px;background:var(--sys-selected);color:var(--sys-primary)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-metrics>article.attention:before{background:#d79637}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-metrics>article.attention>.icon{background:#fff6e7;color:#b67b27}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-metrics>article>span{font-size:12px;color:var(--sys-muted)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-metrics>article>small{font-size:11px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-list-card{padding:0;overflow:hidden}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-list-tabs{padding:0 20px;min-height:52px;background:var(--sys-surface);gap:25px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-filter-bar{padding:14px 20px;background:var(--sys-surface);border-bottom:1px solid var(--sys-line)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-filter-bar>.el-input{max-width:350px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-name-cell{gap:12px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-avatar{border-radius:9px;background:var(--sys-selected);color:var(--sys-primary);border:1px solid var(--sys-line)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-name-cell b{font-size:13px;font-weight:550;color:var(--sys-ink)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-name-cell small{color:var(--sys-muted);margin-top:5px;font-size:11px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-owner i{background:var(--sys-soft);color:var(--sys-muted)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-list-footer{padding:12px 20px;background:var(--sys-surface)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .el-table .el-table-fixed-column--right{border-left:1px solid var(--sys-line)}
+/* H5 is an independent touch layout; long entries wrap within their own tile. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .m-main{padding-top:14px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .application-catalog{gap:12px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .application-module{border-radius:14px;border-color:var(--sys-line);background:var(--sys-surface);box-shadow:0 2px 8px #29496a03}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .application-module summary{padding:16px;gap:11px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .application-module summary>b{font-size:15px;font-weight:600}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .module-icon{background:var(--sys-selected);color:var(--sys-primary);border-radius:9px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .application-section h3{font-size:11px;padding:12px 16px 9px;color:var(--sys-muted);border-color:var(--sys-line)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .application-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 12px 14px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .application-grid>a{flex-direction:row;text-align:left;gap:10px;min-height:60px;padding:11px 9px;border:1px solid var(--sys-line);background:var(--sys-surface);border-radius:9px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .application-grid>a:active{background:var(--sys-selected)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .application-grid .m-app-icon{width:30px;height:32px;flex-shrink:0;background:var(--sys-soft);color:var(--sys-primary);border-radius:8px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .application-grid .m-app-icon .icon{width:18px;height:18px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .application-grid b{font-size:12px;font-weight:500;line-height:1.5}
+/* Agent keeps a focused composer, with quieter expert and recent-task surfaces. */
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .home h1{font-weight:600;letter-spacing:-.8px;color:var(--sys-ink)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .home h1 em{color:var(--sys-primary)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .home>.composer{border:1px solid var(--sys-line);box-shadow:0 8px 32px #356be809;padding:20px;border-radius:16px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .expert-card{padding:18px;border-radius:11px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .expert-icon{background:var(--sys-selected);color:var(--sys-primary);border-radius:10px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .recent-row{border-color:var(--sys-line)}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .mobile-ui .experts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .mobile-ui .expert-card{padding:14px}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .mobile-ui .expert-card p{font-size:11px;line-height:1.6}
+html:is([data-system-suite=clarity],[data-system-suite=operations]) .assistant-client .mobile-ui .home h1{font-size:26px}
+@media(max-width:800px){html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .ep-top-nav>a,html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .top-measure>span{font-size:12px}html:is([data-system-suite=clarity],[data-system-suite=operations]) .crm-page-head{align-items:flex-start}html:is([data-system-suite=clarity],[data-system-suite=operations]) :is(.cw-header,.ep-page-head,.crm-page-head,.mw-heading) h1{font-size:23px}}
+@media(max-width:520px){html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .ep-top-nav>a,html:is([data-system-suite=clarity],[data-system-suite=operations]) .ep-portal .top-measure>span{font-size:11px}}

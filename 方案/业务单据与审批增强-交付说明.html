@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>业务单据与审批增强 · 本轮交付说明</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.85 "Microsoft YaHei","Segoe UI",sans-serif;color:#26354b;background:#f3f6fb}header{background:#11233f;color:white;padding:44px max(5vw,28px);border-bottom:4px solid #4c85ef}header small{color:#a9c5ee;letter-spacing:2px}header h1{font-size:30px;line-height:1.5;margin:10px 0}header p{color:#c4d0e2;margin:0}main{display:grid;grid-template-columns:248px minmax(0,1fr);gap:26px;max-width:1440px;margin:28px auto;padding:0 28px}nav{position:sticky;top:20px;align-self:start;padding:20px;background:white;border:1px solid #dfe7f1;border-radius:10px;font-size:13px;max-height:90vh;overflow:auto}nav ul{padding-left:16px}nav>div>ul{padding-left:0;list-style:none}nav a{text-decoration:none;color:#456181}nav li{margin:9px 0}article{min-width:0;background:#fff;border:1px solid #dfe7f1;border-radius:10px;padding:34px 40px;overflow-wrap:anywhere}article>h1{display:none}h2{font-size:23px;border-top:1px solid #e6edf5;padding-top:26px;margin-top:32px;color:#153c73}h2:first-of-type{border:0;margin-top:0;padding-top:0}h3{font-size:17px;color:#245193}p{margin:14px 0}table{width:100%;border-collapse:collapse;font-size:13px;margin:22px 0}th{background:#edf3fc;text-align:left;color:#214e85}td,th{border:1px solid #dfe7f1;padding:11px 13px;vertical-align:top}tbody tr:nth-child(even){background:#fafcfe}a{color:#2465bc}code{font-family:Consolas,monospace;font-size:.9em;background:#f1f5fb;border-radius:3px;padding:2px 4px}pre{background:#11233f;color:#dbeafe;border-radius:8px;padding:22px;overflow:auto;line-height:1.7}pre code{background:none;padding:0}blockquote{margin:20px 0;padding:12px 20px;background:#eef5ff;border-left:4px solid #4c85ef}footer{text-align:center;color:#748299;padding:20px 25px 40px;font-size:12px}@media(max-width:900px){main{grid-template-columns:1fr;padding:0 14px}nav{position:static;max-height:none}article{padding:22px}header{padding:28px 22px}header h1{font-size:25px}table{font-size:12px}td,th{padding:7px}}@media print{nav{display:none}main{display:block;margin:0;padding:0}header{background:white;color:#11233f;padding:10px}header p,header small{color:#456181}article{border:0;padding:0}h2{break-after:avoid}tr{break-inside:avoid}body{background:white}}</style><header><small>XINHUACHAO · PLATFORM ENGINEERING</small><h1>业务单据与审批增强 · 本轮交付说明</h1><p>V12 业务与消息 / V13 审计查询优化 · 已实现能力、测试证据与容量限制</p></header><main><nav><strong>文档导航</strong><div class="toc">
+<ul>
+<li><a href="#_2">可以体验的入口</a></li>
+<li><a href="#_3">实现与重要规则</a></li>
+<li><a href="#_4">验证证据</a></li>
+<li><a href="#_5">本次修复记录</a></li>
+<li><a href="#_6">边界和下一阶段</a></li>
+<li><a href="#_7">用户追加的引擎增强需求</a></li>
+</ul>
+</div>
+</nav><article><h1 id="_1">业务单据与审批增强 · 交付记录</h1>
+<p>更新：2026-10-22。V12 消息中心与业务单据/审批增强已完成实现、接口及页面验收；V13 追加审计查询索引与统计优化。容量测试已有完整长测和定向复测，仍有后台尾延迟与最终构建长测待签收项，详见 <a href="../xhc-platform/docs/verification/performance/report.md">实测报告</a>。没有连接公司生产业务、泛微数据库、飞书或 Agent。</p>
+<h2 id="_2">可以体验的入口</h2>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>管理后台 → 自定义浏览框</td>
+<td>配置来源台账、版本、名称、显示/查询列、条件；表单选择器复用</td>
+</tr>
+<tr>
+<td>管理后台 → 建模管理</td>
+<td>13 类受控字段、落点拖入、自由列数/宽度、明细计算、列表配置、数据/字段权限</td>
+</tr>
+<tr>
+<td>管理后台 → 消息中心</td>
+<td>通知规则开关、发送记录和状态、失败重试、工作通知</td>
+</tr>
+<tr>
+<td>员工 → 流程中心 → 发起申请</td>
+<td>直接填业务表单，暂存草稿或提交，办理/退回/拒绝/撤回/转办/抄送</td>
+</tr>
+<tr>
+<td>员工 → 工作门户 → 消息中心 / 顶部铃铛</td>
+<td>全部/未读、已读标记、关联审批跳转</td>
+</tr>
+<tr>
+<td>员工 → 业务示例</td>
+<td>销售订单、研发申请、采购申请及客户/供应商/产品来源示例</td>
+</tr>
+<tr>
+<td>独立手机 H5</td>
+<td>相同授权和业务能力，移动卡片选择器、明细、附件、审批与消息</td>
+</tr>
+</tbody>
+</table>
+<p>开发端口保持员工 5173、管理 15174、手机 15175/m/；生产构建验收预览为 15176、15177、15178/m/，由 <code>scripts/dev.py preview</code> 管理。它们均只监听本机，未部署到公司网络。</p>
+<h2 id="_3">实现与重要规则</h2>
+<ul>
+<li>自定义浏览框从已发布建模台账查询数据；有确切配置版本、单选/多选、分页和来源权限验证。旧引用保留名称快照。只参考泛微的产品逻辑，未复制旧代码/界面。</li>
+<li>业务表单增加人员、部门、附件、分组、明细和受控计算；草稿可暂缺必填，正式提交完整校验。业务金额由服务端精确计算。</li>
+<li>台账列、顺序、宽度、筛选和排序随模型发布；CSV 导出最多 5000 条，复用数据及字段授权。归档保留历史。</li>
+<li>本人范围上叠加显式查看/编辑范围及字段可见/只读权限。管理员不绕过，部门归属采用创建时快照。</li>
+<li>拒绝是终结，退回允许修改重提；撤回限尚无实际审批决定。转办调整当前任务归属；抄送是发送者可见内容快照，接收人当前字段限制仍生效。</li>
+<li>站内通知与业务、审计同事务持久化。规则关闭保留抑制记录；已送达重试不重复生成。外部渠道未接，不能把站内送达当作飞书送达。</li>
+<li>不可变模型/流程版本、两种流程发布方式、菜单授权、Redis 会话及原有审计机制保留。</li>
+</ul>
+<h2 id="_4">验证证据</h2>
+<ul>
+<li><code>verification/business-enhancement/api-results.json</code>：190/190 项通过，包含新功能正向/负向、浏览框版本/停用、引用真实性、数据/字段权限、抄送附件限制、审批与消息、审计故障回滚。</li>
+<li><code>browser-results.json</code>：真实 PC 填单/草稿/实际 Flowable 审批、消息跳转、手机详情/选择器、未保存保护、17 项操作/页面检查；零页面脚本异常。</li>
+<li><code>designer-browser-results.json</code>：真实后台新建浏览框、拖入指定位置并选择浏览框、配置台账列并发布，3 项通过。</li>
+<li><code>tests/model_calculations.ts</code>：6 项精确预览验证，包含先合计后舍入、小数乘法、负数、科学计数法和只读计算保护。</li>
+<li>最新 Java 构建和三端 TypeScript/生产构建均通过。独立 FormCreate 设计器大包仍为懒加载模块，不将包大小当作页面加载指标。</li>
+<li>既有模型、流程、流程边界、工作台、目录、权限等回归通过；当次详细 JSON 保留原目录。新增并发授权 13/13、消息失败恢复 6/6、压测数据/审计完整性 7/7 通过；V13 审计回归 86/86 通过。专项和容量负载顺序运行，未用共享权限变更或审计故障注入干扰长测。</li>
+<li>持续性能记录见 <code>verification/performance/</code>：保留首轮失败、修复后短测和完整长测证据。环境为本机 Windows，12 逻辑核、15.84 GiB 内存，Java 堆上限 768 MB，Hikari 上限 12，PostgreSQL18 与 Redis 本机运行。真实手机/飞书尚未测。</li>
+<li>50 独立活跃用户，5分钟预热+30分钟测量：39515次正式请求，列表/保存/提交/审批 P95 分别344/484/875/469ms；8次连接异常（0.0202%），后台混合查询P95 1813ms。后续 V13 + 预览代理修复的5分钟定向测量6646次，0意外异常，后台P95 750ms。后者不能替代最终构建完整长测。</li>
+<li>实验室 PC/H5 LCP P75 672/1872ms；不等同真手机或真实用户INP。压测结束后已处理5个剩余测试待办、停用50个容量账号、恢复共享规则，保留历史与审计。</li>
+</ul>
+<h2 id="_5">本次修复记录</h2>
+<ol>
+<li>初次 50 人预跑定位到任务候选权限 N+1 与全局业务独占锁，导致写入尾延迟超标；并发结束任务也曾导致读取 500。改为共享策略事务锁 + 配置独占、独立幂等命令锁，批量读取任务和同请求候选条件复用；办理仍保留当前授权、对象行锁、版本与审计。</li>
+<li>旧权限验收假设只有一名管理员，在容量夹具加入管理员后失效；用实际审计前值通过正式 API 恢复账号/菜单，测试改为隔离恢复权限的授权对象，随后回归通过。不是删库恢复。</li>
+<li>CSV 自定义列按字段键取值；详情只读计算不重新估算；记录操作按钮按当前范围展示。编辑和归档功能授权分别判断。</li>
+<li>长表单发起时隐藏下方列表；浏览框/审批弹窗支持键盘循环、关闭/滚动约束；手机切换申请类型保护未保存内容；时间线按真实发生时间合并各类操作。</li>
+<li>V13 将审计总数从已有分组统计求和，避免重复扫描，并为统计和请求完成检测添加覆盖/部分索引。审计快照、待核对显示与业务写入语义不变。预览代理剥离逐跳连接头并调整空闲连接期限，保留长测原始断连证据，未宣称已逐次证实根因。</li>
+</ol>
+<h2 id="_6">边界和下一阶段</h2>
+<p>本批是可配置业务单据与审批基础能力，不等于完整销售履约、研发项目管理、采购入库、财务凭证或库存过账。示例审批由管理员演示，正式规则需要业务负责人确认。</p>
+<p>附件暂存数据库，未接对象存储、病毒扫描及生命周期清理；部门范围与字段权限已做，项目/仓库策略、多租户、明细逐行权限未做。流程仍是顺序审批与数字条件，未包含并行会签、任意退回、加签、催办定时器和外部连接器。消息是站内渠道，飞书/邮件/短信和实时推送未接。</p>
+<p>完整说明：<a href="../xhc-platform/docs/model-engine.md">建模</a>、<a href="../xhc-platform/docs/workflow-engine.md">流程</a>、<a href="../xhc-platform/docs/message-center.md">消息</a>、<a href="项目总约束手册.md">项目总约束手册</a>。</p>
+<h2 id="_7">用户追加的引擎增强需求</h2>
+<p>动态审批来源、每节点独立模板、字段联动、页面/按钮事件、模板 JS 扩展已完成本机泛微对照调研，详见 <a href="流程与建模引擎-泛微对照与增强设计.md">增强设计</a>。这些是下一阶段明确需求，尚未执行；不能把本批原有静态节点权限和内置动作说成已经具备全部能力。</p></article></main><footer>芯华超 · 自研 Agent 全供应链系统 ｜ 2026-10-22 ｜ 以工程实现与具体验证记录为准</footer></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="light"><meta name="description" content="芯华超企业协同平台产品原型，覆盖经营工作台、流程审批、表单建模与组织权限。"><title>芯华超 · 企业协同平台</title><style>/* STYLES */</style></head>
+<body>
+<div class="app-shell">
+ <aside class="sidebar" id="sidebar" aria-label="主导航">
+  <a class="brand" href="#dashboard"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 6h8l6 10-6 10H5l6-10L5 6Z" fill="currentColor"/><path d="M19 6h8l-6 10 6 10h-8l-6-10 6-10Z" fill="currentColor" opacity=".52"/></svg></span><span><b>芯华超</b><small>企业协同平台</small></span></a>
+  <div class="workspace"><span class="workspace-logo">X</span><div><b>芯华超科技</b><small>企业工作空间</small></div><span class="workspace-dot"></span></div>
+  <nav id="navigation"></nav>
+  <div class="sidebar-bottom"><div class="environment"><span class="live-dot"></span>产品演示环境 <span class="version">V1.0</span></div><p>示例数据 · 本地交互 · 未连接业务系统</p><button class="sidebar-help" data-action="guide">演示指南<span>↗</span></button></div>
+ </aside>
+ <button class="nav-scrim" id="nav-scrim" aria-label="关闭导航"></button>
+ <div class="app-main">
+  <header class="topbar"><div class="topbar-left"><button class="icon-button mobile-menu" data-action="menu" aria-label="打开导航"><span data-icon="menu"></span></button><span class="breadcrumb-root">工作空间</span><span class="slash">/</span><b id="breadcrumb">经营工作台</b></div><div class="topbar-right"><button class="global-search" data-action="search"><span data-icon="search"></span><span>搜索业务、流程、人员</span><kbd>Ctrl K</kbd></button><button class="icon-button notification-button" data-action="notifications" aria-label="消息通知"><span data-icon="bell"></span><i></i></button><span class="top-divider"></span><button class="profile" data-action="profile"><span class="avatar">林</span><span><b>林知远</b><small>系统管理员</small></span><span data-icon="chevronDown"></span></button></div></header>
+  <main id="content" tabindex="-1"></main>
+  <footer class="app-footer"><span>芯华超 · 让业务连接，让协同发生</span><span>产品交互原型 <i>·</i> 演示数据仅保存在当前浏览器</span></footer>
+ </div>
+</div>
+<button class="assistant-fab" data-action="agent" aria-label="打开业务助手"><span class="assistant-symbol" data-icon="sparkles"></span><span>业务助手</span><span class="fab-dot"></span></button>
+<div class="overlay" id="overlay" hidden><div class="overlay-backdrop" data-action="close"></div><section class="overlay-panel" id="overlay-panel" role="dialog" aria-modal="true" aria-labelledby="overlay-title" tabindex="-1"></section></div>
+<div class="toast-region" id="toast-region" aria-live="polite"></div>
+<script>/* SCRIPT */</script>
+</body></html>

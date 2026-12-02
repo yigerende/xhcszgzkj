@@ -1,0 +1,12 @@
+<script setup lang="ts">
+import {ref,watch,computed} from 'vue'
+import {api} from '../../../../packages/shared/api'
+import type {ModelSchema,ModelField} from '../../../../packages/shared/model-api'
+const props=defineProps<{schema:ModelSchema;disabled?:boolean}>(),fields=ref<ModelField[]>([]),error=ref(''),w=computed(()=>props.schema.workspace!)
+let seq=0
+watch(()=>{const f=props.schema.fields.find(f=>f.key===w.value?.entryReference);return [w.value?.entryReference,f?.config?.source,f?.config?.target]},async ([key])=>{const n=++seq;fields.value=[];error.value='';const f=props.schema.fields.find(f=>f.key===key);if(!f?.config||!['MODEL','CRM'].includes(String(f.config.source)))return;try{const d=await api<any>((f.config.source==='CRM'?'/admin/models/source-catalog/crm/':'/admin/models/')+f.config.target);if(n===seq)fields.value=d.schema.fields}catch(e){if(n===seq)error.value=(e as Error).message}},{immediate:true})
+function add(){w.value.entryMappings||={};const f=props.schema.fields.find(f=>f.type!=='section'&&f.key!==w.value.entryReference&&!(f.key in w.value.entryMappings!));if(f)w.value.entryMappings[f.key]=''}
+function target(old:string,next:string){const value=w.value.entryMappings![old]!;delete w.value.entryMappings![old];w.value.entryMappings![next]=value}
+</script>
+<template><section v-if="fields.length" class="entry-mappings"><header><div><h3>从来源单据新建时带值</h3><p>仅带出有权查看且有权填写的字段；保存时仍执行来源一致性和累计校验。</p></div><el-button :disabled="disabled" @click="add">＋ 添加带值</el-button></header><el-alert v-if="error" :title="error" type="error"/><div class="mapping" v-for="(source,key) in w.entryMappings||{}" :key="key"><el-select :model-value="key" placeholder="本单字段" @change="target(String(key),$event)"><el-option v-for="f in schema.fields.filter(f=>f.type!=='section'&&f.key!==w.entryReference)" :key="f.key" :value="f.key" :label="f.label"/></el-select><span>←</span><el-select v-model="w.entryMappings![key]" placeholder="来源字段"><el-option v-for="f in fields.filter(f=>f.type!=='section')" :key="f.key" :value="f.key" :label="f.label"/></el-select><el-button link type="danger" @click="delete w.entryMappings![key]">移除</el-button></div></section></template>
+<style scoped>.entry-mappings{padding:18px;border:1px solid #e2eaf5;background:#f8faff;border-radius:8px;margin-bottom:20px}header{display:flex;justify-content:space-between;align-items:center}h3{font-size:14px;color:#506d90}p{font-size:12px;color:#8293aa}.mapping{display:flex;gap:12px;margin-top:12px;align-items:center}.mapping>.el-select{flex:1}</style>

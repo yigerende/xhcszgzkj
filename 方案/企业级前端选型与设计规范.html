@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>芯华超新系统 · 企业级前端选型与设计规范</title>
+<style>
+:root{
+  --ink:#1b2036;--ink2:#3d4462;--muted:#767d97;--line:#e6e8f0;--canvas:#f7f8fc;
+  --brand:#5b4bd6;--brand-bg:#f1eeff;--brand-line:#ddd6ff;
+  --red:#c94a5c;--red-bg:#fdeef1;--amber:#a8752a;--amber-bg:#fdf5e7;
+  --green:#12836a;--green-bg:#e8f6f1;--blue:#3f6fb5;--blue-bg:#eef4fc;--gray:#6f768e;--gray-bg:#f1f2f6;
+  --radius:14px;
+  font-family:Inter,"Segoe UI","Microsoft YaHei","PingFang SC",-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-size:14px;line-height:1.78;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1{font-size:30px;line-height:1.4;letter-spacing:-1px;font-weight:680}
+h2{font-size:24px;letter-spacing:-.6px;font-weight:660}
+h3{font-size:16.5px;font-weight:650;line-height:1.42}
+h4{font-size:13.5px;font-weight:650}
+a{color:var(--brand);text-decoration:none}
+code{font-family:Consolas,monospace;font-size:12px;background:var(--canvas);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.cover{background:linear-gradient(160deg,#141a30 0%,#232a4d 55%,#2f2a58 100%);color:#fff;padding:60px 0 48px}
+.eyebrow{font-size:10px;letter-spacing:2.6px;font-weight:660;color:#a99ff5;text-transform:uppercase;margin-bottom:16px}
+.cover p.lede{color:#adb3cd;font-size:14px;line-height:1.98;margin-top:14px;max-width:850px}
+.cover-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cover-meta span{font-size:11.5px;color:#c9cee6;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:6px 14px}
+.cover-meta span b{color:#fff;font-weight:640}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--canvas)}
+.sec-head{margin-bottom:22px;max-width:930px}
+.sec-head .kicker{font-size:10px;letter-spacing:2.2px;font-weight:660;color:var(--brand);margin-bottom:8px}
+.sec-head p{color:var(--muted);font-size:13.5px;margin-top:8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.pill{display:inline-flex;font-size:10.5px;font-weight:640;border-radius:5px;padding:2.5px 8px;line-height:1.7;white-space:nowrap}
+.p0{color:var(--red);background:var(--red-bg)}
+.p1{color:var(--amber);background:var(--amber-bg)}
+.p2{color:var(--blue);background:var(--blue-bg)}
+.ok{color:var(--green);background:var(--green-bg)}
+.br{color:var(--brand);background:var(--brand-bg)}
+.tbl{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.tbl table{border-collapse:collapse;width:100%}
+.tbl th{background:var(--canvas);font-size:11.5px;color:var(--ink2);font-weight:650;text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{font-size:12.5px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.75}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b{color:var(--ink);font-weight:620}
+.callout{border-left:3px solid var(--brand);background:var(--brand-bg);border-radius:0 10px 10px 0;padding:13px 17px;font-size:13px;color:var(--ink2);line-height:1.85}
+.callout.warn{border-color:var(--amber);background:var(--amber-bg)}
+.callout.danger{border-color:var(--red);background:var(--red-bg)}
+.callout.ok{border-color:var(--green);background:var(--green-bg)}
+.callout b{color:var(--ink)}
+.find{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 19px;margin-bottom:12px}
+.find h3{margin-bottom:5px}
+.find p{font-size:12.8px;color:var(--ink2);line-height:1.85}
+.find .fix{font-size:12.5px;background:var(--brand-bg);border-left:3px solid var(--brand);border-radius:0 8px 8px 0;padding:9px 13px;color:var(--ink2);margin-top:10px;line-height:1.8}
+.find .fix b{color:var(--brand)}
+/* 诊断标签 */
+.diag{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.diag span{font-size:11.5px;background:var(--red-bg);color:var(--red);border:1px solid #f6d3da;border-radius:8px;padding:6px 11px;line-height:1.6}
+/* 设计令牌展示 */
+.tok{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tok div{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tok i{display:block;height:52px}
+.tok small{display:block;padding:7px 9px;font-size:11px;color:var(--ink2);background:#fff;line-height:1.5}
+.tok small b{display:block;font-size:11.5px;color:var(--ink)}
+/* mockup */
+.mock{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.mock-h{padding:9px 14px;font-size:11px;color:var(--muted);background:var(--canvas);border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.mock-b{padding:14px}
+.mock-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+.kpi small{display:block;font-size:11px;color:var(--muted)}
+.kpi strong{display:block;font-size:19px;font-weight:660;letter-spacing:-.4px;margin-top:2px}
+.kpi em{font-style:normal;font-size:11px}
+.up{color:var(--red)}.dn{color:var(--green)}
+.mock-row{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+.panel{border:1px solid var(--line);border-radius:8px;background:#fff}
+.panel-h{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;font-weight:640;display:flex;justify-content:space-between;align-items:center}
+.panel-h small{font-weight:500;color:var(--muted);font-size:11px}
+.panel-b{padding:10px 12px}
+table.mini{border-collapse:collapse;width:100%;font-size:11.5px}
+table.mini th{text-align:left;color:var(--muted);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line);font-size:10.5px}
+table.mini td{padding:5px 6px;border-bottom:1px solid #f1f3f8;color:var(--ink2)}
+table.mini tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:10px;border-radius:4px;padding:1px 6px;font-weight:600}
+.t-warn{background:var(--amber-bg);color:var(--amber)}
+.t-danger{background:var(--red-bg);color:var(--red)}
+.t-ok{background:var(--green-bg);color:var(--green)}
+.t-info{background:var(--blue-bg);color:var(--blue)}
+.bar{height:5px;border-radius:3px;background:#eef1f7;overflow:hidden;display:block;margin-top:6px}
+.bar i{display:block;height:100%;background:#3370ff;border-radius:3px}
+.steps{counter-reset:st;display:flex;flex-direction:column;gap:11px}
+.steps .item{display:grid;grid-template-columns:auto 1fr;gap:13px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 17px}
+.steps .item:before{counter-increment:st;content:counter(st);width:25px;height:25px;border-radius:8px;background:var(--brand-bg);border:1px solid var(--brand-line);color:var(--brand);font-size:12px;font-weight:700;display:grid;place-items:center}
+.steps .item h4{margin-bottom:2px}
+.steps .item p{font-size:12.5px;color:var(--muted);line-height:1.75}
+footer{padding:30px 0 52px;color:var(--muted);font-size:11.5px}
+footer b{color:var(--ink2)}
+@media(max-width:900px){
+  .wrap{padding:0 22px}.grid2,.grid3,.tok{grid-template-columns:1fr 1fr}
+  .mock-grid,.mock-row{grid-template-columns:1fr}
+  .tok{grid-template-columns:repeat(3,1fr)}
+}
+@media print{section{padding:20px 0;break-inside:avoid}.mock,.tbl,.card,.find{break-inside:avoid}@page{margin:12mm}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="eyebrow">芯华超 · 新系统前端设计 v1.0</div>
+    <h1>企业级前端选型与设计规范</h1>
+    <p class="lede">
+      回答三个问题：市面上企业在用的中后台前端到底长什么样、我们该选哪一套、
+      以及现有演示页要改哪几处才能从"演示风"变成"企业风"。
+      结论先行：<strong style="color:#fff">组件库保留 Element Plus，把视觉升级交给"成熟模板底座 + 一套设计令牌"</strong>——
+      改动最小、立刻见效、不为颜值引入迁移风险。
+    </p>
+    <div class="cover-meta">
+      <span>版本 <b>v1.0</b></span>
+      <span>日期 <b>2026-10-20</b></span>
+      <span>范围 <b>组件库 · 模板底座 · 设计令牌 · 页面规范</b></span>
+      <span>编制 <b>IT</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ════════ 结论 ════════ -->
+<section id="verdict">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">VERDICT</div>
+      <h2>先说结论：三句话</h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <span class="pill ok">保留</span>
+        <h3 style="margin:9px 0 6px">组件库：Element Plus</h3>
+        <p style="font-size:12.8px;color:var(--ink2);line-height:1.85">
+          Vue 3 中后台的"最大公约数"，生态与踩坑沉淀最厚、招人成本最低。
+          骨架已用它，换成别的库 = 全部页面重写，<b>收益撑不起成本</b>。
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill br">升级</span>
+        <h3 style="margin:9px 0 6px">底座：换成熟模板</h3>
+        <p style="font-size:12.8px;color:var(--ink2);line-height:1.85">
+          不自己写布局。用 <b>vue-pure-admin</b>（Element Plus + Tailwind，19.2k star）
+          或 <b>Art Design Pro</b>（Element Plus 视觉深度优化）做骨架底座，
+          布局、暗黑、多标签、权限路由全部白拿。
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill p2">定规范</span>
+        <h3 style="margin:9px 0 6px">颜值：来自设计令牌</h3>
+        <p style="font-size:12.8px;color:var(--ink2);line-height:1.85">
+          企业感 = 中性色 + 高信息密度 + 克制的圆角阴影 + 清晰层级。
+          这四样都在 CSS 变量里，<b>与组件库无关</b>。第四、五节直接给值。
+        </p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:15px">
+      <b>一句话戳破：</b>"高大上"不是换掉 Element Plus 就有的——
+      Ant Design、TDesign、Naive UI 做出来的企业后台，看上去都是<b>克制的中性色 + 密集信息</b>。
+      换库只会让 IT 一人多写两个月代码，不会让页面更像金蝶云星空。
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 市面盘点 ════════ -->
+<section id="market" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">MARKET SCAN</div>
+      <h2>市面上企业在用的前端长什么样</h2>
+      <p>两个维度盘点：组件库（决定一致性与效率）与模板底座（决定第一眼观感与工程规范）。数据为公开资料，截至 2026 年初。</p>
+    </div>
+
+    <h3 style="margin-bottom:10px">① 组件库（Vue 3 生态主流六款）</h3>
+    <div class="tbl" style="margin-bottom:20px">
+      <table>
+        <thead><tr><th style="width:130px">组件库</th><th style="width:92px">开发方</th><th style="width:150px">设计风格</th><th>适合谁</th><th style="width:96px">包体积(gzip)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Element Plus</b></td><td>饿了么</td><td>简洁商务</td><td>中后台的<b>默认选项</b>，生态最全、踩坑沉淀最多</td><td>约 80KB</td></tr>
+          <tr><td><b>Ant Design Vue</b></td><td>蚂蚁</td><td>企业级规范</td><td>复杂表单、金融/ERP 类中台；交互偏重</td><td>约 110KB</td></tr>
+          <tr><td><b>TDesign</b></td><td>腾讯</td><td>规范但不死板</td><td>配色更活泼、间距更透气；与腾讯/飞书生态气质契合，多端一致</td><td>约 85KB</td></tr>
+          <tr><td><b>Arco Design</b></td><td>字节</td><td>年轻化灵活</td><td>中后台 + 品牌化页面，主题定制灵活</td><td>约 90KB</td></tr>
+          <tr><td><b>Naive UI</b></td><td>图森未来</td><td>现代极简</td><td>TypeScript 体验极佳、暗黑模式一流；适合能做统一封装的团队</td><td>约 70KB</td></tr>
+          <tr><td><b>shadcn-vue</b></td><td>社区</td><td>Headless</td><td>复制粘贴式代码 + Tailwind，今年最热但<b>需要自己拼企业规范</b></td><td>按需</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:10px">② 模板底座（决定第一眼观感）</h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th style="width:170px">模板</th><th style="width:80px">Star</th><th style="width:130px">组件库</th><th>一句话点评</th></tr></thead>
+        <tbody>
+          <tr><td><b>vue-pure-admin</b></td><td>19.2k</td><td>Element Plus</td><td><b>首选。</b>ESM 规范、轻量无冗余、打包体积小；权限路由、国际化、移动端适配齐备，MIT 可商用</td></tr>
+          <tr><td><b>Art Design Pro</b></td><td>—</td><td>Element Plus</td><td><b>观感最贴近"企业级商业产品"。</b>80%+ 企业常用组件，交互与视觉深度优化，MIT 可商用，一键清理演示数据</td></tr>
+          <tr><td><b>vue-vben-admin</b></td><td>18.6k</td><td>可插拔</td><td>功能最完备、社区活跃；相对重，适合大团队</td></tr>
+          <tr><td><b>SoybeanAdmin</b></td><td>15k</td><td>Naive UI</td><td>颜值与工程化口碑最好；主版本绑 Naive UI，与我们栈不符（另有 Element Plus 版本）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout ok" style="margin-top:14px">
+      <b>为什么是 vue-pure-admin / Art Design Pro 而不是 SoybeanAdmin：</b>
+      我们骨架是 Vue3 + TS + Vite + <b>Element Plus</b>。前两者与现有栈完全同构，<b>换底座不动业务代码</b>；
+      Soybean 主版本绑 Naive UI，选它等于放弃已有骨架——那是"为了好看推倒重来"，不是升级。
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 诊断 ════════ -->
+<section id="diagnose">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">DIAGNOSIS</div>
+      <h2>为什么现在这套"不适合企业"</h2>
+      <p>不是它丑，是它<b>说错了话</b>。逐条指出，每一条都有对应的改法（见第五节令牌）。</p>
+    </div>
+    <div class="find">
+      <h3>诊断：六个"演示感"来源</h3>
+      <p>
+        ① <b>营销化文案</b>——"上午好，林知远，每一笔进展，都值得专注"。员工每天登八遍的系统不需要被安慰，需要被使用；
+        ② <b>渐变与插画感</b>——封面渐变、装饰性圆形，是企业软件里最廉价的"设计感"；
+        ③ <b>圆角过大</b>——14px 圆角卡片是 C 端产品语言，企业后台普遍 4~8px；
+        ④ <b>信息密度过低</b>——一屏四张大卡片，真实业务一屏要装下 3 倍以上的信息；
+        ⑤ <b>色彩过饱和</b>——高饱和蓝做大面积块面，企业后台只把品牌色用在<b>动作</b>上（按钮、链接、选中态）；
+        ⑥ <b>数字与状态语言混乱</b>——涨跌、预警、待办没有统一的视觉权重。
+      </p>
+      <div class="fix">
+        <b>改法只有一句话：</b>把"给人看的"换成"给人用的"——
+        <b>中性色做界面，品牌色只给动作，信息密度加倍，装饰归零</b>。
+        这四条做到，观感立刻对齐金蝶云星空 / 飞书管理后台。
+      </div>
+    </div>
+    <div class="diag">
+      <span>营销化文案 ×</span><span>渐变装饰 ×</span><span>14px 大圆角 ×</span>
+      <span>信息密度过低 ×</span><span>大面积高饱和色 ×</span><span>状态语言不统一 ×</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 设计令牌 ════════ -->
+<section id="tokens" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">DESIGN TOKENS</div>
+      <h2>设计令牌：可直接抄进 CSS 变量</h2>
+      <p>这是本节唯一的目的——给出一套与企业产品气质一致的值，覆盖掉现有变量即可生效。</p>
+    </div>
+
+    <h3 style="margin-bottom:10px">色板</h3>
+    <div class="tok" style="margin-bottom:18px">
+      <div><i style="background:#3370ff"></i><small><b>品牌主色 #3370FF</b>与飞书一致，员工认知零迁移</small></div>
+      <div><i style="background:#245bdb"></i><small><b>Hover/激活 #245BDB</b>主色加深 12%</small></div>
+      <div><i style="background:#e8f3ff"></i><small><b>主色底 #E8F3FF</b>选中态、标签底</small></div>
+      <div><i style="background:#d83931"></i><small><b>危险 #D83931</b>删除、失败（仅动作，不做大面积）</small></div>
+      <div><i style="background:#c1871a"></i><small><b>警示 #C1871A</b>逾期、待处理</small></div>
+      <div><i style="background:#0f7b5f"></i><small><b>成功 #0F7B5F</b>完成、已审核</small></div>
+    </div>
+    <div class="callout warn" style="margin-bottom:20px">
+      <b>涨跌色遵循 A 股惯例：</b>涨 = 红（#D83931），跌 = 绿（#0F7B5F）。图表色板用低饱和：
+      #3370FF / #14B8A6 / #F59E0B / #8B5CF6 / #64748B，<b>同一屏不超过 3 个色相</b>。
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th style="width:150px">令牌</th><th style="width:200px">值</th><th>理由 / 对比现状</th></tr></thead>
+        <tbody>
+          <tr><td><b>圆角 radius</b></td><td>组件 6px · 卡片 8px</td><td>企业克制感。现状 14px 是 C 端语言</td></tr>
+          <tr><td><b>间距基准</b></td><td>4px 基数；区块间 16px；页边距 20px</td><td>现状区块间 15px 却页边 40px，"外围空、内部挤"</td></tr>
+          <tr><td><b>字号阶梯</b></td><td>12 / 13 / 14 / 16 / 20 / 24</td><td>正文 13px 为主。现状 14px 起步，偏"海报"不偏"工具"</td></tr>
+          <tr><td><b>阴影</b></td><td>仅两层：<code>0 1px 2px rgba(16,24,40,.06)</code> 与 <code>0 4px 12px rgba(16,24,40,.08)</code></td><td>企业后台靠<b>边框分层</b>，不靠投影浮起</td></tr>
+          <tr><td><b>边框</b></td><td>#E4E7EC，1px 一律实线</td><td>分层的主要手段。现状分层靠背景色差，弱</td></tr>
+          <tr><td><b>中性色</b></td><td>文字 #101828 / #475467 / #667085；背景 #F7F8FA / #FFFFFF</td><td>去掉所有带色相的灰（现状偏紫灰）</td></tr>
+          <tr><td><b>信息密度</b></td><td>表格行高 36px；紧凑模式默认开</td><td>一屏信息量目标为现状的 2~3 倍</td></tr>
+          <tr><td><b>暗黑模式</b></td><td>第二期再做</td><td>先把亮色做到位；暗黑是放大镜，会把没做好的层级问题放大</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 页面规范 + mockup ════════ -->
+<section id="page">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">BEFORE / AFTER</div>
+      <h2>同一张"经营工作台"，企业风长这样</h2>
+      <p>下面是按第四、五节令牌重排的<b>目标态示意</b>。区别不在好看，在于：一屏装了 3 倍信息、每个数字可解释、每个颜色都有含义。</p>
+    </div>
+    <div class="mock">
+      <div class="mock-h"><span>工作空间 / 经营工作台</span><span>数据截至 2026-10-19 ｜ 口径：金蝶 · 财务月结</span></div>
+      <div class="mock-b">
+        <div class="mock-grid">
+          <div class="kpi"><small>本月签约金额</small><strong>¥428.6 万</strong><em class="up">↑ 18.6%</em> <small>较上月同期</small></div>
+          <div class="kpi"><small>在途项目</small><strong>24 个</strong><em>6 个本里程碑到期</em><span class="bar"><i style="width:62%"></i></span></div>
+          <div class="kpi"><small>待处理审批</small><strong>8 项</strong><em><span class="tag t-danger">1 项逾期</span></em></div>
+          <div class="kpi"><small>应收待进账</small><strong>¥126.8 万</strong><em><span class="tag t-warn">3 笔超期</span></em></div>
+        </div>
+        <div class="mock-row">
+          <div class="panel">
+            <div class="panel-h">业务增长趋势<small>签约金额 ｜ 近半年 ｜ 单位：万元</small></div>
+            <div class="panel-b">
+              <table class="mini">
+                <tr><th>月份</th><th>签约</th><th>回款</th><th>达成率</th><th>状态</th></tr>
+                <tr><td>05</td><td>268.4</td><td>241.0</td><td>90%</td><td><span class="tag t-ok">正常</span></td></tr>
+                <tr><td>06</td><td>312.7</td><td>288.5</td><td>92%</td><td><span class="tag t-ok">正常</span></td></tr>
+                <tr><td>07</td><td>295.1</td><td>242.3</td><td>82%</td><td><span class="tag t-warn">偏低</span></td></tr>
+                <tr><td>08</td><td>341.9</td><td>318.6</td><td>93%</td><td><span class="tag t-ok">正常</span></td></tr>
+                <tr><td>09</td><td>428.6</td><td>351.2</td><td>82%</td><td><span class="tag t-warn">偏低</span></td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-h">经营关注<small>3 项需处理</small></div>
+            <div class="panel-b">
+              <table class="mini">
+                <tr><td><span class="tag t-danger">逾期</span></td><td>重点客户回款逾期</td><td>18 天</td></tr>
+                <tr><td><span class="tag t-warn">临期</span></td><td>研兴样机阶段评审</td><td>10-23</td></tr>
+                <tr><td><span class="tag t-info">待办</span></td><td>3 笔出货单待审批</td><td>今天</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <h4 style="color:var(--brand);margin-bottom:8px">页面四条硬规范</h4>
+        <ul class="li" style="list-style:none;padding:0;margin:0">
+          <li style="position:relative;padding-left:15px;font-size:12.8px;color:var(--ink2);margin-bottom:5px;line-height:1.8"><b>首屏禁用问候语</b>：直接给数字与待办，人名只出现在"谁在办"</li>
+          <li style="position:relative;padding-left:15px;font-size:12.8px;color:var(--ink2);margin-bottom:5px;line-height:1.8"><b>每个数字带口径</b>：右上角标数据来源与时点（金蝶 · 财务月结）</li>
+          <li style="position:relative;padding-left:15px;font-size:12.8px;color:var(--ink2);margin-bottom:5px;line-height:1.8"><b>每个异常带动作</b>：红色标签旁必有"去处理"，不放纯展示的警示</li>
+          <li style="position:relative;padding-left:15px;font-size:12.8px;color:var(--ink2);line-height:1.8"><b>一屏一个主任务</b>：主按钮全页最多 1 个，其余用次级样式</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--brand);margin-bottom:8px">组件用法三条</h4>
+        <ul class="li" style="list-style:none;padding:0;margin:0">
+          <li style="position:relative;padding-left:15px;font-size:12.8px;color:var(--ink2);margin-bottom:5px;line-height:1.8"><b>表格优先于卡片</b>：业务列表一律表格 + 筛选区，卡片只用于 KPI 摘要</li>
+          <li style="position:relative;padding-left:15px;font-size:12.8px;color:var(--ink2);margin-bottom:5px;line-height:1.8"><b>图标做识别不做装饰</b>：同页图标风格必须同源（推荐 Tabler / Lucide 线性）</li>
+          <li style="position:relative;padding-left:15px;font-size:12.8px;color:var(--ink2);line-height:1.8"><b>图表不用 3D / 阴影 / 渐变填充</b>：面积图最多一层淡填充，柱图禁圆角堆叠</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 落地步骤 ════════ -->
+<section id="plan" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">EXECUTION</div>
+      <h2>怎么落地：四步，不动业务代码</h2>
+      <p>按这四步做，现有骨架的业务页面一行不用改。总投入约 3~4 天。</p>
+    </div>
+    <div class="steps">
+      <div class="item">
+        <div><h4>换布局底座（第 1 天）</h4><p>把 <code>layout/</code> 替换为 vue-pure-admin 或 Art Design Pro 的布局层（侧栏、顶栏、多标签、权限路由）。
+        只动 <code>router</code> 与 <code>layout</code>，<code>views/</code> 业务页不动。候选二选一：要"最稳"选 pure-admin，要"最好看"选 Art Design Pro。</p></div>
+      </div>
+      <div class="item">
+        <div><h4>覆盖设计令牌（第 2 天）</h4><p>把第四节的色板、圆角、间距、字号、阴影写进全局 <code>styles/tokens.css</code>，
+        并在 Element Plus 主题里映射 <code>--el-color-primary: #3370FF</code>、<code>--el-border-radius-base: 6px</code>。改完全局生效，不用逐页调。</p></div>
+      </div>
+      <div class="item">
+        <div><h4>重做首屏（第 3 天）</h4><p>按第六节目标态重排"经营工作台"：KPI 条 + 趋势表 + 待办面板，删掉问候语与装饰。
+        这一个页面值得花一整天，因为它是<b>所有人每天看到的第一屏</b>，也决定了别人对系统的第一印象。</p></div>
+      </div>
+      <div class="item">
+        <div><h4>表格统一（第 4 天）</h4><p>封装统一的 <code>XhcTable</code>（行高 36px、紧凑、筛选区、列配置、空态），
+        之后再写业务页一律用它。这是保证"八个模块长得像同一个系统"的唯一办法——靠人自觉一定会长歪。</p></div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:16px">
+      <b>一条提醒：</b>这件事的优先级排在<b>第 0 期地基之后、第 1 期之前</b>——
+      地基（组织 + 权限）没有任何界面观感可言，先把地基打了；
+      但它必须排在第一批业务页面写出来<b>之前</b>，否则每写一个页面就要返工一次样式。
+      归入第 0 期收尾，约 3~4 天。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>芯华超新系统 · 企业级前端选型与设计规范 v1.0</b> ｜ 2026-10-20 ｜ 编制：IT</p>
+    <p style="margin-top:6px">组件库与模板数据来自公开资料（GitHub star 数截至 2026 年初），选型前建议以官网预览站实际体验为准。设计令牌可直接复制使用，与组件库解耦。</p>
+  </div>
+</footer>
+
+</body>
+</html>

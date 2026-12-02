@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hermes Agent 方案评审 · 与新系统方案的接缝分析</title>
+<style>
+:root{
+  --ink:#1b2036;--ink2:#3d4462;--muted:#767d97;--line:#e6e8f0;--canvas:#f7f8fc;
+  --brand:#5b4bd6;--brand2:#6554d9;--brand-bg:#f1eeff;--brand-line:#ddd6ff;
+  --red:#c94a5c;--red-bg:#fdeef1;--amber:#a8752a;--amber-bg:#fdf5e7;
+  --green:#12836a;--green-bg:#e8f6f1;--blue:#3f6fb5;--blue-bg:#eef4fc;--gray:#6f768e;--gray-bg:#f1f2f6;
+  --navy:#141a30;--radius:14px;
+  font-family:Inter,"Segoe UI","Microsoft YaHei","PingFang SC",-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font-size:14px;line-height:1.78;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1{font-size:31px;line-height:1.4;letter-spacing:-1px;font-weight:680}
+h2{font-size:24px;letter-spacing:-.6px;font-weight:660}
+h3{font-size:16.5px;font-weight:650;line-height:1.42}
+h4{font-size:13.5px;font-weight:650}
+a{color:var(--brand);text-decoration:none}
+code{font-family:Consolas,"JetBrains Mono",monospace;font-size:12px;background:var(--canvas);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+.cover{background:linear-gradient(160deg,#141a30 0%,#232a4d 55%,#2f2a58 100%);color:#fff;padding:62px 0 50px;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:56px 56px}
+.cover:after{content:"";position:absolute;width:740px;height:740px;right:-220px;top:-320px;border-radius:50%;background:radial-gradient(circle,rgba(120,105,240,.34),transparent 62%)}
+.cover .wrap{position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:2.6px;font-weight:660;color:#a99ff5;text-transform:uppercase;margin-bottom:18px}
+.cover p.lede{color:#adb3cd;font-size:14px;line-height:1.98;margin-top:16px;max-width:850px}
+.cover-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cover-meta span{font-size:11.5px;color:#c9cee6;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:6px 14px}
+.cover-meta span b{color:#fff;font-weight:640}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.13);padding-top:24px}
+.cover-stats div{padding-right:20px}
+.cover-stats strong{display:block;font-size:27px;font-weight:680;letter-spacing:-1px;color:#fff}
+.cover-stats small{font-size:11px;color:#9aa1bd;line-height:1.6;display:block;margin-top:4px}
+
+.toc{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:3px;overflow:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
+.toc .wrap::-webkit-scrollbar{display:none}
+.toc a{font-size:12px;color:var(--ink2);padding:7px 11px;border-radius:8px;white-space:nowrap;font-weight:520}
+.toc a:hover{background:var(--brand-bg);color:var(--brand)}
+
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--canvas)}
+.sec-head{margin-bottom:24px;max-width:920px}
+.sec-head .kicker{font-size:10px;letter-spacing:2.2px;font-weight:660;color:var(--brand);margin-bottom:9px}
+.sec-head p{color:var(--muted);font-size:13.5px;margin-top:9px}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:640;border-radius:5px;padding:2.5px 8px;line-height:1.7;white-space:nowrap}
+.p0{color:var(--red);background:var(--red-bg)}
+.p1{color:var(--amber);background:var(--amber-bg)}
+.p2{color:var(--blue);background:var(--blue-bg)}
+.p3{color:var(--gray);background:var(--gray-bg)}
+.ok{color:var(--green);background:var(--green-bg)}
+.br{color:var(--brand);background:var(--brand-bg)}
+
+.tbl{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.tbl table{border-collapse:collapse;width:100%}
+.tbl th{background:var(--canvas);font-size:11.5px;color:var(--ink2);font-weight:650;text-align:left;padding:11px 15px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{font-size:12.5px;padding:11px 15px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.75}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b{color:var(--ink);font-weight:620}
+
+.callout{border-left:3px solid var(--brand);background:var(--brand-bg);border-radius:0 10px 10px 0;padding:14px 18px;font-size:13px;color:var(--ink2);line-height:1.85}
+.callout.warn{border-color:var(--amber);background:var(--amber-bg)}
+.callout.danger{border-color:var(--red);background:var(--red-bg)}
+.callout.ok{border-color:var(--green);background:var(--green-bg)}
+.callout b{color:var(--ink)}
+
+/* 发现块：正面/负面 */
+.find{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin-bottom:13px;position:relative;padding-left:52px}
+.find:before{position:absolute;left:17px;top:18px;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:700}
+.find.yes:before{content:"✓";background:var(--green-bg);color:var(--green);border:1px solid #c9e8de}
+.find.no:before{content:"!";background:var(--red-bg);color:var(--red);border:1px solid #f6d3da}
+.find.mid:before{content:"~";background:var(--amber-bg);color:var(--amber);border:1px solid #f0dfbc}
+.find h3{margin-bottom:5px}
+.find p{font-size:12.8px;color:var(--ink2);line-height:1.85}
+.find p+p{margin-top:7px}
+.find .tagline{font-size:11px;color:var(--muted);margin-top:8px}
+.find .fix{font-size:12.5px;background:var(--brand-bg);border-left:3px solid var(--brand);border-radius:0 8px 8px 0;padding:9px 13px;color:var(--ink2);margin-top:10px;line-height:1.8}
+.find .fix b{color:var(--brand)}
+
+/* 编号决策项 */
+.decision{counter-reset:dc;display:flex;flex-direction:column;gap:12px}
+.decision .item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px 18px}
+.decision .item:before{counter-increment:dc;content:counter(dc);width:26px;height:26px;border-radius:8px;background:var(--brand-bg);border:1px solid var(--brand-line);color:var(--brand);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.decision .item h4{margin-bottom:3px}
+.decision .item p{font-size:12.5px;color:var(--muted)}
+.decision .item .who{font-size:11px;color:var(--muted);white-space:nowrap;padding-top:3px}
+
+/* 接缝图 */
+.seam{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.seam-row{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-bottom:12px}
+.seam-row:last-child{margin-bottom:0}
+.seam-side{border:1px solid var(--line);border-radius:10px;padding:12px 15px;background:#fcfcff}
+.seam-side small{display:block;font-size:10.5px;letter-spacing:1.2px;color:var(--muted);font-weight:640;margin-bottom:4px}
+.seam-side b{font-size:13px;display:block}
+.seam-side span{font-size:11.5px;color:var(--muted);line-height:1.7}
+.seam-mid{font-size:11px;color:var(--brand);background:var(--brand-bg);border:1px solid var(--brand-line);border-radius:20px;padding:5px 12px;text-align:center;line-height:1.5;min-width:112px}
+.seam-note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.9;border-top:1px dashed var(--line);padding-top:12px}
+
+/* 时间线 */
+.tl{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tl-row{display:grid;grid-template-columns:185px 1fr;border-bottom:1px solid var(--line)}
+.tl-row:last-child{border-bottom:0}
+.tl-left{padding:18px 22px 18px 20px;border-right:1px solid var(--line)}
+.tl-left .ph{font-size:10px;letter-spacing:1.6px;color:var(--brand);font-weight:660;margin-bottom:5px}
+.tl-left h3{font-size:15px;margin-bottom:5px}
+.tl-left .wk{font-size:11.5px;color:var(--muted)}
+.tl-right{padding:18px 20px}
+.tl-right>p{font-size:12.5px;color:var(--ink2);margin:0}
+.chg{display:inline-block;font-size:10.5px;font-weight:640;color:var(--red);background:var(--red-bg);border-radius:5px;padding:2px 7px;margin-left:6px}
+.gate{margin-top:10px;font-size:12.5px;background:var(--green-bg);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:9px 13px;color:var(--ink2)}
+.gate b{color:var(--green)}
+
+footer{padding:32px 0 56px;color:var(--muted);font-size:11.5px}
+footer b{color:var(--ink2)}
+
+@media(max-width:900px){
+  .wrap{padding:0 22px}
+  .cover{padding:42px 0 36px}
+  h1{font-size:24px}h2{font-size:20px}
+  .cover-stats{grid-template-columns:1fr 1fr;gap:16px 0}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .seam-row{grid-template-columns:1fr;gap:8px}
+  .seam-mid{min-width:0}
+  .tl-row{grid-template-columns:1fr}
+  .tl-left{border-right:0;border-bottom:1px dashed var(--line)}
+  .decision .item{grid-template-columns:auto 1fr}
+  .decision .item .who{grid-column:2;padding-top:0}
+  .tbl th,.tbl td{padding:9px 11px;font-size:11.5px}
+  .find{padding-left:20px}
+  .find:before{display:none}
+}
+@media print{
+  .toc{display:none}
+  .cover{background:#141a30!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{padding:22px 0;break-inside:avoid}
+  .find,.tl,.card,.tbl{break-inside:avoid}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="eyebrow">芯华超 · Hermes Agent 方案评审 v1.0</div>
+    <h1>《企业级 Hermes Agent 完整执行方案》评审意见<br>及与新系统方案的接缝分析</h1>
+    <p class="lede">
+      这份评审要回答一个问题：<strong style="color:#fff">Hermes 方案能不能按它写的 8 周跑完，
+      并且和正在重建的新系统拼得起来</strong>。结论是——技术选型站得住，轮子是真的；
+      但它有 <strong style="color:#fff">两处顺序错误</strong>，而真正的风险不在"两个系统对不上"，
+      在于 <strong style="color:#fff">Agent 接入的是一个自己正在被重建的系统</strong>：
+      接口不先冻结，Hermes 侧会被反复打断。此外还有
+      <strong style="color:#fff">可以省掉一半工作量的过度设计</strong>。逐条如下。
+    </p>
+    <div class="cover-meta">
+      <span>版本 <b>v1.0</b></span>
+      <span>日期 <b>2026-10-12</b></span>
+      <span>评审对象 <b>Hermes 执行方案 v1.0（7 阶段 / 8 周）</b></span>
+      <span>关联 <b>新系统建设方案 v1.0</b></span>
+      <span>状态 <b>待评审</b></span>
+    </div>
+    <div class="cover-stats">
+      <div><strong>7</strong><small>依赖的第三方组件<br>已核实 4 个存在</small></div>
+      <div><strong>2</strong><small>顺序错误<br>成本控制 / 容器粒度</small></div>
+      <div><strong>3</strong><small>权限设计须改项<br>金蝶 / 飞书 / 数据范围</small></div>
+      <div><strong>1</strong><small>可用人力<br>IT 一人承担</small></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#verdict">结论摘要</a>
+    <a href="#verify">轮子核实</a>
+    <a href="#save">可省一半工作量</a>
+    <a href="#struct">三处结构性问题</a>
+    <a href="#authz">权限设计须改项</a>
+    <a href="#hidden">两个被漏掉的风险</a>
+    <a href="#seam">接缝清单</a>
+    <a href="#timeline">对齐后的时序</a>
+    <a href="#decisions">待拍板事项</a>
+  </div>
+</nav>
+
+<!-- ══════════════ 结论摘要 ══════════════ -->
+<section id="verdict">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">VERDICT</div>
+      <h2>结论摘要：三句话</h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <span class="pill ok">成立</span>
+        <h3 style="margin:10px 0 6px">技术路线成立</h3>
+        <p style="font-size:12.8px;color:var(--ink2);line-height:1.85">
+          Hermes Agent（Nous Research，MIT）、金蝶社区 MCP、飞书 MCP 都是真实可用的东西，
+          方案里的配置项与它们真实的环境变量能对上。"借轮子不造轮子"这条路走得通。
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill p0">必须改</span>
+        <h3 style="margin:10px 0 6px">有两处顺序错了</h3>
+        <p style="font-size:12.8px;color:var(--ink2);line-height:1.85">
+          成本控制排在第 6-7 周（方案自己说"第一周就配"）；
+          每员工一个独立容器（过度设计，Hermes 原生支持多 Profile）。
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill p1">未定义</span>
+        <h3 style="margin:10px 0 6px">接口契约是空的</h3>
+        <p style="font-size:12.8px;color:var(--ink2);line-height:1.85">
+          Agent 走哪套接口、审批在哪层批、审计谁是权威源，三件都没定。
+          而<b>这个系统本身正在重建</b>——契约不定，Agent 侧会被反复打断。
+        </p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:16px">
+      <b>最需要注意的一句话（已按澄清修正）：</b>自研系统与重建中的新系统是<b>同一套系统</b>，
+      所以不存在"两套系统对不上"的问题，我先前基于该前提的判断已撤回。
+      但问题换了个形态，而且更实际：<b>Agent 接入的是一个自己正在动重建的系统</b>。
+      接口契约不先冻结，Hermes 侧就会跟着反复改——这是本次评审最核心的一条，
+      也是唯一一条会导致返工的问题。
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 轮子核实 ══════════════ -->
+<section id="verify" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">VERIFICATION</div>
+      <h2>先说好消息：依赖的轮子是真的</h2>
+      <p>"借轮子"策略成立的前提是轮子真的存在、真的能跑、许可允许商用。逐项核过，结论如下（按公开资料核实，最终以实际版本为准）。</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <tr>
+          <th style="width:24%">组件</th>
+          <th style="width:14%">核实结论</th>
+          <th>要点与注意</th>
+        </tr>
+        <tr>
+          <td><b>Hermes Agent</b><br><small style="color:var(--muted)">方案：Agent 引擎</small></td>
+          <td><span class="pill ok">存在</span></td>
+          <td>Nous Research 出品，Python，MIT 许可，社区活跃度很高。v0.19（"Quicksilver"）引入 <b>Profiles 与网关路由</b>，这是本评审后文最关键的一条。无头服务器官方建议最低 <b>2 核 / 4GB</b>；官方列出的部署形态包含"<b>多 Profile 团队服务器</b>"与"<b>MCP server 模式</b>"。</td>
+        </tr>
+        <tr>
+          <td><b>kingdee-k3cloud-mcp</b><br><small style="color:var(--muted)">方案：金蝶接入</small></td>
+          <td><span class="pill ok">存在</span></td>
+          <td>Apache 2.0，<b>15 个工具</b>，支持 <code>MCP_MODE=readonly</code> 只读模式，支持 stdio / SSE / streamable-http 三种传输，入参有 Pydantic 运行时校验，启动即校验凭据。<b>方案里写的 5 个必填环境变量与官方文档完全一致</b>。同类的还有一个 <code>kingdee-mcp</code>（13 个工具），可作备选。</td>
+        </tr>
+        <tr>
+          <td><b>飞书 MCP</b><br><small style="color:var(--muted)">方案：lark-mcp-bridge</small></td>
+          <td><span class="pill p1">需换选型</span></td>
+          <td>没找到名为 <code>lark-mcp-bridge</code> 的同名项目；实际存在的是基于 <code>lark-cli</code> 的一批社区桥接（如 <code>lark-mcp-server</code>，MIT）以及<b>飞书官方</b>的 <code>@larksuiteoapi/lark-mcp</code>。官方另有<b>远程 MCP 服务</b>且明确标注本地调用模式"不推荐"。官方 MCP 还限制：不支持文件上传下载、不支持直接编辑云文档（只读/导入）。</td>
+        </tr>
+        <tr>
+          <td><b>hermes-acp / hermes-vault<br>multi-user-rbac / hermes-tenant</b></td>
+          <td><span class="pill p2">待逐个确认</span></td>
+          <td>名字各自像是独立项目，未能一次性核实到权威来源。评审前建议逐个确认：<b>仓库地址、最近提交时间、许可协议、是否有商用限制、出问题找谁</b>。见下文"单点风险"一节。</td>
+        </tr>
+        <tr>
+          <td><b>Langfuse（自托管）</b></td>
+          <td><span class="pill ok">存在</span></td>
+          <td>开源可自托管，支持 OTel。选型合理。</td>
+        </tr>
+      </table>
+    </div>
+    <div class="callout ok" style="margin-top:16px">
+      <b>一个额外的正面发现：</b>Hermes v0.19 已经原生提供 <code>approvals.smart_approvals</code> 与
+      <code>deny_rules</code>（按命令模式拦截，例如拦截 <code>kubectl delete.*prod</code> 这类），
+      飞书侧也原生支持 <code>FEISHU_ALLOWED_USERS</code> 用户白名单、卡片、群聊与交互回调。
+      也就是说<b>方案里原本要靠 ACP 插件实现的一部分能力，Hermes 自己就有</b>——
+      这既是好消息（少一个依赖），也是后面"审批到底在哪层做"必须重新划界的原因。
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 可省一半工作量 ══════════════ -->
+<section id="save">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">BIGGEST SAVING</div>
+      <h2>一个可以省掉一半工作量的发现：租户 ≠ 员工容器</h2>
+      <p>方案写"<b>每个租户拥有独立 Docker 容器</b>，挂载 <code>/data/hermes/users/{tenant_id}:/opt/data</code>"。这一条我认为是整份方案里代价最大、收益最小的一处设计。</p>
+    </div>
+
+    <div class="find no">
+      <h3>问题：把"公司内部多用户"当成了"多租户 SaaS"来做</h3>
+      <p>
+        方案的容器模型是<strong>每个租户一个容器</strong>。但你的场景是<b>一家公司、一批员工</b>，
+        不是"SaaS 平台服务多家客户"。如果按"每员工一个租户"实现，几十到几百个员工的代价是：
+        几十上百个容器、几十份镜像版本要同步升级、几十处密钥与配置要维护、
+        几十份记忆库要备份——这对一人运维是压垮级的负担。
+      </p>
+      <p>
+        而且 Hermes v0.19 已经原生解决了这个问题：<code>gateway.multiplex_profiles: true</code> +
+        <code>profile_routes</code>，<b>一个飞书机器人应用、一个 Gateway 进程</b>，就能把不同群 / 会话
+        路由到不同 Profile，每个 Profile 拥有独立的模型、技能、记忆与密钥。
+        官方部署形态里明确列有"<b>多 Profile 团队服务器</b>"一档。
+      </p>
+      <div class="fix">
+        <b>建议改成：</b>租户 = 公司（1 个）；Profile = 部门或角色（几个到十几个）；
+        员工 = 会话里的身份（几百个）。容器数从"N 人 × 1"降到 <b>1</b>，最多"每个敏感部门 1 个"。
+      </div>
+    </div>
+
+    <div class="find mid">
+      <h3>但代价要说清楚：逻辑隔离 ≠ 物理隔离</h3>
+      <p>
+        单进程多 Profile 的隔离是<b>逻辑隔离</b>——配置目录、记忆库、密钥、会话各自独立，但共用同一套进程与文件系统权限。
+        这不是"零成本切换"，而是把"几十个容器的运维复杂度"换成"接受逻辑隔离"。
+      </p>
+      <div class="fix">
+        <b>建议：</b>默认单主机多 Profile；只对<b>财务、HR、高管</b>这类敏感面单独拆容器。
+        这个取舍是有意识的决定，而不是默认照抄"每租户一容器"。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 三处结构性问题 ══════════════ -->
+<section id="struct" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">STRUCTURAL ISSUES</div>
+      <h2>三处结构性问题：顺序与边界</h2>
+      <p>这三条不改，8 周跑完也会在之后的某个时点返工。</p>
+    </div>
+
+    <div class="find no">
+      <h3>问题一：成本控制排在第 6-7 周，与方案自己的原则矛盾</h3>
+      <p>
+        方案在"你一个人要盯住的三件事"里明确写"<b>成本控制放在网关层……第一周就配置</b>"，
+        但时间线却把成本控制排在第 6-7 周。
+      </p>
+      <p>
+        这不是文档笔误级的问题。你已经反馈过<b>灵基环境不能添加自定义模型、AI 运行费用高</b>。
+        Agent 一旦在飞书群里上线，<b>每一句话都会触发模型调用</b>，
+        第 2 周到第 5 周正是"没有配额、没有模型路由、没有熔断"的裸奔期——
+        恰好也是最容易被同事拿去试各种花活的时期。
+      </p>
+      <div class="fix">
+        <b>建议：</b>把成本控制（模型路由 + 每日 Token 配额 + 部门月预算 + 死循环熔断）
+        <b>提到第 1 周</b>，与"能对话"同时上线。宁可第一周只能对话、不能调工具，也不能在没有配额的情况下开放。
+      </div>
+    </div>
+
+    <div class="find no">
+      <h3>问题二：Agent 接的是一个「正在被重建」的系统</h3>
+      <p>
+        方案第 4 阶段写：注册 <code>self_system</code>，工具白名单
+        <code>query_org / query_crm / query_performance / query_process</code>。
+        我先前的疑问是"这套 MCP 属于旧自研系统还是新系统"——<b>已澄清：两者是同一套系统</b>。
+        因此不存在"新系统替代旧自研系统导致断链"这个问题，这一条判断<b>撤回</b>，
+        原方案第 4 阶段的接入范围<b>不必收窄</b>。
+      </p>
+      <p>
+        但问题换了个形态，而且更实际：这个系统现在<b>正在重建</b>（跨第 0~4 期、数月），
+        而重建方就是你本人。重建过程中接口<b>一定会想改</b>——改字段名、改状态机、改工具粒度、改返回结构。
+        每一次改动，已经接上去的 Hermes 侧都要跟着改一次；
+        更麻烦的是<b>改接口的时候通常想不起来"Agent 还在用这个字段"</b>。
+      </p>
+      <p>
+        这里还有一条与新系统方案一致、且必须守住的纪律。新系统方案写：
+        "<b>AI 只能作为被授权的调用方，不设专用后门</b>"，Agent 走<b>和员工同一套 API、同一套权限</b>。
+        既然接口本来就是同一套，Hermes 侧就<b>不要</b>另建一套 AI 专用接口——那等于自己给自己开后门。
+      </p>
+      <div class="fix">
+        <b>建议：</b>在动手重建之前，先把现有 <code>self_system</code> 的对外接口
+        <b>固化成「能力面 v1.0 契约」</b>（能力标识、入参、出参、权限点、是否需审批），并定一条纪律：
+        <b>重建可以换实现，但 v1 的入参与返回结构向后兼容</b>——旧字段保留、新增只加不改、
+        废弃走两个版本的过渡期。Hermes 按 v1 接入，重建期间不用改一行。
+        <b>这件事成本极低，因为写契约的人和重建的人都是你；不做，代价是每次改接口都要回头修 Agent。</b>
+      </div>
+    </div>
+
+    <div class="find no">
+      <h3>问题三：两套审批 + 两套审计会撞车</h3>
+      <p>
+        Hermes 侧有 <code>approvals.smart_approvals</code> + <code>deny_rules</code>（原生），
+        ACP 插件也有 <code>ask / deny</code>；新系统侧有 <code>requiresApproval</code> + 流程引擎。
+        两个机制同时存在，员工会看到"这个操作到底在哪儿批"的混乱，而且两边都以为对方在管。
+      </p>
+      <p>
+        审计同理：ACP 记录"Agent 调了什么工具"，新系统的 <code>@OperLog</code> 记录
+        "业务数据发生了什么变化"。两套日志都可能不完整，且<b>没有任何字段能把它们串起来</b>——
+        出事时你会拿到两份都对不上账的真相。
+      </p>
+      <div class="fix">
+        <b>建议——分层，不要重叠：</b><br>
+        <b>审批：</b>Hermes / ACP 只管"Agent 允不允许发起这个工具调用"（技术风控层）；
+        <b>业务审批一律走新系统流程引擎</b>——审批需要业务上下文、需要走组织路由、需要给审计留痕。
+        ACP 侧对写操作统一配成"转交新系统审批"，而不是自己在 Hermes 里弹一个批。<br>
+        <b>审计：</b><b>业务合规审计以新系统为权威源</b>（它是数据发生地），
+        ACP 作为"Agent 行为审计"的补充；两侧<b>强制使用同一个 trace / request id</b>，保证能串成一条链。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 权限设计须改项 ══════════════ -->
+<section id="authz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">AUTHORIZATION</div>
+      <h2>权限设计上我建议改的三处</h2>
+      <p>这三条是我最想让你改的地方，因为它们直接决定"出事的时候能不能兜住"。</p>
+    </div>
+
+    <div class="find no">
+      <h3>一、金蝶侧永远不要给"删除"和"反审核"</h3>
+      <p>
+        社区包的 15 个工具里包含 <b>新建 / 提交 / 审核 / 反审核 / 删除</b>。
+        方案第 5 阶段把"金蝶写操作（新增、提交、审核、<b>删除</b>）"列为需审批项——
+        也就是说<b>审批一旦通过，Agent 就具备删掉 ERP 单据的能力</b>。
+      </p>
+      <p>
+        对一个 IT 一人的环境，一次误删 ERP 单据的恢复成本，远大于让 IT 手工代做的成本。
+        而且这里有个认知误区：<b>审批是流程控制，不是安全边界</b>。
+        审批会被人点"同意"，而排除是永远不会被点开的。
+      </p>
+      <div class="fix">
+        <b>建议：</b>金蝶 MCP 的 <code>tools.include</code> <b>只保留查询类</b>（<code>query_bill*</code>）。
+        需要写的时候，最多在 MCP 层开放"<b>新建 / 提交</b>"两类草稿动作；
+        <b>审核、反审核、删除永久排除在 MCP 层之外</b>——在能力清单上就看不到，而不是靠审批兜底。
+      </div>
+    </div>
+
+    <div class="find no">
+      <h3>二、飞书不要走"某个人登录、219 个 API 全通"的路子</h3>
+      <p>
+        方案推荐"lark-mcp-bridge，14 个域、219 个 API、<b>无需创建应用</b>"。
+        这里的隐患恰恰在"无需创建应用"上：它意味着走的是<b>某个自然人的个人身份授权</b>去调 API。
+        用在一家公司上会产生三个后果：
+      </p>
+      <p>
+        <b>权限收不住</b>——219 个 API 以那个人能看到的全部数据为准；
+        <b>审计对不上人</b>——日志里是那个人的身份，但实际操作是 AI；
+        <b>人走系统倒</b>——离职或换人要重新解绑授权。
+        另外飞书官方对本地调用模式本身就标注了"不推荐"，且说明非预设接口未做兼容性验证。
+      </p>
+      <div class="fix">
+        <b>建议：</b>用<b>飞书官方 MCP</b>（<code>@larksuiteoapi/lark-mcp</code>）+
+        <b>企业应用身份</b>（<code>tenant_access_token</code>）+ <code>-t</code> 白名单，
+        只开你真正需要的几个 API（发消息、发卡片、读群成员）。
+        Agent 以<b>机器人身份</b>统一行动。
+        "无需创建应用"这个卖点，在企业场景里其实是缺点。
+      </div>
+    </div>
+
+    <div class="find no">
+      <h3>三、owner / user / guest 三级，不等于新系统的数据范围五档</h3>
+      <p>
+        这是两套完全不同的模型，方案里没有说明它们的关系：
+        Hermes 的 RBAC 管的是"<b>能调哪些工具</b>"；
+        新系统的数据范围管的是"<b>能看到哪些部门的数据</b>"（全部 / 自定义 / 本部门 / 本部门及以下 / 仅本人）。
+        如果不指定从属关系，就会出现最尴尬的一种不一致：
+        <b>员工在飞书里问 Agent 能问出来的数据，在新系统 Web 台里却看不到</b>。
+      </p>
+      <div class="fix">
+        <b>建议：</b><b>新系统的角色与权限点作为唯一权威</b>。
+        员工在飞书问 Agent 时，Agent 用<b>该员工的身份</b>调新系统 API，权限与数据范围完全由新系统判定；
+        Hermes 侧的 owner/user/guest 只管"这个渠道能不能用 Agent、能不能调外部工具"，
+        <b>不参与任何业务数据授权</b>。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 被漏掉的风险 ══════════════ -->
+<section id="hidden" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">HIDDEN RISKS</div>
+      <h2>两个方案里没提、但一定会咬人的点</h2>
+    </div>
+
+    <div class="find mid">
+      <h3>一、自进化 = 行为漂移；记忆系统 = 敏感数据堆积</h3>
+      <p>
+        Hermes 的核心卖点是闭环学习与自动生成技能（内置技能上百个，社区还有技能市场）。
+        在企业审计场景下这是双刃剑：<b>Agent 自己学会的技能会改变它的行为，而你无法在事前审阅</b>。
+        安全资料里也明确指出，在受监管环境中"行为漂移需要被持续监控"。
+      </p>
+      <p>
+        更实际的一条是记忆：Hermes 的记忆系统会<b>把 Agent 处理过的内容全部存下来</b>。
+        当 Agent 接触客户信息、报价、员工绩效这类内容时，这些就都落在了记忆库里。
+        而你公司的绩效数据、客户名单显然属于敏感范围。
+      </p>
+      <div class="fix">
+        <b>建议三条：</b>
+        ① <b>限制或关闭自动技能生成</b>，只用你审过的技能；
+        ② <b>把记忆后端换成受控存储</b>（Hermes 支持替换默认存储层），不要留在服务端默认的本地文件里；
+        ③ <b>定一条硬规则</b>：Agent 不接触原始绩效评价、不接触薪酬，需要时只经新系统接口拿聚合结果。
+      </div>
+    </div>
+
+    <div class="find mid">
+      <h3>二、"一个入口"最后会不会变成三个入口？</h3>
+      <p>
+        方案第 7 阶段（长期策略）写："将 WorkBuddy 作为本地执行器，通过 MCP 与 Hermes 桥接——
+        Hermes 做企业统一入口和后台大脑，WorkBuddy 做员工桌面的执行手。"
+      </p>
+      <p>
+        但你的核心诉求是<b>全员只通过一个 AI 入口</b>。
+        如果员工最终既要开 WorkBuddy、又要在飞书里找 Hermes、又要登新系统 Web 台，
+        那"一个入口"就破了——而且是<b>在方案文档里被悄悄破掉的</b>，不是被谁故意破坏的。
+      </p>
+      <div class="fix">
+        <b>建议现在就定死，并写进两份方案：</b>
+        <b>飞书是员工唯一入口</b>（它天然在场、有审批卡片、有消息触达）；
+        Web 工作台是"重操作页面的落点"（点卡片跳进来）；
+        WorkBuddy 只服务 IT 自己和少数需要本地文件 / 终端的重活。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 接缝清单 ══════════════ -->
+<section id="seam">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">INTERFACE CONTRACT</div>
+      <h2>接缝清单：两份方案必须同时写入的六条</h2>
+      <p>下面六条是两份方案之间的"接口"。任何一条只在其中一份文件里出现，另一份就会按错误的假设设计。</p>
+    </div>
+
+    <div class="seam">
+      <div class="seam-row">
+        <div class="seam-side">
+          <small>新系统侧</small>
+          <b>能力面 v1.0 契约</b>
+          <span>业务 API 与员工同一套、同一套权限；每个能力登记权限点与是否需审批</span>
+        </div>
+        <div class="seam-mid">能力清单<br>版本化冻结</div>
+        <div class="seam-side">
+          <small>Hermes 侧</small>
+          <b>MCP 工具白名单</b>
+          <span>按能力面契约登记，不做独立接口；只读优先，写操作逐项评审</span>
+        </div>
+      </div>
+      <div class="seam-row">
+        <div class="seam-side">
+          <small>新系统侧</small>
+          <b>流程引擎</b>
+          <span>业务审批的唯一发生地，走组织路由与审批链</span>
+        </div>
+        <div class="seam-mid">业务审批<br>走这一层</div>
+        <div class="seam-side">
+          <small>Hermes 侧</small>
+          <b>ACP / smart_approvals</b>
+          <span>只管"Agent 能不能发起这次工具调用"；写操作统一转交新系统审批</span>
+        </div>
+      </div>
+      <div class="seam-row">
+        <div class="seam-side">
+          <small>新系统侧</small>
+          <b>审计日志（权威源）</b>
+          <span>记录业务数据变化，含 oper_source=AGENT 与 on_behalf_of</span>
+        </div>
+        <div class="seam-mid">同一 trace id<br>双向可查</div>
+        <div class="seam-side">
+          <small>Hermes 侧</small>
+          <b>ACP 行为审计</b>
+          <span>记录 Agent 的工具调用链；每条记录携带同一个 trace id</span>
+        </div>
+      </div>
+      <div class="seam-row">
+        <div class="seam-side">
+          <small>新系统侧</small>
+          <b>服务账号</b>
+          <span>独立身份、权限最小化、可一条命令吊销、审计可区分</span>
+        </div>
+        <div class="seam-mid">同一身份<br>贯穿两侧</div>
+        <div class="seam-side">
+          <small>Hermes 侧</small>
+          <b>MCP 凭据</b>
+          <span>使用该服务账号凭据，不得复用管理员或任何员工账号</span>
+        </div>
+      </div>
+      <div class="seam-row">
+        <div class="seam-side">
+          <small>新系统侧</small>
+          <b>组织与人员</b>
+          <span>权限锚点、数据范围判定依据（源头待核实，见决策第 2 条）</span>
+        </div>
+        <div class="seam-mid">单向同步<br>不双向</div>
+        <div class="seam-side">
+          <small>Hermes 侧</small>
+          <b>渠道与 Profile 划分</b>
+          <span>部门 = Profile 的粒度依据；员工身份来自新系统，不在 Hermes 侧另建</span>
+        </div>
+      </div>
+      <div class="seam-row">
+        <div class="seam-side">
+          <small>新系统侧</small>
+          <b>金额与账务</b>
+          <span>一律以金蝶为准，新系统只做台账与看板，不重复记账</span>
+        </div>
+        <div class="seam-mid">金蝶只读<br>写操作除外</div>
+        <div class="seam-side">
+          <small>Hermes 侧</small>
+          <b>金蝶 MCP 白名单</b>
+          <span>只保留查询类工具；审核 / 反审核 / 删除永久排除</span>
+        </div>
+      </div>
+      <div class="seam-note">
+        建议把这张表作为附件，<b>同时附在新系统方案与 Hermes 方案之后</b>，两份文件引用同一份。
+        任何一侧要改接缝，必须同时改两张表——这是"两份文档不会各自漂移"的唯一保障。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 对齐后的时序 ══════════════ -->
+<section id="timeline" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">ALIGNED TIMELINE</div>
+      <h2>对齐后的时序：Hermes 前 8 周只能到哪儿</h2>
+      <p>原方案 8 周跑完 7 阶段。但对齐之后必须承认一个现实：<b>新系统的业务模块要几个月后才有</b>。所以 Hermes 前 8 周的可达边界是"飞书 + 金蝶只读 + 新系统地基能力"，不是"飞书能查 CRM"。</p>
+    </div>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-left">
+          <div class="ph">第 1 阶段</div>
+          <h3>基础设施 + 成本控制</h3>
+          <div class="wk">第 1-2 周<span class="chg">成本控制提前</span></div>
+        </div>
+        <div class="tl-right">
+          <p>部署 Hermes（单主机多 Profile 形态，不按员工数铺容器），跑通对话；
+          <b>同一周就把每日 Token 配额、部门预算、模型路由与死循环熔断配上</b>。</p>
+          <div class="gate"><b>关卡：</b>能对话，且任一用户超配额会被拦住；能按部门查看消耗。</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-left">
+          <div class="ph">第 2 阶段</div>
+          <h3>Profile 与权限</h3>
+          <div class="wk">第 2-3 周</div>
+        </div>
+        <div class="tl-right">
+          <p>Profile 按部门划分，配置网关路由；MCP 白名单落地（金蝶只读、飞书白名单收窄）。
+          这一阶段不做容器隔离，只做逻辑隔离。</p>
+          <div class="gate"><b>关卡：</b>不同部门看到不同能力面；未授权用户调不到任何 MCP 工具。</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-left">
+          <div class="ph">第 3 阶段</div>
+          <h3>飞书接入</h3>
+          <div class="wk">第 3 周<span class="chg">换官方 MCP</span></div>
+        </div>
+        <div class="tl-right">
+          <p>用飞书官方 MCP + 企业应用身份接入，只开必要 API；待办卡片先行（不含金额审批）。</p>
+          <div class="gate"><b>关卡：</b>员工在飞书能与 Agent 对话并收到卡片；日志里能看到 AI 身份与代谁操作。</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-left">
+          <div class="ph">第 4 阶段</div>
+          <h3>接自有系统能力面</h3>
+          <div class="wk">第 4-5 周<span class="chg">契约冻结</span></div>
+        </div>
+        <div class="tl-right">
+          <p>接自有系统<b>当前真实可用</b>的能力（按 v1 契约登记的查询类工具）+ 金蝶只读。
+          原方案这一阶段的范围<b>不必收窄</b>——前提是<b>契约先冻结</b>。
+          重建期间每上线一个模块，就按契约登记一批能力。</p>
+          <div class="gate"><b>关卡：</b>Agent 能查组织、能查金蝶库存；v1 契约有版本号并写进重建纪律；重建换实现不影响 Agent 侧。</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-left">
+          <div class="ph">第 5 阶段</div>
+          <h3>审计与治理</h3>
+          <div class="wk">第 5-6 周</div>
+        </div>
+        <div class="tl-right">
+          <p>ACP 审计与凭证保险库；打通与新系统审计的 trace id；日志留存与归档策略落地。</p>
+          <div class="gate"><b>关卡：</b>一次 Agent 操作能在两侧审计里用同一个 id 查到；敏感操作 100% 有记录。</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-left">
+          <div class="ph">第 6-7 阶段</div>
+          <h3>可观测性与桌面端</h3>
+          <div class="wk">第 6-8 周</div>
+        </div>
+        <div class="tl-right">
+          <p>OTel + Langfuse 链路追踪；桌面端按需启动（<b>不急于做</b>——员工入口定在飞书）。
+          成本控制的精细化打磨放在这一阶段，但基础配额第 1 周就已经在了。</p>
+          <div class="gate"><b>关卡：</b>能追踪每次 Agent 执行的完整链路；成本按部门可归集。</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout warn" style="margin-top:16px">
+      <b>修正说明（按澄清）：</b>我先前建议"Hermes 先别接自研系统的 CRM / 绩效接口"，
+      前提是"那套系统会被新系统替代掉"。<b>该前提已澄清不成立——两者是同一套系统。</b>
+      因此这条建议<b>撤回</b>：只要接口先冻结成 v1 契约，Hermes 完全可以按原方案第 4 阶段
+      接入现有能力，不必等到地基做完。<b>唯一的前置条件是契约，不是时序。</b>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 待拍板 ══════════════ -->
+<section id="decisions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">DECISIONS</div>
+      <h2>待拍板事项（建议与新系统方案那六条一起过）</h2>
+      <p>下面每一条都会影响架构或排期，且都在"事后改代价最大"的位置上。</p>
+    </div>
+    <div class="decision">
+      <div class="item">
+        <div>
+          <h4>租户粒度定为「公司 1 个租户 · 部门若干 Profile」</h4>
+          <p>放弃"每员工一个 Docker 容器"；单主机多 Profile，仅敏感部门单独拆容器。</p>
+        </div>
+        <div class="who">技术决策</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>成本控制提前到第 1 周，与对话能力同时上线</h4>
+          <p>配额、模型路由、熔断三项缺一不可；否则第 2-5 周是无节制消耗期。</p>
+        </div>
+        <div class="who">技术决策</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>动手重建前，先把自有系统的对外接口冻结为「能力面 v1.0 契约」</h4>
+          <p>重建可换实现，但入参与返回结构向后兼容；Hermes 按 v1 接入，不设 AI 专用接口。</p>
+        </div>
+        <div class="who">技术决策</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>金蝶 MCP 永久排除审核 / 反审核 / 删除</h4>
+          <p>只保留查询类；如需写入，最多开放新建与提交两类草稿动作。</p>
+        </div>
+        <div class="who">需财务确认</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>飞书改用官方 MCP + 企业应用身份</h4>
+          <p>以机器人身份统一行动，按需要收窄 API 白名单；不走个人身份全量授权。</p>
+        </div>
+        <div class="who">技术决策</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>业务审批以新系统流程引擎为唯一发生地</h4>
+          <p>ACP 只做技术风控；两侧审计强制共用 trace id，新系统为合规权威源。</p>
+        </div>
+        <div class="who">技术决策</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>员工唯一入口定为飞书</h4>
+          <p>Web 台作为重操作落点；WorkBuddy 只服务 IT 与本地重活。写进两份方案。</p>
+        </div>
+        <div class="who">需业务负责人确认</div>
+      </div>
+      <div class="item">
+        <div>
+          <h4>逐个确认 4 个未核实的第三方组件</h4>
+          <p>hermes-acp / hermes-vault / multi-user-rbac / hermes-tenant：仓库、维护状态、许可、商用限制、支持渠道。</p>
+        </div>
+        <div class="who">技术决策</div>
+      </div>
+    </div>
+    <div class="callout danger" style="margin-top:18px">
+      <b>关于"7 个第三方组件"的单点风险：</b>方案的原则是"借轮子，不造轮子"，这个方向我赞成。
+      但一个人同时依赖 7 个社区组件，意味着这 7 个组件的升级、兼容、失效都需要你处理。
+      建议做一次取舍：<b>能由 Hermes 原生能力替代的就不引入插件</b>
+      （例如审批已原生支持），把依赖面压到 3-4 个真正不可替代的。
+      每少一个依赖，你就少一个半夜爬起来看 issue 的理由。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>芯华超 Hermes Agent 方案评审 v1.0</b> ｜ 2026-10-12 ｜ 编制：IT ｜ 状态：待评审</p>
+    <p style="margin-top:6px">本评审中的第三方组件信息来自公开资料核实，实际能力、版本、许可与商用限制均以官方最新文档为准。凡是涉及授权范围与权限边界的结论，须在实际环境中验证后落定。</p>
+  </div>
+</footer>
+
+</body>
+</html>

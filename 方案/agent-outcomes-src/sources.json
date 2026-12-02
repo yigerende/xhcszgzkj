@@ -1,0 +1,292 @@
+[
+  {
+    "no": 1,
+    "path": "CEO经营驾驶舱-调研与配置说明.md",
+    "sha256": "9b20e285952453a5181ccd765ca3a7c51e31a4b35002b97fb9086318dfa14258"
+  },
+  {
+    "no": 2,
+    "path": "CRM功能规划与市场参考.md",
+    "sha256": "906a4c44f0804a0705dd6d65acd9044b3e240e744de55e50e455f7e322545f38"
+  },
+  {
+    "no": 3,
+    "path": "hermes-agent-review.html",
+    "sha256": "d16a98f97a99d7807cbdd5e4a5b85201058fcc542232b19d0ecfc030a7ebd020"
+  },
+  {
+    "no": 4,
+    "path": "index.html",
+    "sha256": "1bc25d995535bcb68f08d52ea0fed448794e5b0ffbce5280f180defb1e200a3c"
+  },
+  {
+    "no": 5,
+    "path": "new-system-blueprint.html",
+    "sha256": "3dd42195ef0cf5f856fc6cc045bf19632ff85140fe2ca6727a5c78ec0bd9c3f9"
+  },
+  {
+    "no": 6,
+    "path": "new-system-plan.html",
+    "sha256": "323edaebe3dbe804868242d081f349a2f702a290e7a4e15f3c5ff1b592b6dd22"
+  },
+  {
+    "no": 7,
+    "path": "pelican-bicycle.html",
+    "sha256": "00bcd701d9432da38d552b931c3145d942a3d102af6b97bde4e9d03e24b1064a"
+  },
+  {
+    "no": 8,
+    "path": "qa\\crm\\验证说明.md",
+    "sha256": "76a1a744333b386bbdd7a7e0bdd2233ed89c96962523143992e5b20bb5aade6d"
+  },
+  {
+    "no": 9,
+    "path": "qa\\validation.md",
+    "sha256": "392c1d74f1d5bb79d7821db11e4667535eea9df83f7478b3bd7d3a090645a5e5"
+  },
+  {
+    "no": 10,
+    "path": "README.md",
+    "sha256": "2e84de26fac61cbe08441da5600327c766d891baa733974be02d378fbd430013"
+  },
+  {
+    "no": 11,
+    "path": "src\\page.html",
+    "sha256": "8d1759f730d7edacaeb2b550acd0066bf497a3636dbb9d0c5bf7dfded80ccdc4"
+  },
+  {
+    "no": 12,
+    "path": "业务单据与审批增强-交付说明.html",
+    "sha256": "2e2f21bb15bc95f2ce61f67ca2204ca16d23ef5c2bf873580ba82ed4337b4500"
+  },
+  {
+    "no": 13,
+    "path": "产品原型源码\\page.html",
+    "sha256": "f6b976607bf9b6017f41f90541d308641fd81b76c653d9aa82c34b0e9023f883"
+  },
+  {
+    "no": 14,
+    "path": "产品原型源码\\README.md",
+    "sha256": "e47fbe2445e296bd074e3036cc93bfa141653df03528ebb34766706c82481c06"
+  },
+  {
+    "no": 15,
+    "path": "人事与工资连续核算-使用与验收说明.md",
+    "sha256": "7c0f8d50c68bf5c16fade7b91dc5c2788a13d80894ed51624b73c612a3c8e000"
+  },
+  {
+    "no": 16,
+    "path": "人事与财务管理-后台配置与使用说明.md",
+    "sha256": "66239e9a6c77b284ec25fe5e23448d774da1d2b4fbc6db70c1a1667b2297e5f0"
+  },
+  {
+    "no": 17,
+    "path": "人事绩效管理-配置与使用说明.md",
+    "sha256": "992e842c970244a827eee929c324a075dd7e3f40dbdeb43e8ff23887b1d258e8"
+  },
+  {
+    "no": 18,
+    "path": "企业品牌图标与菜单排序使用说明.md",
+    "sha256": "02051fbaea8a057f8a69c899fd515c563f30606d7e34fec9627a80f3abdd58f7"
+  },
+  {
+    "no": 19,
+    "path": "企业级前端选型与设计规范.html",
+    "sha256": "51bb8c2e7d917712459b3a9185c94b0ff42d8e71ee7641c8277ec0619b3e7688"
+  },
+  {
+    "no": 20,
+    "path": "全系统演示数据使用说明-2026-10-30.md",
+    "sha256": "a948682e73af63d79287e5983e9a4faad31cc63c4f6476b337c5822a53328c0f"
+  },
+  {
+    "no": 21,
+    "path": "全部门户优化与CEO驾驶舱配置说明.md",
+    "sha256": "b9efc81d509e07d860bd7915e46db3a26a91615292c2b9528bee7fe5bff74e84"
+  },
+  {
+    "no": 22,
+    "path": "员工门户改版与2026-10-30演示指南.md",
+    "sha256": "c39d50bd0f87260be3bf062a1581351e1d14341ef4cebe7897c3f232375e8709"
+  },
+  {
+    "no": 23,
+    "path": "在线文档与集成中心-交付说明.html",
+    "sha256": "0e591136388d40424b4726f05aa9cc0b4d4b4833841cf0d6a608f1880c5f8e7d"
+  },
+  {
+    "no": 24,
+    "path": "建模台账-统计卡片扫码与统一字段权限使用说明.md",
+    "sha256": "ee43489a6be361005d188cb638d55f2704355a91aaa85957b2f40709a1d4a046"
+  },
+  {
+    "no": 25,
+    "path": "引擎增强落地与使用说明.html",
+    "sha256": "eac3509f37ceb20ac4464f96cbfad5eeb58191646eb22c994ecec62dc6d0a821"
+  },
+  {
+    "no": 26,
+    "path": "手机端办事与后台移动预览使用说明.md",
+    "sha256": "151ffb3e49188081df994d41ff4a0db91b11851e18b4995160c62c50eceff885"
+  },
+  {
+    "no": 27,
+    "path": "文档中心-市场参考与实施说明.md",
+    "sha256": "2593bf77641bb8d4b9b9eeae4cdbed85eeb55f226572a684e13ae0caa2aed201"
+  },
+  {
+    "no": 28,
+    "path": "新系统建设方案-最终版.html",
+    "sha256": "7a48ce1c558854a76fe2a6a2aafc816d0666b86382317eeee58ff5229a189f23"
+  },
+  {
+    "no": 29,
+    "path": "新系统建设落地方案-架构与技术选型版.html",
+    "sha256": "d8cda1027226485116f15fd1365b49f2bdc6d4a10cbd35a35df6f4e2043880ab"
+  },
+  {
+    "no": 30,
+    "path": "流程与建模引擎-泛微对照与增强设计.html",
+    "sha256": "5ea4950ba01c3f4db60fc100b97338eefbc189b9fb00c20d55b5306978c6a816"
+  },
+  {
+    "no": 31,
+    "path": "流程与建模引擎-泛微对照与增强设计.md",
+    "sha256": "3c6ec15028e03b8c5a6c377856a23aa4975745625d3b678dd825bebaef221a50"
+  },
+  {
+    "no": 32,
+    "path": "流程监控与干预-泛微参考及落地.md",
+    "sha256": "5949c122095b9862ffcfd2c4d42666d08f987145cdda9167a95122bde316c9f0"
+  },
+  {
+    "no": 33,
+    "path": "研发管理-后台配置与使用说明.md",
+    "sha256": "7fce868f545beb23d74cdd070653eb21c61fe94730e999b027fb7ef7cf955de1"
+  },
+  {
+    "no": 34,
+    "path": "研发项目管理-配置搭建与原型说明.md",
+    "sha256": "cec46bfb3add83f8ff19b0e8530a4bddce68a6f0525c84672a34d08e62a0eeb0"
+  },
+  {
+    "no": 35,
+    "path": "芯华超-CRM-员工工作台预览.html",
+    "sha256": "0f3888246264b3e2a8bb76e1e8640a8734010b26d259f0d3b470ed3d8649a84d"
+  },
+  {
+    "no": 36,
+    "path": "芯华超-CRM-管理后台预览.html",
+    "sha256": "8f2adf7801a04bdc7683412cfb98f97ee50542d63cbf881f4456f3f59043c759"
+  },
+  {
+    "no": 37,
+    "path": "芯华超-Redis基础设施接入说明.html",
+    "sha256": "12d2d72f8ed2c91f166fb30cdb26c003973a20428d2dae31812471cc197824e4"
+  },
+  {
+    "no": 38,
+    "path": "芯华超-企业业务Agent与专家体系建设方案.html",
+    "sha256": "11430bcd23d470b6f5cb5ecf643fff49360ef9ecde067c033f1e94b6e01be164"
+  },
+  {
+    "no": 39,
+    "path": "芯华超-企业协同平台-产品原型.html",
+    "sha256": "2e3616c27917f2cd9d69bf9413fd80888fbdb83813f29847db3e8fbc49967ad8"
+  },
+  {
+    "no": 40,
+    "path": "芯华超-企业协同平台-后台管理.html",
+    "sha256": "2f79bc6aeb520dff515b3ccf7e2d6d876fb9acf702dfd306c3bab06c50cb9fda"
+  },
+  {
+    "no": 41,
+    "path": "芯华超-审计中心一期落地说明.html",
+    "sha256": "1cbbd900ee1e9053ea587150461d2aea76ebdfbaa17a5ad6f62725978e7de0ff"
+  },
+  {
+    "no": 42,
+    "path": "芯华超-审计中心设计方案.html",
+    "sha256": "1b6c78e0d7ca76ae02950c96d04ecfe4eb7b329e45566f148c67ba443819a082"
+  },
+  {
+    "no": 43,
+    "path": "芯华超-流程与建模引擎-样式原型.html",
+    "sha256": "311800be65594440ba1269fc0e7212e5711ef7d7b64af3b44553e5ea7671fb03"
+  },
+  {
+    "no": 44,
+    "path": "芯华超-研发项目管理-员工工作台预览.html",
+    "sha256": "1b11bca150ba7459e2e45239b8b49caa8b6a89abf32603debeb83bb64b21621c"
+  },
+  {
+    "no": 45,
+    "path": "芯华超-研发项目管理-流程与建模配置预览.html",
+    "sha256": "b90ab07bfc08d1a1a356418195f7ac01693a582979790f1b5c73de5e5bc46e7d"
+  },
+  {
+    "no": 46,
+    "path": "芯华超-组织人员岗位角色管理落地说明.html",
+    "sha256": "eaa69e6c4edcc6b8e9860d8953801b5b18e3497b99879e7beebad1f06c1f1995"
+  },
+  {
+    "no": 47,
+    "path": "芯华超-组织权限与菜单授权落地说明.html",
+    "sha256": "d605375e28160288a3c7a4c4e3d12730437d9a7af6c07ee676b668f56b1d4b80"
+  },
+  {
+    "no": 48,
+    "path": "芯华超-飞书集成与移动端方案.html",
+    "sha256": "1c56b57f948afccaa556155f719be5da3ffc4723dea5da96be9fcd22332e8c5f"
+  },
+  {
+    "no": 49,
+    "path": "芯华超Agent-云端与员工电脑完整建设方案.html",
+    "sha256": "a8a37004ee64f3b4271ef90d28560072aeb9ff0ba3ac123d0223d80dead3fac7"
+  },
+  {
+    "no": 50,
+    "path": "芯华超助手-前端使用与运行说明.md",
+    "sha256": "dd772c2bc8efeff17a92e11fb1ad4f738a6e055a1101b5c50ae5bd61af5ade2d"
+  },
+  {
+    "no": 51,
+    "path": "芯华超助手-独立客户端与双执行架构设计.md",
+    "sha256": "3ae37296bc712b6486b33bee6ce5354358298ee107eca025242c7588484ebacd"
+  },
+  {
+    "no": 52,
+    "path": "芯华超助手-独立工作台预览.html",
+    "sha256": "7e60c0435917fe3f99eb4949ceb9ec06d6261db672c99142368f9882c89f8260"
+  },
+  {
+    "no": 53,
+    "path": "营销协同-工作台送样与销售目标使用说明.md",
+    "sha256": "81c63546315b79f0b24e754d8cb1e74f4ea6a7196fd3c3ad3e816ccc4366df3b"
+  },
+  {
+    "no": 54,
+    "path": "采购仓库-审批执行与预警配置使用说明.md",
+    "sha256": "78f94bd66d0828e489f3e851d04b8e0358b9abb1beafd1f08cccdf41fb355182"
+  },
+  {
+    "no": 55,
+    "path": "门户业务同源与财务人事演示联调说明.md",
+    "sha256": "b53ef95dfacc4ad9428df0c81b5f91bc33a90ebab86d41ed89fab9bd138ca63b"
+  },
+  {
+    "no": 56,
+    "path": "门户内容排版优化与配置指南.md",
+    "sha256": "025798384a21244967aad854ec89f55c2a45f1259dcc8bbeb18f698948da6c17"
+  },
+  {
+    "no": 57,
+    "path": "门户配置-泛微参考与本系统实现.md",
+    "sha256": "4dfb745d8110b43e1d2ef87470bcef44086c871fe8efda4e443447b182cafe69"
+  },
+  {
+    "no": 58,
+    "path": "项目总约束手册.md",
+    "sha256": "9184bed5cc2a56203b192b98839aa99b6caf1a329e9d1a652ad28081a7588fc8"
+  }
+]

@@ -1,0 +1,472 @@
+{
+  "gap": 16,
+  "name": "采购库存管理 · 移动工作台",
+  "pages": [
+    {
+      "id": "main",
+      "title": "工作台",
+      "scopeEnabled": false
+    }
+  ],
+  "theme": "blue",
+  "banner": {
+    "note": "",
+    "title": "采购工作台",
+    "motion": true,
+    "density": "slim",
+    "eyebrow": "",
+    "visible": true,
+    "subtitle": "",
+    "textColor": "#ffffff",
+    "decoration": "circuit",
+    "showGreeting": false,
+    "backgroundEnd": "#3a77d1",
+    "backgroundStart": "#193d79"
+  },
+  "columns": 12,
+  "padding": 0,
+  "widgets": [
+    {
+      "id": "module_summary",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "kpi",
+      "query": "",
+      "title": "业务概览",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "analysis": {
+        "chart": "line",
+        "accent": "#367bf5",
+        "metrics": [
+          {
+            "id": "count_my_delivery",
+            "unit": "条",
+            "label": "交期与催交",
+            "domain": "procurement",
+            "target": null,
+            "filters": [],
+            "warning": null,
+            "currency": "CNY",
+            "sourceId": "sc_delivery",
+            "statuses": [],
+            "timeMode": "snapshot",
+            "dateField": "@created",
+            "direction": "higher",
+            "precision": 0,
+            "scopeMode": "currentUser",
+            "scopeNote": "",
+            "sourceType": "model",
+            "valueField": "",
+            "aggregation": "count",
+            "description": "授权范围内当前记录数量",
+            "formulaNote": "",
+            "secondField": "",
+            "snapshotMode": "all",
+            "versionScope": "compatible",
+            "schemaVersion": 2,
+            "scopePersonField": "owner",
+            "snapshotGroupField": "",
+            "scopeDepartmentField": ""
+          },
+          {
+            "id": "count_my_shortage",
+            "unit": "条",
+            "label": "缺料处理",
+            "domain": "procurement",
+            "target": null,
+            "filters": [],
+            "warning": null,
+            "currency": "CNY",
+            "sourceId": "sc_shortage",
+            "statuses": [],
+            "timeMode": "snapshot",
+            "dateField": "@created",
+            "direction": "higher",
+            "precision": 0,
+            "scopeMode": "currentUser",
+            "scopeNote": "",
+            "sourceType": "model",
+            "valueField": "",
+            "aggregation": "count",
+            "description": "授权范围内当前记录数量",
+            "formulaNote": "",
+            "secondField": "",
+            "snapshotMode": "all",
+            "versionScope": "compatible",
+            "schemaVersion": 2,
+            "scopePersonField": "owner",
+            "snapshotGroupField": "",
+            "scopeDepartmentField": ""
+          }
+        ],
+        "dimension": "@status",
+        "kpiLayout": "overview",
+        "stageOrder": []
+      },
+      "audience": [],
+      "sourceId": "",
+      "showHeader": false,
+      "mobileOrder": 0,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "daily_tasks",
+      "mode": "tasks",
+      "span": 12,
+      "tone": "card",
+      "type": "work",
+      "query": "",
+      "title": "待我处理",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "135d29c2-f917-473c-a189-73234fbe1a54",
+      "appearance": {
+        "icon": "flow",
+        "accent": "#3567bd",
+        "caption": "当前需要我办理的审批事项",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "showHeader": true,
+      "mobileOrder": 1,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "daily_shortcuts",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "apps",
+      "query": "",
+      "title": "常用办理",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [
+        "menu:custom:ae059ce63f5a42a593dd0cf905cc8d14",
+        "menu:custom:b820babca06e440e9e1be919850c566f",
+        "menu:custom:fb146515770a4647bba0fe6585c488c1",
+        "menu:custom:73e64e5b1fec4819a2599f50c0e88642",
+        "menu:custom:325354017f3849c49f690935cdaa712b",
+        "menu:custom:9de46ee73a9e4ae08444bdd5014629a1",
+        "menu:custom:3c4b6de7c5ce44af851665e18ee3a146",
+        "menu:custom:3cf747cee66140739f75b6c5380c49a7"
+      ],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "icon": "grid",
+        "accent": "#3567bd",
+        "caption": "入口随当前岗位和菜单授权展示",
+        "density": "compact",
+        "emphasis": "standard",
+        "menuIcons": {
+          "menu:custom:325354017f3849c49f690935cdaa712b": "boxes",
+          "menu:custom:3c4b6de7c5ce44af851665e18ee3a146": "clipboardCheck",
+          "menu:custom:3cf747cee66140739f75b6c5380c49a7": "clock",
+          "menu:custom:73e64e5b1fec4819a2599f50c0e88642": "package",
+          "menu:custom:9de46ee73a9e4ae08444bdd5014629a1": "warehouse",
+          "menu:custom:ae059ce63f5a42a593dd0cf905cc8d14": "cart",
+          "menu:custom:b820babca06e440e9e1be919850c566f": "contract",
+          "menu:custom:fb146515770a4647bba0fe6585c488c1": "truck"
+        },
+        "appsLayout": "panel",
+        "appsColumns": 4,
+        "shortcutOrder": "selected",
+        "mobileMenuLimit": 8,
+        "mobileMenuLabels": {
+          "menu:custom:ae059ce63f5a42a593dd0cf905cc8d14": "采购申请",
+          "menu:custom:b820babca06e440e9e1be919850c566f": "采购订单",
+          "menu:custom:fb146515770a4647bba0fe6585c488c1": "交期催交",
+          "menu:custom:73e64e5b1fec4819a2599f50c0e88642": "入库执行",
+          "menu:custom:325354017f3849c49f690935cdaa712b": "出库执行",
+          "menu:custom:9de46ee73a9e4ae08444bdd5014629a1": "库存明细",
+          "menu:custom:3c4b6de7c5ce44af851665e18ee3a146": "库存盘点",
+          "menu:custom:3cf747cee66140739f75b6c5380c49a7": "呆滞分析"
+        }
+      },
+      "showHeader": true,
+      "mobileOrder": 2,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "my_delivery",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "我的交期与催交",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "sc_delivery",
+      "appearance": {
+        "icon": "clipboardCheck",
+        "accent": "#3567bd",
+        "caption": "",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "recordView": "mine",
+      "showHeader": true,
+      "mobileOrder": 3,
+      "mobileVisible": true,
+      "recordDisplay": {
+        "fields": [
+          "order",
+          "material"
+        ],
+        "dueField": "promised_date",
+        "dataScope": "SELF",
+        "overdueOnly": false,
+        "personField": "owner",
+        "statusField": "status",
+        "closedValues": [
+          "已到货",
+          "已关闭"
+        ],
+        "completedField": "actual_date"
+      },
+      "desktopVisible": true
+    },
+    {
+      "id": "my_shortage",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "我的缺料处理",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "sc_shortage",
+      "appearance": {
+        "icon": "clipboardCheck",
+        "accent": "#3567bd",
+        "caption": "",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "recordView": "mine",
+      "showHeader": true,
+      "mobileOrder": 4,
+      "mobileVisible": true,
+      "recordDisplay": {
+        "fields": [
+          "material",
+          "shortage_qty"
+        ],
+        "dueField": "required_date",
+        "dataScope": "SELF",
+        "overdueOnly": false,
+        "personField": "owner",
+        "statusField": "status",
+        "closedValues": [
+          "已消缺"
+        ],
+        "completedField": ""
+      },
+      "desktopVisible": true
+    },
+    {
+      "id": "my_receipts",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "我的入库执行",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "sc_receipt",
+      "appearance": {
+        "icon": "clipboardCheck",
+        "accent": "#3567bd",
+        "caption": "",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "recordView": "mine",
+      "showHeader": true,
+      "mobileOrder": 5,
+      "mobileVisible": true,
+      "recordDisplay": {
+        "fields": [
+          "owner"
+        ],
+        "dueField": "",
+        "dataScope": "SELF",
+        "overdueOnly": false,
+        "personField": "owner",
+        "statusField": "status",
+        "closedValues": [],
+        "completedField": ""
+      },
+      "desktopVisible": true
+    },
+    {
+      "id": "my_issues",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "我的出库执行",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "sc_issue",
+      "appearance": {
+        "icon": "clipboardCheck",
+        "accent": "#3567bd",
+        "caption": "",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "recordView": "mine",
+      "showHeader": true,
+      "mobileOrder": 6,
+      "mobileVisible": true,
+      "recordDisplay": {
+        "fields": [
+          "owner",
+          "recipient"
+        ],
+        "dueField": "",
+        "dataScope": "SELF",
+        "overdueOnly": false,
+        "personField": "owner",
+        "statusField": "status",
+        "closedValues": [],
+        "completedField": ""
+      },
+      "desktopVisible": true
+    }
+  ],
+  "audience": [
+    {
+      "id": "ADMIN",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "SC_BUYER",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "SC_PLANNER",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "SC_MANAGER",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "dc8dc0ae-c28e-47d4-95c4-d27620912e19",
+      "type": "POSITION",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "8fe0c490-7072-4fac-ac5e-880f24ac9fb5",
+      "type": "DEPARTMENT",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": true
+    },
+    {
+      "id": "SC_STOREKEEPER",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "4695df5b-6344-4ec4-ace2-b1e05317190a",
+      "type": "POSITION",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "SC_QUALITY",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "f5daae3c-8a1a-4a01-8b83-63a63cbde5a4",
+      "type": "DEPARTMENT",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": true
+    }
+  ],
+  "maxWidth": 1600,
+  "priority": 60,
+  "dashboard": {
+    "enabled": false,
+    "defaultPeriod": "year"
+  },
+  "isDefault": false,
+  "autoAssign": false,
+  "background": "#f4f6fa",
+  "navigation": {
+    "icon": "cart",
+    "featured": false,
+    "placement": "sidebar",
+    "sortOrder": 60,
+    "standalone": false,
+    "description": "需求、采购、交期与出入库，从现场延伸到每一笔协同。",
+    "showEntries": false
+  },
+  "layoutStyle": "workplace",
+  "contentStyle": "focus",
+  "mobileLayout": "workspace"
+}

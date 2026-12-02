@@ -1,0 +1,7586 @@
+{
+  "version": 1,
+  "application": "完整绩效管理",
+  "roles": {
+    "PM_OPERATOR": "绩效管理经办",
+    "PM_MANAGER": "绩效直属主管",
+    "PM_REVIEW": "绩效复核校准",
+    "PM_COMMITTEE": "绩效发布与申诉委员会",
+    "PM_EXECUTIVE": "绩效经营查看"
+  },
+  "models": [
+    {
+      "id": "pm_indicator",
+      "name": "指标库",
+      "section": "制度与指标",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "code",
+            "label": "指标编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "指标维度",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "业绩成果",
+              "质量交付",
+              "效率成本",
+              "客户服务",
+              "协作能力",
+              "学习成长"
+            ]
+          },
+          {
+            "key": "department",
+            "label": "适用部门",
+            "type": "department",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "method",
+            "label": "指标方法",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "KPI 定量",
+              "MBO 目标",
+              "OKR 关键结果",
+              "行为评价"
+            ]
+          },
+          {
+            "key": "unit",
+            "label": "计量单位",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "definition",
+            "label": "口径与统计范围",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "scoring",
+            "label": "评分标准与证据要求",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "source",
+            "label": "数据依据",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "业务台账核对",
+              "项目交付记录",
+              "客户反馈",
+              "人工评价",
+              "外部系统待接入"
+            ]
+          },
+          {
+            "key": "status",
+            "label": "状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "草稿",
+              "启用",
+              "停用"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "code",
+              "width": 170
+            },
+            {
+              "field": "kind",
+              "width": 170
+            },
+            {
+              "field": "method",
+              "width": 170
+            },
+            {
+              "field": "source",
+              "width": 170
+            },
+            {
+              "field": "status",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status",
+            "department",
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "code",
+              "kind",
+              "method"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "code",
+            "fields": [
+              "code"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "指标可复用于不同岗位。数据需核对到业务记录；未连接的系统不能作为已自动取数。",
+          "summaryFields": [
+            "title",
+            "code",
+            "kind",
+            "method",
+            "source",
+            "status"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "code",
+                "kind",
+                "method",
+                "source",
+                "status"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建指标库",
+          "sourceNotice": "指标可复用于不同岗位。数据需核对到业务记录；未连接的系统不能作为已自动取数。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "statusField": "status"
+        }
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pm_scheme",
+      "name": "考核方案",
+      "section": "制度与指标",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "code",
+            "label": "方案编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "method",
+            "label": "考核方式",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "KPI + 目标管理",
+              "OKR + 复盘",
+              "综合评价"
+            ]
+          },
+          {
+            "key": "audience",
+            "label": "适用岗位与范围",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "rules",
+            "label": "计分、校准与分布原则",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "bonus_policy",
+            "label": "绩效奖金规则",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "self_weight",
+            "label": "自评参考权重",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager_weight",
+            "label": "主管计分权重",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "方案状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "草稿",
+              "已生效"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "code",
+              "width": 170
+            },
+            {
+              "field": "method",
+              "width": 170
+            },
+            {
+              "field": "status",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "code",
+              "method",
+              "status"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "code",
+            "fields": [
+              "code"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "RANGE",
+            "field": "manager_weight",
+            "min": 0,
+            "max": 100,
+            "message": "manager_weight 必须在 0–100 之间"
+          },
+          {
+            "type": "RANGE",
+            "field": "self_weight",
+            "min": 0,
+            "max": 100,
+            "message": "self_weight 必须在 0–100 之间"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已生效"
+            ],
+            "except": [],
+            "message": "已生效记录不可改写；请建立新方案或走更正流程"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "默认采用主管逐项加权评分，自评及同事反馈作为证据。权重和奖金规则是待公司确认的通用样例，改变计分方式需同步调整后台公式。",
+          "summaryFields": [
+            "title",
+            "code",
+            "method",
+            "status"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "code",
+                "method",
+                "status"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建考核方案",
+          "sourceNotice": "默认采用主管逐项加权评分，自评及同事反馈作为证据。权重和奖金规则是待公司确认的通用样例，改变计分方式需同步调整后台公式。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "statusField": "status"
+        }
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pm_grade",
+      "name": "等级与系数",
+      "section": "制度与指标",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "scheme",
+            "label": "所属方案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_scheme"
+            }
+          },
+          {
+            "key": "grade",
+            "label": "绩效等级",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "minimum",
+            "label": "最低分（含）",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "maximum",
+            "label": "最高分（含）",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "coefficient",
+            "label": "绩效系数",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "meaning",
+            "label": "等级定义",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "草稿",
+              "已生效"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "scheme",
+              "width": 170
+            },
+            {
+              "field": "grade",
+              "width": 170
+            },
+            {
+              "field": "minimum",
+              "width": 170
+            },
+            {
+              "field": "maximum",
+              "width": 170
+            },
+            {
+              "field": "coefficient",
+              "width": 170
+            },
+            {
+              "field": "status",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status",
+            "grade"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "scheme",
+              "grade",
+              "minimum"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "scheme_grade",
+            "fields": [
+              "scheme",
+              "grade"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "RANGE",
+            "field": "minimum",
+            "min": 0,
+            "max": 100,
+            "message": "minimum 必须在 0–100 之间"
+          },
+          {
+            "type": "RANGE",
+            "field": "maximum",
+            "min": 0,
+            "max": 100,
+            "message": "maximum 必须在 0–100 之间"
+          },
+          {
+            "type": "RANGE",
+            "field": "coefficient",
+            "min": 0,
+            "max": 3,
+            "message": "coefficient 必须在 0–3 之间"
+          },
+          {
+            "type": "FIELD_COMPARE",
+            "left": "minimum",
+            "right": "maximum",
+            "op": "LE",
+            "message": "最低分不得超过最高分"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已生效"
+            ],
+            "except": [],
+            "message": "已生效记录不可改写；请建立新方案或走更正流程"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "等级为分数闭区间。单据在服务端验证所属方案及区间；选择错误等级无法提交。",
+          "summaryFields": [
+            "title",
+            "scheme",
+            "grade",
+            "minimum",
+            "maximum",
+            "coefficient"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "scheme",
+                "grade",
+                "minimum",
+                "maximum",
+                "coefficient",
+                "status"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建等级与系数",
+          "sourceNotice": "等级为分数闭区间。单据在服务端验证所属方案及区间；选择错误等级无法提交。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "statusField": "status"
+        }
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pm_cycle",
+      "name": "考核周期",
+      "section": "考核组织",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "scheme",
+            "label": "考核方案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_scheme"
+            }
+          },
+          {
+            "key": "period",
+            "label": "周期编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "周期类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "月度",
+              "季度",
+              "年度",
+              "项目专项",
+              "试用期"
+            ]
+          },
+          {
+            "key": "start",
+            "label": "考核开始",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "end",
+            "label": "考核结束",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "goal_due",
+            "label": "目标确认截止",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "self_due",
+            "label": "自评截止",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "review_due",
+            "label": "评价截止",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "appeal_due",
+            "label": "申诉截止",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "scope",
+            "label": "考核范围与排除说明",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "周期状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "目标制定",
+              "过程跟进",
+              "评价中",
+              "结果确认",
+              "已关闭"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "kind",
+              "width": 170
+            },
+            {
+              "field": "start",
+              "width": 170
+            },
+            {
+              "field": "end",
+              "width": 170
+            },
+            {
+              "field": "status",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status",
+            "period",
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "period",
+              "kind",
+              "start"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "period_scheme",
+            "fields": [
+              "period",
+              "scheme"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "start",
+            "end": "end",
+            "message": "考核结束不得早于开始"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "self_due",
+            "end": "review_due",
+            "message": "主管评价截止不得早于自评截止"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "周期统一组织；里程碑日期用于进度核对，特殊延期请在周期说明及审批意见中留痕。",
+          "summaryFields": [
+            "title",
+            "period",
+            "kind",
+            "start",
+            "end",
+            "status"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "period",
+                "kind",
+                "start",
+                "end",
+                "status"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建考核周期",
+          "sourceNotice": "周期统一组织；里程碑日期用于进度核对，特殊延期请在周期说明及审批意见中留痕。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "statusField": "status"
+        }
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pm_goal",
+      "name": "目标责任书",
+      "section": "目标与过程",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "person",
+            "label": "考核员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "直属评价人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "考核部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cycle",
+            "label": "考核周期",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_cycle"
+            }
+          },
+          {
+            "key": "scheme",
+            "label": "考核方案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_scheme"
+            }
+          },
+          {
+            "key": "period",
+            "label": "周期编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "items",
+            "label": "绩效目标与权重",
+            "type": "subtable",
+            "required": true,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "code",
+                  "label": "目标编码",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "indicator",
+                  "label": "参考指标",
+                  "type": "reference",
+                  "required": false,
+                  "width": 1,
+                  "options": [],
+                  "config": {
+                    "source": "MODEL",
+                    "target": "pm_indicator"
+                  }
+                },
+                {
+                  "key": "objective",
+                  "label": "目标与验收标准",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "weight",
+                  "label": "权重 %",
+                  "type": "number",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "target",
+                  "label": "目标值 / 交付物",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "due",
+                  "label": "目标截止",
+                  "type": "date",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                }
+              ]
+            }
+          },
+          {
+            "key": "weight_total",
+            "label": "权重合计 %",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "SUM",
+              "table": "items",
+              "field": "weight",
+              "scale": 2
+            }
+          },
+          {
+            "key": "alignment",
+            "label": "目标承诺与资源支持",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "依据附件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "department",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "manager",
+              "width": 170
+            },
+            {
+              "field": "weight_total",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "period",
+            "department",
+            "person"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "person",
+              "department",
+              "period"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [
+            {
+              "id": "weight_min",
+              "conditions": [
+                {
+                  "field": "items.weight",
+                  "op": "LE",
+                  "value": 0
+                }
+              ],
+              "effects": [
+                {
+                  "type": "VALIDATE",
+                  "field": "items.weight",
+                  "message": "单项权重必须大于零"
+                }
+              ]
+            }
+          ],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "person_cycle",
+            "fields": [
+              "person",
+              "cycle"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:pm_delegate:execute",
+            "message": "只能为本人填报；HR 代办须有明确授权"
+          },
+          {
+            "type": "RANGE",
+            "field": "weight_total",
+            "min": 100,
+            "max": 100,
+            "message": "weight_total 必须在 100–100 之间"
+          },
+          {
+            "type": "TABLE_MATCH",
+            "rows": "items",
+            "targetRows": "items",
+            "field": "code",
+            "mappings": {
+              "code": "code",
+              "indicator": "indicator",
+              "objective": "objective",
+              "weight": "weight",
+              "target": "target",
+              "due": "due"
+            },
+            "message": "目标必须逐项完整填写；不得新增、删除、重复或更改已确认的目标和权重"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "员工制定、主管确认、员工签署。批准后目标冻结；变化通过新责任书或受控退回重议，不覆盖已评分依据。",
+          "summaryFields": [
+            "title",
+            "person",
+            "department",
+            "period",
+            "manager",
+            "weight_total"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "manager",
+                "weight_total"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "manager",
+                "weight_total"
+              ],
+              "userField": "person"
+            },
+            {
+              "id": "team",
+              "name": "我负责的考核",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "manager",
+                "weight_total"
+              ],
+              "userField": "manager"
+            }
+          ],
+          "relations": [
+            {
+              "id": "pm_progress",
+              "title": "过程跟进与辅导",
+              "model": "pm_progress",
+              "field": "goal",
+              "columns": [
+                "happened",
+                "kind",
+                "completion"
+              ],
+              "create": false
+            },
+            {
+              "id": "pm_feedback",
+              "title": "协作反馈",
+              "model": "pm_feedback",
+              "field": "goal",
+              "columns": [
+                "reviewer",
+                "kind",
+                "happened"
+              ],
+              "create": false
+            },
+            {
+              "id": "pm_self",
+              "title": "员工自评",
+              "model": "pm_self",
+              "field": "goal",
+              "columns": [
+                "person",
+                "total"
+              ],
+              "create": false
+            }
+          ],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建目标责任书",
+          "sourceNotice": "员工制定、主管确认、员工签署。批准后目标冻结；变化通过新责任书或受控退回重议，不覆盖已评分依据。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "workflowId": "pm_goal_approval",
+          "ownerField": "person"
+        },
+        "recordSources": [
+          {
+            "id": "cycle",
+            "name": "读取处于目标制定阶段的周期",
+            "modelId": "pm_cycle",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "cycle"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "目标制定"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "scheme",
+                "op": "VALUE",
+                "field": "scheme"
+              },
+              {
+                "target": "period",
+                "op": "VALUE",
+                "field": "period"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true
+    },
+    {
+      "id": "pm_progress",
+      "name": "过程跟进与辅导",
+      "section": "目标与过程",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "goal",
+            "label": "目标责任书",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_goal"
+            }
+          },
+          {
+            "key": "person",
+            "label": "考核员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "直属评价人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "考核部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "period",
+            "label": "周期编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "happened",
+            "label": "跟进日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "跟进类型",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "进度更新",
+              "阶段复盘",
+              "绩效辅导",
+              "风险预警",
+              "资源支持"
+            ]
+          },
+          {
+            "key": "completion",
+            "label": "完成比例 %",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "progress",
+            "label": "进展事实与业务记录",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "risk",
+            "label": "风险与待解决问题",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "next_step",
+            "label": "下一步行动",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "证据附件",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "happened",
+              "width": 170
+            },
+            {
+              "field": "kind",
+              "width": 170
+            },
+            {
+              "field": "completion",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "period",
+            "department",
+            "person",
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "person",
+              "period",
+              "happened"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:pm_delegate:execute",
+            "message": "只能为本人填报；HR 代办须有明确授权"
+          },
+          {
+            "type": "RANGE",
+            "field": "completion",
+            "min": 0,
+            "max": 100,
+            "message": "completion 必须在 0–100 之间"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "目标有共识，过程有依据，结果可追溯",
+          "summaryFields": [
+            "title",
+            "person",
+            "period",
+            "happened",
+            "kind",
+            "completion"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "period",
+                "happened",
+                "kind",
+                "completion"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "period",
+                "happened",
+                "kind",
+                "completion"
+              ],
+              "userField": "person"
+            },
+            {
+              "id": "team",
+              "name": "我负责的考核",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "period",
+                "happened",
+                "kind",
+                "completion"
+              ],
+              "userField": "manager"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建过程跟进与辅导",
+          "sourceNotice": "",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "ownerField": "person"
+        },
+        "recordSources": [
+          {
+            "id": "approved_source",
+            "name": "读取已批准的目标",
+            "modelId": "pm_goal",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "goal"
+              },
+              {
+                "field": "$approval",
+                "op": "EQ",
+                "value": "APPROVED"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "person",
+                "op": "VALUE",
+                "field": "person"
+              },
+              {
+                "target": "manager",
+                "op": "VALUE",
+                "field": "manager"
+              },
+              {
+                "target": "department",
+                "op": "VALUE",
+                "field": "department"
+              },
+              {
+                "target": "period",
+                "op": "VALUE",
+                "field": "period"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true
+    },
+    {
+      "id": "pm_feedback",
+      "name": "协作反馈",
+      "section": "目标与过程",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "goal",
+            "label": "关联目标",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_goal"
+            }
+          },
+          {
+            "key": "person",
+            "label": "考核员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "reviewer",
+            "label": "反馈人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "happened",
+            "label": "反馈日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "kind",
+            "label": "反馈维度",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "跨部门协作",
+              "专业贡献",
+              "客户服务",
+              "执行担当",
+              "改进建议"
+            ]
+          },
+          {
+            "key": "facts",
+            "label": "事实与案例",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "suggestion",
+            "label": "建议",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "reviewer",
+              "width": 170
+            },
+            {
+              "field": "kind",
+              "width": 170
+            },
+            {
+              "field": "happened",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "person",
+            "kind"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "person",
+              "reviewer",
+              "kind"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "ACTOR_MATCH",
+            "field": "reviewer",
+            "overridePermission": "action:pm_delegate:execute",
+            "message": "只能为本人填报；HR 代办须有明确授权"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "实名、多来源反馈。用于评价参考，不冒充匿名 360 调研。",
+          "summaryFields": [
+            "title",
+            "person",
+            "reviewer",
+            "kind",
+            "happened"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "reviewer",
+                "kind",
+                "happened"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "reviewer",
+                "kind",
+                "happened"
+              ],
+              "userField": "person"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建协作反馈",
+          "sourceNotice": "实名、多来源反馈。用于评价参考，不冒充匿名 360 调研。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          }
+        },
+        "recordSources": [
+          {
+            "id": "approved_source",
+            "name": "读取已批准的目标",
+            "modelId": "pm_goal",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "goal"
+              },
+              {
+                "field": "$approval",
+                "op": "EQ",
+                "value": "APPROVED"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "person",
+                "op": "VALUE",
+                "field": "person"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true
+    },
+    {
+      "id": "pm_self",
+      "name": "员工自评",
+      "section": "评价与校准",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "goal",
+            "label": "目标责任书",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_goal"
+            }
+          },
+          {
+            "key": "person",
+            "label": "考核员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "直属评价人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "考核部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cycle",
+            "label": "考核周期",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_cycle"
+            }
+          },
+          {
+            "key": "scheme",
+            "label": "考核方案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_scheme"
+            }
+          },
+          {
+            "key": "period",
+            "label": "周期编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "basis",
+            "label": "已确认目标",
+            "type": "subtable",
+            "required": true,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "code",
+                  "label": "目标编码",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "indicator",
+                  "label": "参考指标",
+                  "type": "reference",
+                  "required": false,
+                  "width": 1,
+                  "options": [],
+                  "config": {
+                    "source": "MODEL",
+                    "target": "pm_indicator"
+                  }
+                },
+                {
+                  "key": "objective",
+                  "label": "目标与验收标准",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "weight",
+                  "label": "权重 %",
+                  "type": "number",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "target",
+                  "label": "目标值 / 交付物",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "due",
+                  "label": "目标截止",
+                  "type": "date",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                }
+              ]
+            }
+          },
+          {
+            "key": "scores",
+            "label": "逐项目标自评",
+            "type": "subtable",
+            "required": true,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "code",
+                  "label": "目标编码",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "indicator",
+                  "label": "参考指标",
+                  "type": "reference",
+                  "required": false,
+                  "width": 1,
+                  "options": [],
+                  "config": {
+                    "source": "MODEL",
+                    "target": "pm_indicator"
+                  }
+                },
+                {
+                  "key": "objective",
+                  "label": "目标与验收标准",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "weight",
+                  "label": "权重 %",
+                  "type": "number",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "target",
+                  "label": "目标值 / 交付物",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "due",
+                  "label": "目标截止",
+                  "type": "date",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "self_score",
+                  "label": "自评得分",
+                  "type": "number",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "evidence",
+                  "label": "完成情况与依据",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "weighted",
+                  "label": "自评加权分",
+                  "type": "number",
+                  "required": false,
+                  "width": 1,
+                  "options": [],
+                  "calculation": {
+                    "op": "EXPRESSION",
+                    "expression": "weight * self_score / 100",
+                    "scale": 2
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "total",
+            "label": "自评参考总分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "SUM",
+              "table": "scores",
+              "field": "weighted",
+              "scale": 2
+            }
+          },
+          {
+            "key": "summary",
+            "label": "业绩总结与差距",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "support",
+            "label": "需要的支持",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "成果证据",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "department",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "manager",
+              "width": 170
+            },
+            {
+              "field": "total",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "period",
+            "department",
+            "person"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "person",
+              "department",
+              "period"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [
+            {
+              "id": "score_lt",
+              "conditions": [
+                {
+                  "field": "scores.self_score",
+                  "op": "LT",
+                  "value": 0
+                }
+              ],
+              "effects": [
+                {
+                  "type": "VALIDATE",
+                  "field": "scores.self_score",
+                  "message": "每项目标评分必须在 0–100 分之间"
+                }
+              ]
+            },
+            {
+              "id": "score_gt",
+              "conditions": [
+                {
+                  "field": "scores.self_score",
+                  "op": "GT",
+                  "value": 100
+                }
+              ],
+              "effects": [
+                {
+                  "type": "VALIDATE",
+                  "field": "scores.self_score",
+                  "message": "每项目标评分必须在 0–100 分之间"
+                }
+              ]
+            }
+          ],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "goal",
+            "fields": [
+              "goal"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:pm_delegate:execute",
+            "message": "只能为本人填报；HR 代办须有明确授权"
+          },
+          {
+            "type": "TABLE_MATCH",
+            "rows": "scores",
+            "targetRows": "basis",
+            "field": "code",
+            "mappings": {
+              "code": "code",
+              "indicator": "indicator",
+              "objective": "objective",
+              "weight": "weight",
+              "target": "target",
+              "due": "due"
+            },
+            "message": "目标必须逐项完整填写；不得新增、删除、重复或更改已确认的目标和权重"
+          },
+          {
+            "type": "RANGE",
+            "field": "total",
+            "min": 0,
+            "max": 100,
+            "message": "total 必须在 0–100 之间"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "从目标责任书的“开始自评”生成草稿。逐项填写实际成果，目标和权重自动核对。自评分不直接决定薪资。",
+          "summaryFields": [
+            "title",
+            "person",
+            "department",
+            "period",
+            "manager",
+            "total"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "manager",
+                "total"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "manager",
+                "total"
+              ],
+              "userField": "person"
+            },
+            {
+              "id": "team",
+              "name": "我负责的考核",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "manager",
+                "total"
+              ],
+              "userField": "manager"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            },
+            {
+              "id": "score",
+              "label": "自评平均分",
+              "source": "SELF",
+              "op": "AVG",
+              "field": "total",
+              "unit": "分",
+              "icon": "chart",
+              "tone": "teal"
+            }
+          ],
+          "createLabel": "新建员工自评",
+          "sourceNotice": "从目标责任书的“开始自评”生成草稿。逐项填写实际成果，目标和权重自动核对。自评分不直接决定薪资。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "workflowId": "pm_self_approval",
+          "ownerField": "person"
+        },
+        "recordSources": [
+          {
+            "id": "approved_source",
+            "name": "读取已批准的目标",
+            "modelId": "pm_goal",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "goal"
+              },
+              {
+                "field": "$approval",
+                "op": "EQ",
+                "value": "APPROVED"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "person",
+                "op": "VALUE",
+                "field": "person"
+              },
+              {
+                "target": "manager",
+                "op": "VALUE",
+                "field": "manager"
+              },
+              {
+                "target": "department",
+                "op": "VALUE",
+                "field": "department"
+              },
+              {
+                "target": "cycle",
+                "op": "VALUE",
+                "field": "cycle"
+              },
+              {
+                "target": "scheme",
+                "op": "VALUE",
+                "field": "scheme"
+              },
+              {
+                "target": "period",
+                "op": "VALUE",
+                "field": "period"
+              },
+              {
+                "target": "basis",
+                "op": "VALUE",
+                "field": "items"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true
+    },
+    {
+      "id": "pm_review",
+      "name": "主管评价",
+      "section": "评价与校准",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "self_review",
+            "label": "员工自评",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_self"
+            }
+          },
+          {
+            "key": "goal",
+            "label": "目标责任书",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_goal"
+            }
+          },
+          {
+            "key": "person",
+            "label": "考核员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "直属评价人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "考核部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cycle",
+            "label": "考核周期",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_cycle"
+            }
+          },
+          {
+            "key": "scheme",
+            "label": "考核方案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_scheme"
+            }
+          },
+          {
+            "key": "period",
+            "label": "周期编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "basis",
+            "label": "已确认目标",
+            "type": "subtable",
+            "required": true,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "code",
+                  "label": "目标编码",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "indicator",
+                  "label": "参考指标",
+                  "type": "reference",
+                  "required": false,
+                  "width": 1,
+                  "options": [],
+                  "config": {
+                    "source": "MODEL",
+                    "target": "pm_indicator"
+                  }
+                },
+                {
+                  "key": "objective",
+                  "label": "目标与验收标准",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "weight",
+                  "label": "权重 %",
+                  "type": "number",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "target",
+                  "label": "目标值 / 交付物",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "due",
+                  "label": "目标截止",
+                  "type": "date",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                }
+              ]
+            }
+          },
+          {
+            "key": "self_scores",
+            "label": "员工自评明细",
+            "type": "subtable",
+            "required": true,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "code",
+                  "label": "目标编码",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "indicator",
+                  "label": "参考指标",
+                  "type": "reference",
+                  "required": false,
+                  "width": 1,
+                  "options": [],
+                  "config": {
+                    "source": "MODEL",
+                    "target": "pm_indicator"
+                  }
+                },
+                {
+                  "key": "objective",
+                  "label": "目标与验收标准",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "weight",
+                  "label": "权重 %",
+                  "type": "number",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "target",
+                  "label": "目标值 / 交付物",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "due",
+                  "label": "目标截止",
+                  "type": "date",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "self_score",
+                  "label": "自评得分",
+                  "type": "number",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "evidence",
+                  "label": "完成情况与依据",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "weighted",
+                  "label": "自评加权分",
+                  "type": "number",
+                  "required": false,
+                  "width": 1,
+                  "options": [],
+                  "calculation": {
+                    "op": "EXPRESSION",
+                    "expression": "weight * self_score / 100",
+                    "scale": 2
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "scores",
+            "label": "主管逐项评分",
+            "type": "subtable",
+            "required": true,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "code",
+                  "label": "目标编码",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "indicator",
+                  "label": "参考指标",
+                  "type": "reference",
+                  "required": false,
+                  "width": 1,
+                  "options": [],
+                  "config": {
+                    "source": "MODEL",
+                    "target": "pm_indicator"
+                  }
+                },
+                {
+                  "key": "objective",
+                  "label": "目标与验收标准",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "weight",
+                  "label": "权重 %",
+                  "type": "number",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "target",
+                  "label": "目标值 / 交付物",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "due",
+                  "label": "目标截止",
+                  "type": "date",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "score",
+                  "label": "主管评分",
+                  "type": "number",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "reason",
+                  "label": "评分事实依据",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "weighted",
+                  "label": "加权得分",
+                  "type": "number",
+                  "required": false,
+                  "width": 1,
+                  "options": [],
+                  "calculation": {
+                    "op": "EXPRESSION",
+                    "expression": "weight * score / 100",
+                    "scale": 2
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "total",
+            "label": "主管加权总分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "SUM",
+              "table": "scores",
+              "field": "weighted",
+              "scale": 2
+            }
+          },
+          {
+            "key": "strengths",
+            "label": "主要贡献与优势",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "gaps",
+            "label": "差距与改进建议",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "评价证据",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "department",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "manager",
+              "width": 170
+            },
+            {
+              "field": "total",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "period",
+            "department",
+            "person"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "person",
+              "department",
+              "period"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [
+            {
+              "id": "score_lt",
+              "conditions": [
+                {
+                  "field": "scores.score",
+                  "op": "LT",
+                  "value": 0
+                }
+              ],
+              "effects": [
+                {
+                  "type": "VALIDATE",
+                  "field": "scores.score",
+                  "message": "每项目标评分必须在 0–100 分之间"
+                }
+              ]
+            },
+            {
+              "id": "score_gt",
+              "conditions": [
+                {
+                  "field": "scores.score",
+                  "op": "GT",
+                  "value": 100
+                }
+              ],
+              "effects": [
+                {
+                  "type": "VALIDATE",
+                  "field": "scores.score",
+                  "message": "每项目标评分必须在 0–100 分之间"
+                }
+              ]
+            }
+          ],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "self_review",
+            "fields": [
+              "self_review"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "ACTOR_MATCH",
+            "field": "manager",
+            "overridePermission": "action:pm_delegate:execute",
+            "message": "只能为本人填报；HR 代办须有明确授权"
+          },
+          {
+            "type": "TABLE_MATCH",
+            "rows": "scores",
+            "targetRows": "basis",
+            "field": "code",
+            "mappings": {
+              "code": "code",
+              "indicator": "indicator",
+              "objective": "objective",
+              "weight": "weight",
+              "target": "target",
+              "due": "due"
+            },
+            "message": "目标必须逐项完整填写；不得新增、删除、重复或更改已确认的目标和权重"
+          },
+          {
+            "type": "RANGE",
+            "field": "total",
+            "min": 0,
+            "max": 100,
+            "message": "total 必须在 0–100 之间"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "只有该员工指定主管可填报；员工在正式结果发布前看不到主管评价草稿。HR 复核事实和评分一致性。",
+          "summaryFields": [
+            "title",
+            "person",
+            "department",
+            "period",
+            "manager",
+            "total"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "manager",
+                "total"
+              ]
+            },
+            {
+              "id": "team",
+              "name": "我负责的考核",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "manager",
+                "total"
+              ],
+              "userField": "manager"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            },
+            {
+              "id": "score",
+              "label": "主管平均分",
+              "source": "SELF",
+              "op": "AVG",
+              "field": "total",
+              "unit": "分",
+              "icon": "chart",
+              "tone": "teal"
+            }
+          ],
+          "createLabel": "新建主管评价",
+          "sourceNotice": "只有该员工指定主管可填报；员工在正式结果发布前看不到主管评价草稿。HR 复核事实和评分一致性。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "workflowId": "pm_review_approval",
+          "ownerField": "person"
+        },
+        "recordSources": [
+          {
+            "id": "approved_source",
+            "name": "读取已批准的自评",
+            "modelId": "pm_self",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "self_review"
+              },
+              {
+                "field": "$approval",
+                "op": "EQ",
+                "value": "APPROVED"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "goal",
+                "op": "VALUE",
+                "field": "goal"
+              },
+              {
+                "target": "person",
+                "op": "VALUE",
+                "field": "person"
+              },
+              {
+                "target": "manager",
+                "op": "VALUE",
+                "field": "manager"
+              },
+              {
+                "target": "department",
+                "op": "VALUE",
+                "field": "department"
+              },
+              {
+                "target": "cycle",
+                "op": "VALUE",
+                "field": "cycle"
+              },
+              {
+                "target": "scheme",
+                "op": "VALUE",
+                "field": "scheme"
+              },
+              {
+                "target": "period",
+                "op": "VALUE",
+                "field": "period"
+              },
+              {
+                "target": "basis",
+                "op": "VALUE",
+                "field": "basis"
+              },
+              {
+                "target": "self_scores",
+                "op": "VALUE",
+                "field": "scores"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "PM_MANAGER",
+        "PM_OPERATOR",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PM_MANAGER",
+        "PM_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PM_MANAGER",
+        "PM_REVIEW"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pm_calibration",
+      "name": "绩效校准发布",
+      "section": "评价与校准",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "review",
+            "label": "主管评价",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_review"
+            }
+          },
+          {
+            "key": "goal",
+            "label": "目标责任书",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_goal"
+            }
+          },
+          {
+            "key": "person",
+            "label": "考核员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "直属评价人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "考核部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cycle",
+            "label": "考核周期",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_cycle"
+            }
+          },
+          {
+            "key": "scheme",
+            "label": "考核方案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_scheme"
+            }
+          },
+          {
+            "key": "period",
+            "label": "周期编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager_score",
+            "label": "主管评分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "adjustment",
+            "label": "校准分值（可正负）",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "final_score",
+            "label": "确认得分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "manager_score + adjustment",
+              "scale": 2
+            }
+          },
+          {
+            "key": "reason",
+            "label": "校准依据与会议结论",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "strengths",
+            "label": "主要贡献",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "development",
+            "label": "发展建议",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "release_on",
+            "label": "结果发布日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "grade_rule",
+            "label": "等级标准",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_grade"
+            }
+          },
+          {
+            "key": "grade",
+            "label": "确认等级",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "minimum",
+            "label": "等级最低分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "maximum",
+            "label": "等级最高分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "coefficient",
+            "label": "绩效系数",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "department",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "manager_score",
+              "width": 170
+            },
+            {
+              "field": "final_score",
+              "width": 170
+            },
+            {
+              "field": "grade",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "period",
+            "department",
+            "person",
+            "grade"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "person",
+              "department",
+              "period"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "review",
+            "fields": [
+              "review"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "RANGE",
+            "field": "adjustment",
+            "min": -100,
+            "max": 100,
+            "message": "adjustment 必须在 -100–100 之间"
+          },
+          {
+            "type": "RANGE",
+            "field": "final_score",
+            "min": 0,
+            "max": 100,
+            "message": "final_score 必须在 0–100 之间"
+          },
+          {
+            "type": "FIELD_COMPARE",
+            "left": "final_score",
+            "right": "minimum",
+            "op": "GE",
+            "message": "确认分数低于所选等级区间"
+          },
+          {
+            "type": "FIELD_COMPARE",
+            "left": "final_score",
+            "right": "maximum",
+            "op": "LE",
+            "message": "确认分数超过所选等级区间"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "复核人发起，绩效委员会批准后生成个人正式结果。任何加减分都需填写事实依据，不默认强制排名或强制分布。",
+          "summaryFields": [
+            "title",
+            "person",
+            "department",
+            "period",
+            "manager_score",
+            "final_score"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "manager_score",
+                "final_score",
+                "grade"
+              ]
+            },
+            {
+              "id": "team",
+              "name": "我负责的考核",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "manager_score",
+                "final_score",
+                "grade"
+              ],
+              "userField": "manager"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建绩效校准发布",
+          "sourceNotice": "复核人发起，绩效委员会批准后生成个人正式结果。任何加减分都需填写事实依据，不默认强制排名或强制分布。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "workflowId": "pm_calibration_approval",
+          "ownerField": "person"
+        },
+        "recordSources": [
+          {
+            "id": "approved_source",
+            "name": "读取已批准的主管评价",
+            "modelId": "pm_review",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "review"
+              },
+              {
+                "field": "$approval",
+                "op": "EQ",
+                "value": "APPROVED"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "goal",
+                "op": "VALUE",
+                "field": "goal"
+              },
+              {
+                "target": "person",
+                "op": "VALUE",
+                "field": "person"
+              },
+              {
+                "target": "manager",
+                "op": "VALUE",
+                "field": "manager"
+              },
+              {
+                "target": "department",
+                "op": "VALUE",
+                "field": "department"
+              },
+              {
+                "target": "cycle",
+                "op": "VALUE",
+                "field": "cycle"
+              },
+              {
+                "target": "scheme",
+                "op": "VALUE",
+                "field": "scheme"
+              },
+              {
+                "target": "period",
+                "op": "VALUE",
+                "field": "period"
+              },
+              {
+                "target": "strengths",
+                "op": "VALUE",
+                "field": "strengths"
+              },
+              {
+                "target": "manager_score",
+                "op": "VALUE",
+                "field": "total"
+              },
+              {
+                "target": "development",
+                "op": "VALUE",
+                "field": "gaps"
+              }
+            ]
+          },
+          {
+            "id": "grade",
+            "name": "所选方案的已生效等级",
+            "modelId": "pm_grade",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "grade_rule"
+              },
+              {
+                "field": "scheme",
+                "op": "EQ",
+                "source": "scheme"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "已生效"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "grade",
+                "op": "VALUE",
+                "field": "grade"
+              },
+              {
+                "target": "minimum",
+                "op": "VALUE",
+                "field": "minimum"
+              },
+              {
+                "target": "maximum",
+                "op": "VALUE",
+                "field": "maximum"
+              },
+              {
+                "target": "coefficient",
+                "op": "VALUE",
+                "field": "coefficient"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PM_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PM_REVIEW"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pm_result",
+      "name": "绩效结果",
+      "section": "结果与发展",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "calibration",
+            "label": "校准发布依据",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_calibration"
+            }
+          },
+          {
+            "key": "goal",
+            "label": "目标责任书",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_goal"
+            }
+          },
+          {
+            "key": "person",
+            "label": "考核员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "直属评价人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "考核部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cycle",
+            "label": "考核周期",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_cycle"
+            }
+          },
+          {
+            "key": "scheme",
+            "label": "考核方案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_scheme"
+            }
+          },
+          {
+            "key": "period",
+            "label": "周期编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager_score",
+            "label": "主管评分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "adjustment",
+            "label": "校准分值",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "final_score",
+            "label": "发布得分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "grade",
+            "label": "发布等级",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "coefficient",
+            "label": "绩效系数",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "strengths",
+            "label": "主要贡献",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "development",
+            "label": "发展建议",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "reason",
+            "label": "结果依据",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "release_on",
+            "label": "发布日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "发布状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "已发布"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "department",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "final_score",
+              "width": 170
+            },
+            {
+              "field": "grade",
+              "width": 170
+            },
+            {
+              "field": "release_on",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status",
+            "period",
+            "department",
+            "person",
+            "grade"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "person",
+              "department",
+              "period"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "calibration",
+            "fields": [
+              "calibration"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "UNIQUE",
+            "id": "person_cycle",
+            "fields": [
+              "person",
+              "cycle"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "IMMUTABLE_AFTER",
+            "field": "status",
+            "values": [
+              "已发布"
+            ],
+            "except": [],
+            "message": "已生效记录不可改写；请建立新方案或走更正流程"
+          },
+          {
+            "type": "CREATION_ACTION",
+            "actions": [
+              "pm_publish_result"
+            ],
+            "hookOnly": true,
+            "message": "正式结果只能由校准发布审批生成"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "正式结果为不可变发布快照；员工只能查看本人。获批申诉另留更正裁决，奖金核对须采用更正结果，原发布依据保留。",
+          "summaryFields": [
+            "title",
+            "person",
+            "department",
+            "period",
+            "final_score",
+            "grade"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "final_score",
+                "grade",
+                "release_on"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "final_score",
+                "grade",
+                "release_on"
+              ],
+              "userField": "person"
+            },
+            {
+              "id": "team",
+              "name": "我负责的考核",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "final_score",
+                "grade",
+                "release_on"
+              ],
+              "userField": "manager"
+            }
+          ],
+          "relations": [
+            {
+              "id": "pm_ack",
+              "title": "结果确认与面谈",
+              "model": "pm_ack",
+              "field": "result",
+              "columns": [
+                "interview_on",
+                "attitude"
+              ],
+              "create": false
+            },
+            {
+              "id": "pm_appeal",
+              "title": "绩效申诉",
+              "model": "pm_appeal",
+              "field": "result",
+              "columns": [
+                "final_score",
+                "grade"
+              ],
+              "create": false
+            },
+            {
+              "id": "pm_improvement",
+              "title": "绩效改进计划",
+              "model": "pm_improvement",
+              "field": "result",
+              "columns": [
+                "status",
+                "end"
+              ],
+              "create": false
+            },
+            {
+              "id": "pm_reward",
+              "title": "绩效奖金核对",
+              "model": "pm_reward",
+              "field": "result",
+              "columns": [
+                "apply_period",
+                "amount"
+              ],
+              "create": false
+            }
+          ],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            },
+            {
+              "id": "score",
+              "label": "发布平均分",
+              "source": "SELF",
+              "op": "AVG",
+              "field": "final_score",
+              "unit": "分",
+              "icon": "chart",
+              "tone": "teal"
+            }
+          ],
+          "createLabel": "新建绩效结果",
+          "sourceNotice": "正式结果为不可变发布快照；员工只能查看本人。获批申诉另留更正裁决，奖金核对须采用更正结果，原发布依据保留。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "statusField": "status",
+          "ownerField": "person"
+        }
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PM_COMMITTEE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PM_COMMITTEE"
+      ],
+      "personal": true
+    },
+    {
+      "id": "pm_ack",
+      "name": "结果确认与面谈",
+      "section": "结果与发展",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "result",
+            "label": "已发布结果",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_result"
+            }
+          },
+          {
+            "key": "person",
+            "label": "考核员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "直属评价人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "考核部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cycle",
+            "label": "考核周期",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_cycle"
+            }
+          },
+          {
+            "key": "scheme",
+            "label": "考核方案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_scheme"
+            }
+          },
+          {
+            "key": "period",
+            "label": "周期编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "interview_on",
+            "label": "面谈日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "attitude",
+            "label": "确认意见",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "已知悉并认可",
+              "已知悉，另提申诉"
+            ]
+          },
+          {
+            "key": "summary",
+            "label": "面谈内容与员工意见",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "plan",
+            "label": "双方约定的行动",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "manager",
+              "width": 170
+            },
+            {
+              "field": "interview_on",
+              "width": 170
+            },
+            {
+              "field": "attitude",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "period",
+            "department",
+            "person"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "person",
+              "period",
+              "manager"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "result",
+            "fields": [
+              "result"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:pm_delegate:execute",
+            "message": "只能为本人填报；HR 代办须有明确授权"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "目标有共识，过程有依据，结果可追溯",
+          "summaryFields": [
+            "title",
+            "person",
+            "period",
+            "manager",
+            "interview_on",
+            "attitude"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "period",
+                "manager",
+                "interview_on",
+                "attitude"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "period",
+                "manager",
+                "interview_on",
+                "attitude"
+              ],
+              "userField": "person"
+            },
+            {
+              "id": "team",
+              "name": "我负责的考核",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "period",
+                "manager",
+                "interview_on",
+                "attitude"
+              ],
+              "userField": "manager"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建结果确认与面谈",
+          "sourceNotice": "",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "workflowId": "pm_ack_approval",
+          "ownerField": "person"
+        },
+        "recordSources": [
+          {
+            "id": "result",
+            "name": "读取正式发布结果",
+            "modelId": "pm_result",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "result"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "已发布"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "person",
+                "op": "VALUE",
+                "field": "person"
+              },
+              {
+                "target": "manager",
+                "op": "VALUE",
+                "field": "manager"
+              },
+              {
+                "target": "department",
+                "op": "VALUE",
+                "field": "department"
+              },
+              {
+                "target": "cycle",
+                "op": "VALUE",
+                "field": "cycle"
+              },
+              {
+                "target": "scheme",
+                "op": "VALUE",
+                "field": "scheme"
+              },
+              {
+                "target": "period",
+                "op": "VALUE",
+                "field": "period"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true
+    },
+    {
+      "id": "pm_appeal",
+      "name": "绩效申诉",
+      "section": "结果与发展",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "result",
+            "label": "原发布结果",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_result"
+            }
+          },
+          {
+            "key": "person",
+            "label": "考核员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "直属评价人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "考核部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cycle",
+            "label": "考核周期",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_cycle"
+            }
+          },
+          {
+            "key": "scheme",
+            "label": "考核方案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_scheme"
+            }
+          },
+          {
+            "key": "period",
+            "label": "周期编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "final_score",
+            "label": "申请复核得分",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "reason",
+            "label": "争议事项与客观依据",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "attachments",
+            "label": "申诉证据",
+            "type": "attachment",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "resolution",
+            "label": "委员会裁决依据",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "grade_rule",
+            "label": "等级标准",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_grade"
+            }
+          },
+          {
+            "key": "grade",
+            "label": "确认等级",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "minimum",
+            "label": "等级最低分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "maximum",
+            "label": "等级最高分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "coefficient",
+            "label": "绩效系数",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "department",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "final_score",
+              "width": 170
+            },
+            {
+              "field": "grade",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "period",
+            "department",
+            "person",
+            "grade"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "person",
+              "department",
+              "period"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "result",
+            "fields": [
+              "result"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "ACTOR_MATCH",
+            "field": "person",
+            "overridePermission": "action:pm_delegate:execute",
+            "message": "只能为本人填报；HR 代办须有明确授权"
+          },
+          {
+            "type": "RANGE",
+            "field": "final_score",
+            "min": 0,
+            "max": 100,
+            "message": "final_score 必须在 0–100 之间"
+          },
+          {
+            "type": "FIELD_COMPARE",
+            "left": "final_score",
+            "right": "minimum",
+            "op": "GE",
+            "message": "确认分数低于所选等级区间"
+          },
+          {
+            "type": "FIELD_COMPARE",
+            "left": "final_score",
+            "right": "maximum",
+            "op": "LE",
+            "message": "确认分数超过所选等级区间"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "申诉获批才形成更正依据；拒绝表示维持原结果。复核与最终裁决分别留痕，原结果不被覆盖。已进入奖金办理的结果须先核对财务调整。",
+          "summaryFields": [
+            "title",
+            "person",
+            "department",
+            "period",
+            "final_score",
+            "grade"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "final_score",
+                "grade"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "final_score",
+                "grade"
+              ],
+              "userField": "person"
+            },
+            {
+              "id": "team",
+              "name": "我负责的考核",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "department",
+                "period",
+                "final_score",
+                "grade"
+              ],
+              "userField": "manager"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建绩效申诉",
+          "sourceNotice": "申诉获批才形成更正依据；拒绝表示维持原结果。复核与最终裁决分别留痕，原结果不被覆盖。已进入奖金办理的结果须先核对财务调整。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "workflowId": "pm_appeal_approval",
+          "ownerField": "person"
+        },
+        "recordSources": [
+          {
+            "id": "result",
+            "name": "读取正式发布结果",
+            "modelId": "pm_result",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "result"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "已发布"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "person",
+                "op": "VALUE",
+                "field": "person"
+              },
+              {
+                "target": "manager",
+                "op": "VALUE",
+                "field": "manager"
+              },
+              {
+                "target": "department",
+                "op": "VALUE",
+                "field": "department"
+              },
+              {
+                "target": "cycle",
+                "op": "VALUE",
+                "field": "cycle"
+              },
+              {
+                "target": "scheme",
+                "op": "VALUE",
+                "field": "scheme"
+              },
+              {
+                "target": "period",
+                "op": "VALUE",
+                "field": "period"
+              }
+            ]
+          },
+          {
+            "id": "grade",
+            "name": "所选方案的已生效等级",
+            "modelId": "pm_grade",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "grade_rule"
+              },
+              {
+                "field": "scheme",
+                "op": "EQ",
+                "source": "scheme"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "已生效"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "grade",
+                "op": "VALUE",
+                "field": "grade"
+              },
+              {
+                "target": "minimum",
+                "op": "VALUE",
+                "field": "minimum"
+              },
+              {
+                "target": "maximum",
+                "op": "VALUE",
+                "field": "maximum"
+              },
+              {
+                "target": "coefficient",
+                "op": "VALUE",
+                "field": "coefficient"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "personal": true
+    },
+    {
+      "id": "pm_improvement",
+      "name": "绩效改进计划",
+      "section": "结果与发展",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "result",
+            "label": "绩效结果",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_result"
+            }
+          },
+          {
+            "key": "person",
+            "label": "考核员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "直属评价人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "考核部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cycle",
+            "label": "考核周期",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_cycle"
+            }
+          },
+          {
+            "key": "scheme",
+            "label": "考核方案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_scheme"
+            }
+          },
+          {
+            "key": "period",
+            "label": "周期编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "start",
+            "label": "改进开始",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "end",
+            "label": "计划验收",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "problem",
+            "label": "待改进能力与事实",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "actions",
+            "label": "改进行动",
+            "type": "subtable",
+            "required": true,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "item",
+                  "label": "行动与验收标准",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "owner",
+                  "label": "行动负责人",
+                  "type": "person",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "due",
+                  "label": "截止日期",
+                  "type": "date",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "support",
+                  "label": "支持资源",
+                  "type": "text",
+                  "required": false,
+                  "width": 1,
+                  "options": []
+                }
+              ]
+            }
+          },
+          {
+            "key": "status",
+            "label": "计划状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待启动",
+              "进行中",
+              "待验收",
+              "已完成",
+              "持续跟进"
+            ]
+          },
+          {
+            "key": "outcome",
+            "label": "验收结论",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "manager",
+              "width": 170
+            },
+            {
+              "field": "end",
+              "width": 170
+            },
+            {
+              "field": "status",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status",
+            "period",
+            "department",
+            "person"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "person",
+              "period",
+              "manager"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "result",
+            "fields": [
+              "result"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "DATE_ORDER",
+            "start": "start",
+            "end": "end",
+            "message": "验收日期不得早于开始"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "改善计划与原绩效结果关联，后续辅导留在过程记录中。完成需主管验收，不自动触发解聘或降薪。",
+          "summaryFields": [
+            "title",
+            "person",
+            "period",
+            "manager",
+            "end",
+            "status"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "period",
+                "manager",
+                "end",
+                "status"
+              ]
+            },
+            {
+              "id": "mine",
+              "name": "我的记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "period",
+                "manager",
+                "end",
+                "status"
+              ],
+              "userField": "person"
+            },
+            {
+              "id": "team",
+              "name": "我负责的考核",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "period",
+                "manager",
+                "end",
+                "status"
+              ],
+              "userField": "manager"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建绩效改进计划",
+          "sourceNotice": "改善计划与原绩效结果关联，后续辅导留在过程记录中。完成需主管验收，不自动触发解聘或降薪。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "statusField": "status",
+          "workflowId": "pm_improvement_approval",
+          "ownerField": "person"
+        },
+        "recordSources": [
+          {
+            "id": "result",
+            "name": "读取正式发布结果",
+            "modelId": "pm_result",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "result"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "已发布"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "person",
+                "op": "VALUE",
+                "field": "person"
+              },
+              {
+                "target": "manager",
+                "op": "VALUE",
+                "field": "manager"
+              },
+              {
+                "target": "department",
+                "op": "VALUE",
+                "field": "department"
+              },
+              {
+                "target": "cycle",
+                "op": "VALUE",
+                "field": "cycle"
+              },
+              {
+                "target": "scheme",
+                "op": "VALUE",
+                "field": "scheme"
+              },
+              {
+                "target": "period",
+                "op": "VALUE",
+                "field": "period"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PM_MANAGER",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PM_MANAGER",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "personal": true
+    },
+    {
+      "id": "pm_reward",
+      "name": "绩效奖金核对",
+      "section": "奖金衔接",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "result",
+            "label": "发布结果",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_result"
+            }
+          },
+          {
+            "key": "person",
+            "label": "考核员工",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "manager",
+            "label": "直属评价人",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "department",
+            "label": "考核部门",
+            "type": "department",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "cycle",
+            "label": "考核周期",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_cycle"
+            }
+          },
+          {
+            "key": "scheme",
+            "label": "考核方案",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_scheme"
+            }
+          },
+          {
+            "key": "period",
+            "label": "周期编码",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "has_appeal",
+            "label": "采用申诉裁决",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "否",
+              "是"
+            ]
+          },
+          {
+            "key": "appeal",
+            "label": "已批准申诉",
+            "type": "reference",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "pm_appeal"
+            }
+          },
+          {
+            "key": "original_score",
+            "label": "原发布得分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "original_coefficient",
+            "label": "原绩效系数",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "corrected_score",
+            "label": "申诉更正分数",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "corrected_coefficient",
+            "label": "申诉更正系数",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "effective_score",
+            "label": "本次采用得分",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "effective_coefficient",
+            "label": "本次采用系数",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "apply_period",
+            "label": "工资执行期间",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "group",
+            "label": "工资组",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "base_amount",
+            "label": "绩效奖金基数",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "amount",
+            "label": "应核绩效奖金",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "EXPRESSION",
+              "expression": "base_amount * effective_coefficient",
+              "scale": 2
+            }
+          },
+          {
+            "key": "basis",
+            "label": "基数来源及财务核对依据",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "办理状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "待核对",
+              "已核对"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "person",
+              "width": 170
+            },
+            {
+              "field": "period",
+              "width": 170
+            },
+            {
+              "field": "apply_period",
+              "width": 170
+            },
+            {
+              "field": "effective_score",
+              "width": 170
+            },
+            {
+              "field": "amount",
+              "width": 170
+            },
+            {
+              "field": "status",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status",
+            "period",
+            "department",
+            "person"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "person",
+              "period",
+              "apply_period"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [
+            {
+              "id": "original",
+              "conditions": [
+                {
+                  "field": "has_appeal",
+                  "op": "EQ",
+                  "value": "否"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "COPY",
+                  "field": "effective_score",
+                  "source": "original_score"
+                },
+                {
+                  "type": "COPY",
+                  "field": "effective_coefficient",
+                  "source": "original_coefficient"
+                }
+              ]
+            },
+            {
+              "id": "corrected",
+              "conditions": [
+                {
+                  "field": "has_appeal",
+                  "op": "EQ",
+                  "value": "是"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "COPY",
+                  "field": "effective_score",
+                  "source": "corrected_score"
+                },
+                {
+                  "type": "COPY",
+                  "field": "effective_coefficient",
+                  "source": "corrected_coefficient"
+                }
+              ]
+            }
+          ],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "UNIQUE",
+            "id": "result",
+            "fields": [
+              "result"
+            ],
+            "message": "相同考核对象 / 来源记录不能重复办理"
+          },
+          {
+            "type": "RANGE",
+            "field": "base_amount",
+            "min": 0,
+            "max": 99999999,
+            "message": "base_amount 必须在 0–99999999 之间"
+          },
+          {
+            "type": "FORMAT",
+            "field": "apply_period",
+            "format": "PERIOD",
+            "message": "工资执行期间使用 YYYY-MM"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "奖金基数必须经财务核实。审批通过形成可追溯的工资调整来源，不直接改写已确认工资或执行银行付款。",
+          "summaryFields": [
+            "title",
+            "person",
+            "period",
+            "apply_period",
+            "effective_score",
+            "amount"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "person",
+                "period",
+                "apply_period",
+                "effective_score",
+                "amount",
+                "status"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            },
+            {
+              "id": "score",
+              "label": "核对奖金",
+              "source": "SELF",
+              "op": "SUM",
+              "field": "amount",
+              "unit": "元",
+              "icon": "chart",
+              "tone": "teal"
+            }
+          ],
+          "createLabel": "新建绩效奖金核对",
+          "sourceNotice": "奖金基数必须经财务核实。审批通过形成可追溯的工资调整来源，不直接改写已确认工资或执行银行付款。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "statusField": "status",
+          "workflowId": "pm_reward_approval"
+        },
+        "recordSources": [
+          {
+            "id": "result",
+            "name": "读取正式发布结果",
+            "modelId": "pm_result",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "result"
+              },
+              {
+                "field": "status",
+                "op": "EQ",
+                "value": "已发布"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "person",
+                "op": "VALUE",
+                "field": "person"
+              },
+              {
+                "target": "manager",
+                "op": "VALUE",
+                "field": "manager"
+              },
+              {
+                "target": "department",
+                "op": "VALUE",
+                "field": "department"
+              },
+              {
+                "target": "cycle",
+                "op": "VALUE",
+                "field": "cycle"
+              },
+              {
+                "target": "scheme",
+                "op": "VALUE",
+                "field": "scheme"
+              },
+              {
+                "target": "period",
+                "op": "VALUE",
+                "field": "period"
+              },
+              {
+                "target": "original_score",
+                "op": "VALUE",
+                "field": "final_score"
+              },
+              {
+                "target": "original_coefficient",
+                "op": "VALUE",
+                "field": "coefficient"
+              }
+            ]
+          },
+          {
+            "id": "appeal",
+            "name": "已批准申诉裁决",
+            "modelId": "pm_appeal",
+            "version": 1,
+            "mode": "ONE",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "$id",
+                "op": "EQ",
+                "source": "appeal"
+              },
+              {
+                "field": "result",
+                "op": "EQ",
+                "source": "result"
+              },
+              {
+                "field": "$approval",
+                "op": "EQ",
+                "value": "APPROVED"
+              }
+            ],
+            "mappings": [
+              {
+                "target": "corrected_score",
+                "op": "VALUE",
+                "field": "final_score"
+              },
+              {
+                "target": "corrected_coefficient",
+                "op": "VALUE",
+                "field": "coefficient"
+              }
+            ],
+            "when": {
+              "field": "has_appeal",
+              "value": "是"
+            }
+          },
+          {
+            "id": "no_appeal",
+            "name": "待处理或生效申诉检查",
+            "modelId": "pm_appeal",
+            "version": 1,
+            "mode": "ASSERT_EMPTY",
+            "empty": "ERROR",
+            "requireAll": false,
+            "conditions": [
+              {
+                "field": "result",
+                "op": "EQ",
+                "source": "result"
+              },
+              {
+                "field": "$approval",
+                "op": "IN",
+                "value": [
+                  "PENDING",
+                  "APPROVED"
+                ]
+              }
+            ],
+            "mappings": [],
+            "when": {
+              "field": "has_appeal",
+              "value": "否"
+            },
+            "message": "存在进行中或已批准的申诉，须完成裁决并采用正确结果"
+          }
+        ]
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "PEOPLE_EXECUTIVE",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW",
+        "PAYROLL_OPERATOR"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW",
+        "PAYROLL_OPERATOR"
+      ],
+      "personal": false
+    },
+    {
+      "id": "pm_template",
+      "name": "岗位目标模板",
+      "section": "制度与指标",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "job",
+            "label": "适用岗位",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "items",
+            "label": "参考目标与权重",
+            "type": "subtable",
+            "required": true,
+            "width": 3,
+            "options": [],
+            "config": {
+              "fields": [
+                {
+                  "key": "code",
+                  "label": "目标编码",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "indicator",
+                  "label": "参考指标",
+                  "type": "reference",
+                  "required": false,
+                  "width": 1,
+                  "options": [],
+                  "config": {
+                    "source": "MODEL",
+                    "target": "pm_indicator"
+                  }
+                },
+                {
+                  "key": "objective",
+                  "label": "目标与验收标准",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "weight",
+                  "label": "权重 %",
+                  "type": "number",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "target",
+                  "label": "目标值 / 交付物",
+                  "type": "text",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                },
+                {
+                  "key": "due",
+                  "label": "目标截止",
+                  "type": "date",
+                  "required": true,
+                  "width": 1,
+                  "options": []
+                }
+              ]
+            }
+          },
+          {
+            "key": "weight_total",
+            "label": "权重合计 %",
+            "type": "number",
+            "required": false,
+            "width": 1,
+            "options": [],
+            "calculation": {
+              "op": "SUM",
+              "table": "items",
+              "field": "weight",
+              "scale": 2
+            }
+          },
+          {
+            "key": "alignment",
+            "label": "目标沟通与资源支持",
+            "type": "textarea",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "status",
+            "label": "模板状态",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "草稿",
+              "启用",
+              "停用"
+            ]
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 170
+            },
+            {
+              "field": "job",
+              "width": 170
+            },
+            {
+              "field": "weight_total",
+              "width": 170
+            },
+            {
+              "field": "status",
+              "width": 170
+            }
+          ],
+          "filters": [
+            "status"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title"
+          ],
+          "mobile": {
+            "fields": [
+              "title",
+              "job",
+              "weight_total",
+              "status"
+            ],
+            "showApproval": true,
+            "showNumber": true,
+            "showUpdatedAt": true,
+            "showActions": true
+          }
+        },
+        "presentation": {
+          "density": "comfortable",
+          "columns": 3,
+          "rules": [],
+          "horizontalPadding": 24,
+          "mobileHorizontalPadding": 12
+        },
+        "constraints": [
+          {
+            "type": "RANGE",
+            "field": "weight_total",
+            "min": 100,
+            "max": 100,
+            "message": "weight_total 必须在 100–100 之间"
+          },
+          {
+            "type": "TABLE_MATCH",
+            "rows": "items",
+            "targetRows": "items",
+            "field": "code",
+            "mappings": {
+              "code": "code",
+              "indicator": "indicator",
+              "objective": "objective",
+              "weight": "weight",
+              "target": "target",
+              "due": "due"
+            },
+            "message": "目标必须逐项完整填写；不得新增、删除、重复或更改已确认的目标和权重"
+          }
+        ],
+        "workspace": {
+          "eyebrow": "人事管理 / 绩效管理",
+          "subtitle": "选择模板后点击“创建我的目标”，再选择本期周期、主管和部门。参考目标必须按实际岗位沟通，不能把样例标准直接当正式考核制度。",
+          "summaryFields": [
+            "title",
+            "job",
+            "weight_total",
+            "status"
+          ],
+          "views": [
+            {
+              "id": "main",
+              "name": "全部记录",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "job",
+                "weight_total",
+                "status"
+              ]
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "count",
+              "label": "当前范围",
+              "source": "SELF",
+              "op": "COUNT",
+              "unit": "条",
+              "icon": "chart",
+              "tone": "blue"
+            }
+          ],
+          "createLabel": "新建岗位目标模板",
+          "sourceNotice": "选择模板后点击“创建我的目标”，再选择本期周期、主管和部门。参考目标必须按实际岗位沟通，不能把样例标准直接当正式考核制度。",
+          "appearance": {
+            "icon": "chart",
+            "accent": "blue",
+            "density": "comfortable",
+            "metricRows": 1,
+            "mobileMetricRows": 1
+          },
+          "statusField": "status"
+        }
+      },
+      "description": "绩效管理 · 后台菜单、建模、流程、权限、门户配置。通用制度示例可调整。",
+      "readRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "createRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ],
+      "personal": false
+    }
+  ],
+  "actions": [
+    {
+      "id": "pm_start_self",
+      "name": "开始自评",
+      "modelId": "pm_goal",
+      "modelVersion": 1,
+      "definition": {
+        "type": "CREATE_BUNDLE",
+        "placement": "DETAIL",
+        "confirm": "将创建关联草稿，填写完整后提交审批；重复办理会被校验拦截。",
+        "steps": [
+          {
+            "id": "draft",
+            "targetModel": "pm_self",
+            "targetVersion": 1,
+            "draft": true,
+            "fields": {
+              "title": {
+                "source": "title"
+              },
+              "goal": {
+                "context": "RECORD"
+              },
+              "scores": {
+                "source": "items"
+              }
+            }
+          }
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ]
+    },
+    {
+      "id": "pm_start_review",
+      "name": "发起主管评价",
+      "modelId": "pm_self",
+      "modelVersion": 1,
+      "definition": {
+        "type": "CREATE_BUNDLE",
+        "placement": "DETAIL",
+        "confirm": "将创建关联草稿，填写完整后提交审批；重复办理会被校验拦截。",
+        "steps": [
+          {
+            "id": "draft",
+            "targetModel": "pm_review",
+            "targetVersion": 1,
+            "draft": true,
+            "fields": {
+              "title": {
+                "source": "title"
+              },
+              "self_review": {
+                "context": "RECORD"
+              },
+              "scores": {
+                "source": "basis"
+              }
+            }
+          }
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "PM_MANAGER",
+        "ADMIN",
+        "PM_REVIEW"
+      ]
+    },
+    {
+      "id": "pm_start_calibration",
+      "name": "发起校准与发布",
+      "modelId": "pm_review",
+      "modelVersion": 1,
+      "definition": {
+        "type": "CREATE_BUNDLE",
+        "placement": "DETAIL",
+        "confirm": "将创建关联草稿，填写完整后提交审批；重复办理会被校验拦截。",
+        "steps": [
+          {
+            "id": "draft",
+            "targetModel": "pm_calibration",
+            "targetVersion": 1,
+            "draft": true,
+            "fields": {
+              "title": {
+                "source": "title"
+              },
+              "review": {
+                "context": "RECORD"
+              },
+              "adjustment": {
+                "value": 0
+              }
+            }
+          }
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "PM_REVIEW"
+      ]
+    },
+    {
+      "id": "pm_publish_result",
+      "name": "批准并发布绩效结果",
+      "modelId": "pm_calibration",
+      "modelVersion": 1,
+      "definition": {
+        "type": "CREATE_RECORD",
+        "placement": "HOOK",
+        "targetModel": "pm_result",
+        "targetVersion": 1,
+        "fields": {
+          "title": {
+            "source": "title"
+          },
+          "goal": {
+            "source": "goal"
+          },
+          "person": {
+            "source": "person"
+          },
+          "manager": {
+            "source": "manager"
+          },
+          "department": {
+            "source": "department"
+          },
+          "cycle": {
+            "source": "cycle"
+          },
+          "scheme": {
+            "source": "scheme"
+          },
+          "period": {
+            "source": "period"
+          },
+          "manager_score": {
+            "source": "manager_score"
+          },
+          "adjustment": {
+            "source": "adjustment"
+          },
+          "final_score": {
+            "source": "final_score"
+          },
+          "grade": {
+            "source": "grade"
+          },
+          "coefficient": {
+            "source": "coefficient"
+          },
+          "strengths": {
+            "source": "strengths"
+          },
+          "development": {
+            "source": "development"
+          },
+          "reason": {
+            "source": "reason"
+          },
+          "release_on": {
+            "source": "release_on"
+          },
+          "calibration": {
+            "context": "RECORD"
+          },
+          "status": {
+            "value": "已发布"
+          }
+        }
+      },
+      "roles": [
+        "ADMIN",
+        "PM_COMMITTEE"
+      ]
+    },
+    {
+      "id": "pm_progress_update",
+      "name": "登记改进进度",
+      "modelId": "pm_improvement",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "进行中"
+          }
+        },
+        "afterApprovalFields": [
+          "status"
+        ],
+        "confirm": "将状态置为进行中，保留已批准的改进方案。"
+      },
+      "roles": [
+        "ADMIN",
+        "PM_MANAGER",
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ]
+    },
+    {
+      "id": "pm_finish",
+      "name": "完成改进验收",
+      "modelId": "pm_improvement",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "status": {
+            "value": "已完成"
+          }
+        },
+        "afterApprovalFields": [
+          "status"
+        ],
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "进行中"
+          }
+        ],
+        "confirm": "请先在过程跟进中登记验收依据，再确认完成。"
+      },
+      "roles": [
+        "ADMIN",
+        "PM_MANAGER",
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ]
+    },
+    {
+      "id": "pm_delegate",
+      "name": "核对考核组织范围",
+      "modelId": "pm_cycle",
+      "modelVersion": 1,
+      "definition": {
+        "type": "SET_FIELDS",
+        "placement": "DETAIL",
+        "fields": {
+          "scope": {
+            "source": "scope"
+          }
+        },
+        "confirm": "确认已核对本期考核范围。"
+      },
+      "roles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ]
+    },
+    {
+      "id": "pm_from_template",
+      "name": "创建我的目标",
+      "modelId": "pm_template",
+      "modelVersion": 1,
+      "definition": {
+        "type": "CREATE_BUNDLE",
+        "placement": "DETAIL",
+        "confirm": "将创建关联草稿，填写完整后提交审批；重复办理会被校验拦截。",
+        "steps": [
+          {
+            "id": "draft",
+            "targetModel": "pm_goal",
+            "targetVersion": 1,
+            "draft": true,
+            "fields": {
+              "title": {
+                "source": "title"
+              },
+              "items": {
+                "source": "items"
+              },
+              "alignment": {
+                "source": "alignment"
+              },
+              "person": {
+                "context": "ACTOR"
+              }
+            }
+          }
+        ],
+        "conditions": [
+          {
+            "field": "status",
+            "op": "EQ",
+            "value": "启用"
+          }
+        ]
+      },
+      "roles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "pm_goal_approval",
+      "name": "绩效目标确认",
+      "definition": {
+        "modelId": "pm_goal",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nstep1",
+            "name": "直属主管确认目标",
+            "approver": {
+              "type": "FORM_PERSON",
+              "field": "manager"
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "manager": "READ",
+              "department": "READ",
+              "cycle": "READ",
+              "scheme": "READ",
+              "period": "READ",
+              "items": "READ",
+              "weight_total": "READ",
+              "alignment": "READ",
+              "attachments": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "opinion": {
+              "required": "ALL",
+              "hideHistory": false,
+              "visibleNodes": [],
+              "hidePeer": false,
+              "placeholder": "请记录评价事实、复核依据或处理意见",
+              "phrases": [
+                "目标与权重已达成共识",
+                "证据已核实，同意本次评价",
+                "请补充事实依据后重新提交"
+              ]
+            }
+          },
+          {
+            "id": "nstep2",
+            "name": "员工签署目标",
+            "approver": {
+              "type": "FORM_PERSON",
+              "field": "person"
+            },
+            "approverPolicy": {
+              "self": "ALLOW"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "person": "READ",
+              "manager": "READ",
+              "department": "READ",
+              "cycle": "READ",
+              "scheme": "READ",
+              "period": "READ",
+              "items": "READ",
+              "weight_total": "READ",
+              "alignment": "READ",
+              "attachments": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "opinion": {
+              "required": "ALL",
+              "hideHistory": false,
+              "visibleNodes": [],
+              "hidePeer": false,
+              "placeholder": "请记录评价事实、复核依据或处理意见",
+              "phrases": [
+                "目标与权重已达成共识",
+                "证据已核实，同意本次评价",
+                "请补充事实依据后重新提交"
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ]
+    },
+    {
+      "id": "pm_self_approval",
+      "name": "员工自评与证据核实",
+      "definition": {
+        "modelId": "pm_self",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nstep1",
+            "name": "直属主管核实证据",
+            "approver": {
+              "type": "FORM_PERSON",
+              "field": "manager"
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "goal": "READ",
+              "person": "READ",
+              "manager": "READ",
+              "department": "READ",
+              "cycle": "READ",
+              "scheme": "READ",
+              "period": "READ",
+              "basis": "READ",
+              "scores": "READ",
+              "total": "READ",
+              "summary": "READ",
+              "support": "READ",
+              "attachments": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "opinion": {
+              "required": "ALL",
+              "hideHistory": false,
+              "visibleNodes": [],
+              "hidePeer": false,
+              "placeholder": "请记录评价事实、复核依据或处理意见",
+              "phrases": [
+                "目标与权重已达成共识",
+                "证据已核实，同意本次评价",
+                "请补充事实依据后重新提交"
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ]
+    },
+    {
+      "id": "pm_review_approval",
+      "name": "主管评分复核",
+      "definition": {
+        "modelId": "pm_review",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nstep1",
+            "name": "HR 核实评分依据",
+            "approver": {
+              "type": "ROLE",
+              "id": "PM_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "self_review": "READ",
+              "goal": "READ",
+              "person": "READ",
+              "manager": "READ",
+              "department": "READ",
+              "cycle": "READ",
+              "scheme": "READ",
+              "period": "READ",
+              "basis": "READ",
+              "self_scores": "READ",
+              "scores": "READ",
+              "total": "READ",
+              "strengths": "READ",
+              "gaps": "READ",
+              "attachments": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "opinion": {
+              "required": "ALL",
+              "hideHistory": false,
+              "visibleNodes": [],
+              "hidePeer": false,
+              "placeholder": "请记录评价事实、复核依据或处理意见",
+              "phrases": [
+                "目标与权重已达成共识",
+                "证据已核实，同意本次评价",
+                "请补充事实依据后重新提交"
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "PM_MANAGER",
+        "PM_REVIEW"
+      ]
+    },
+    {
+      "id": "pm_calibration_approval",
+      "name": "绩效结果发布审批",
+      "definition": {
+        "modelId": "pm_calibration",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nstep1",
+            "name": "绩效委员会批准发布",
+            "approver": {
+              "type": "ROLE",
+              "id": "PM_COMMITTEE",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "review": "READ",
+              "goal": "READ",
+              "person": "READ",
+              "manager": "READ",
+              "department": "READ",
+              "cycle": "READ",
+              "scheme": "READ",
+              "period": "READ",
+              "manager_score": "READ",
+              "adjustment": "READ",
+              "final_score": "READ",
+              "reason": "READ",
+              "strengths": "READ",
+              "development": "READ",
+              "release_on": "READ",
+              "grade_rule": "READ",
+              "grade": "READ",
+              "minimum": "READ",
+              "maximum": "READ",
+              "coefficient": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "opinion": {
+              "required": "ALL",
+              "hideHistory": false,
+              "visibleNodes": [],
+              "hidePeer": false,
+              "placeholder": "请记录评价事实、复核依据或处理意见",
+              "phrases": [
+                "目标与权重已达成共识",
+                "证据已核实，同意本次评价",
+                "请补充事实依据后重新提交"
+              ]
+            },
+            "hooks": {
+              "after": [
+                {
+                  "id": "pm_publish_result",
+                  "version": 1
+                }
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "PM_REVIEW"
+      ]
+    },
+    {
+      "id": "pm_ack_approval",
+      "name": "绩效面谈确认",
+      "definition": {
+        "modelId": "pm_ack",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nstep1",
+            "name": "主管确认面谈记录",
+            "approver": {
+              "type": "FORM_PERSON",
+              "field": "manager"
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "result": "READ",
+              "person": "READ",
+              "manager": "READ",
+              "department": "READ",
+              "cycle": "READ",
+              "scheme": "READ",
+              "period": "READ",
+              "interview_on": "READ",
+              "attitude": "READ",
+              "summary": "READ",
+              "plan": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "opinion": {
+              "required": "ALL",
+              "hideHistory": false,
+              "visibleNodes": [],
+              "hidePeer": false,
+              "placeholder": "请记录评价事实、复核依据或处理意见",
+              "phrases": [
+                "目标与权重已达成共识",
+                "证据已核实，同意本次评价",
+                "请补充事实依据后重新提交"
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ]
+    },
+    {
+      "id": "pm_appeal_approval",
+      "name": "绩效申诉复核",
+      "definition": {
+        "modelId": "pm_appeal",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nstep1",
+            "name": "HR 核实争议事实",
+            "approver": {
+              "type": "ROLE",
+              "id": "PM_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "result": "READ",
+              "person": "READ",
+              "manager": "READ",
+              "department": "READ",
+              "cycle": "READ",
+              "scheme": "READ",
+              "period": "READ",
+              "final_score": "READ",
+              "reason": "READ",
+              "attachments": "READ",
+              "resolution": "EDIT",
+              "grade_rule": "READ",
+              "grade": "READ",
+              "minimum": "READ",
+              "maximum": "READ",
+              "coefficient": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "opinion": {
+              "required": "ALL",
+              "hideHistory": false,
+              "visibleNodes": [],
+              "hidePeer": false,
+              "placeholder": "请记录评价事实、复核依据或处理意见",
+              "phrases": [
+                "目标与权重已达成共识",
+                "证据已核实，同意本次评价",
+                "请补充事实依据后重新提交"
+              ]
+            }
+          },
+          {
+            "id": "nstep2",
+            "name": "委员会独立裁决",
+            "approver": {
+              "type": "ROLE",
+              "id": "PM_COMMITTEE",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "result": "READ",
+              "person": "READ",
+              "manager": "READ",
+              "department": "READ",
+              "cycle": "READ",
+              "scheme": "READ",
+              "period": "READ",
+              "final_score": "READ",
+              "reason": "READ",
+              "attachments": "READ",
+              "resolution": "EDIT",
+              "grade_rule": "READ",
+              "grade": "READ",
+              "minimum": "READ",
+              "maximum": "READ",
+              "coefficient": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "opinion": {
+              "required": "ALL",
+              "hideHistory": false,
+              "visibleNodes": [],
+              "hidePeer": false,
+              "placeholder": "请记录评价事实、复核依据或处理意见",
+              "phrases": [
+                "目标与权重已达成共识",
+                "证据已核实，同意本次评价",
+                "请补充事实依据后重新提交"
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "EMPLOYEE",
+        "PM_OPERATOR",
+        "PM_MANAGER",
+        "PM_REVIEW",
+        "PM_COMMITTEE",
+        "PM_EXECUTIVE",
+        "HR_OPERATOR",
+        "HR_REVIEW",
+        "PAYROLL_OPERATOR",
+        "PAYROLL_REVIEW",
+        "PEOPLE_EXECUTIVE"
+      ]
+    },
+    {
+      "id": "pm_improvement_approval",
+      "name": "绩效改进计划确认",
+      "definition": {
+        "modelId": "pm_improvement",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nstep1",
+            "name": "员工确认改进计划",
+            "approver": {
+              "type": "FORM_PERSON",
+              "field": "person"
+            },
+            "approverPolicy": {
+              "self": "ALLOW"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "result": "READ",
+              "person": "READ",
+              "manager": "READ",
+              "department": "READ",
+              "cycle": "READ",
+              "scheme": "READ",
+              "period": "READ",
+              "start": "READ",
+              "end": "READ",
+              "problem": "READ",
+              "actions": "READ",
+              "status": "READ",
+              "outcome": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "opinion": {
+              "required": "ALL",
+              "hideHistory": false,
+              "visibleNodes": [],
+              "hidePeer": false,
+              "placeholder": "请记录评价事实、复核依据或处理意见",
+              "phrases": [
+                "目标与权重已达成共识",
+                "证据已核实，同意本次评价",
+                "请补充事实依据后重新提交"
+              ]
+            }
+          },
+          {
+            "id": "nstep2",
+            "name": "主管确认支持与验收",
+            "approver": {
+              "type": "FORM_PERSON",
+              "field": "manager"
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "result": "READ",
+              "person": "READ",
+              "manager": "READ",
+              "department": "READ",
+              "cycle": "READ",
+              "scheme": "READ",
+              "period": "READ",
+              "start": "READ",
+              "end": "READ",
+              "problem": "READ",
+              "actions": "READ",
+              "status": "READ",
+              "outcome": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "opinion": {
+              "required": "ALL",
+              "hideHistory": false,
+              "visibleNodes": [],
+              "hidePeer": false,
+              "placeholder": "请记录评价事实、复核依据或处理意见",
+              "phrases": [
+                "目标与权重已达成共识",
+                "证据已核实，同意本次评价",
+                "请补充事实依据后重新提交"
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "PM_MANAGER",
+        "PM_OPERATOR",
+        "PM_REVIEW"
+      ]
+    },
+    {
+      "id": "pm_reward_approval",
+      "name": "绩效奖金财务复核",
+      "definition": {
+        "modelId": "pm_reward",
+        "modelVersion": 1,
+        "nodes": [
+          {
+            "id": "nstep1",
+            "name": "薪酬复核人核对来源与金额",
+            "approver": {
+              "type": "ROLE",
+              "id": "PAYROLL_REVIEW",
+              "includeDescendants": false
+            },
+            "approverPolicy": {
+              "self": "EXCLUDE"
+            },
+            "condition": null,
+            "fields": {
+              "title": "READ",
+              "result": "READ",
+              "person": "READ",
+              "manager": "READ",
+              "department": "READ",
+              "cycle": "READ",
+              "scheme": "READ",
+              "period": "READ",
+              "has_appeal": "READ",
+              "appeal": "READ",
+              "original_score": "READ",
+              "original_coefficient": "READ",
+              "corrected_score": "READ",
+              "corrected_coefficient": "READ",
+              "effective_score": "READ",
+              "effective_coefficient": "READ",
+              "apply_period": "READ",
+              "group": "READ",
+              "base_amount": "READ",
+              "amount": "READ",
+              "basis": "READ",
+              "status": "READ"
+            },
+            "before": [
+              "VALIDATE_FORM"
+            ],
+            "after": [
+              "RECORD_CHECKPOINT"
+            ],
+            "approvalMode": "ANY",
+            "opinion": {
+              "required": "ALL",
+              "hideHistory": false,
+              "visibleNodes": [],
+              "hidePeer": false,
+              "placeholder": "请记录评价事实、复核依据或处理意见",
+              "phrases": [
+                "目标与权重已达成共识",
+                "证据已核实，同意本次评价",
+                "请补充事实依据后重新提交"
+              ]
+            }
+          }
+        ],
+        "beforeSubmit": [
+          "VALIDATE_FORM"
+        ],
+        "afterComplete": [
+          "WRITE_STATUS"
+        ]
+      },
+      "startRoles": [
+        "ADMIN",
+        "PM_OPERATOR",
+        "PM_REVIEW",
+        "PAYROLL_OPERATOR"
+      ]
+    }
+  ]
+}

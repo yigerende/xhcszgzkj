@@ -1,0 +1,65 @@
+<script setup lang="ts">
+import {computed,ref,watch,onMounted,onBeforeUnmount} from 'vue'
+import {ElMessage} from 'element-plus'
+import Icon from '../../../../packages/shared/Icon.vue'
+import {portalThemeSuites,portalThemeSuite,type PortalThemeSuite} from '../../../../packages/shared/portal-themes'
+import {api} from '../../../../packages/shared/api'
+import {useAuth} from '../../../../packages/shared/auth'
+import {applyBranding,type BrandDisplay} from '../../../../packages/shared/branding'
+import {adminGroups} from '../../../../packages/shared/catalog'
+import {clientUrl} from '../../../../packages/shared/assistant/urls'
+import '../../../../packages/shared/collaboration.css'
+const auth=useAuth(),selected=ref<PortalThemeSuite>('clarity'),active=ref<PortalThemeSuite>('current')
+const version=ref(0),busy=ref(false),error=ref(''),surface=ref('portal'),path=ref('/'),dark=ref(false),frame=ref<HTMLIFrameElement>(),ready=ref(false),slow=ref(false),expanded=ref(false),stage=ref<HTMLElement>(),stageWidth=ref(1000)
+const current=computed(()=>portalThemeSuites.find(s=>s.id===selected.value)!)
+const activeName=computed(()=>portalThemeSuites.find(s=>s.id===active.value)!.name)
+const mobile=computed(()=>surface.value==='mobile'||surface.value==='assistant-mobile')
+const previewWidth=computed(()=>mobile.value?390:1366),previewHeight=computed(()=>mobile.value?844:900)
+const previewScale=computed(()=>Math.min(1,Math.max(0.1,(stageWidth.value-32)/(previewWidth.value+(mobile.value?14:0)))))
+let sizeObserver:ResizeObserver|undefined
+const surfaces=[{id:'portal',name:'员工 PC',icon:'monitor'},{id:'mobile',name:'员工手机',icon:'phone'},{id:'admin',name:'管理后台',icon:'settings'},{id:'assistant',name:'Agent PC',icon:'sparkles'},{id:'assistant-mobile',name:'Agent 手机',icon:'phone'}]
+const pages=computed(()=>surface.value==='admin'?adminGroups.flatMap(g=>g.items).filter(m=>!['/system-themes','/mobile-preview'].includes(m.path)):surface.value.startsWith('assistant')?[{path:'',name:'助手工作空间'}]:[{path:'/',name:'默认公司门户'},...(auth.user?.menus||[]).filter(m=>m.path&&m.path!=='/'&&!m.path.startsWith('/manage/')&&m.displayArea!=='HIDDEN')].filter((m,i,a)=>a.findIndex(x=>x.path===m.path)===i))
+const src=computed(()=>{
+ const address=surface.value==='admin'?location.origin:clientUrl(surface.value as 'portal'|'mobile'|'assistant'|'assistant-mobile')
+ if(!address)return ''
+ const base=new URL(address),target=new URL(surface.value.startsWith('assistant')?base.pathname:base.pathname.replace(/\/$/,'')+path.value,base.origin)
+ target.searchParams.set('systemThemePreview',selected.value);target.searchParams.set('themeAppearance',dark.value?'dark':'light');return target.href
+})
+let timer:ReturnType<typeof setTimeout>|undefined
+function waiting(){if(stage.value)stage.value.scrollTop=0;ready.value=false;slow.value=false;clearTimeout(timer);timer=setTimeout(()=>slow.value=true,15000)}
+function previewReady(event:MessageEvent){if(!src.value||event.source!==frame.value?.contentWindow||event.origin!==new URL(src.value).origin||event.data?.type!=='xhc-system-theme-preview-ready')return;ready.value=true;clearTimeout(timer)}
+watch(surface,()=>path.value=surface.value.startsWith('assistant')?'':'/')
+watch(src,waiting,{immediate:true})
+async function load(){busy.value=true;error.value='';try{const r=await api<{version:number;suite:string}>('/admin/system-theme');version.value=r.version;active.value=portalThemeSuite(r.suite)}catch(e){error.value=(e as Error).message}finally{busy.value=false}}
+async function apply(){if(busy.value||selected.value===active.value)return;busy.value=true;error.value='';try{const r=await api<BrandDisplay>('/admin/system-theme',{method:'PUT',body:JSON.stringify({version:version.value,suite:selected.value})});version.value=r.version;active.value=portalThemeSuite(r.systemThemeSuite);applyBranding(r);ElMessage.success('系统主题已应用，各端重新打开或返回页面时同步')}catch(e){error.value=(e as Error).message}finally{busy.value=false}}
+onMounted(()=>{window.addEventListener('message',previewReady);sizeObserver=new ResizeObserver(entries=>{stageWidth.value=entries[0]?.contentRect.width||1000});if(stage.value)sizeObserver.observe(stage.value);void load()})
+onBeforeUnmount(()=>{sizeObserver?.disconnect();clearTimeout(timer);window.removeEventListener('message',previewReady)})
+</script>
+<template>
+ <div class="cw system-theme-library">
+  <header class="cw-header"><div><h1>系统主题套装</h1><p>两套独立的工作空间布局，统一切换桌面、手机、后台与 Agent。</p></div><div class="st-live"><i/><span>当前使用<b>{{activeName}}</b></span></div></header>
+  <div class="st-options" role="group" aria-label="选择系统主题套装">
+   <button v-for="s in portalThemeSuites" :key="s.id" :aria-pressed="selected===s.id" :class="{selected:selected===s.id}" @click="selected=s.id">
+    <div class="st-card-top"><span class="st-colors"><i v-for="c in s.colors" :key="c" :style="{background:c}"/></span><span class="st-badge">{{active===s.id?'正在使用':s.label}}</span><Icon v-if="selected===s.id" name="check"/></div>
+    <h2>{{s.name}}</h2><p>{{s.description}}</p><div class="st-mini" :class="s.id" aria-hidden="true"><aside><i/><i/><i/><i/></aside><div><header/><section><i/><i/><i/></section><footer><i/><i/><i/></footer></div></div>
+    <span class="st-card-foot">员工 PC · 手机 · 管理后台 · Agent <span>浅色 / 深色</span></span>
+   </button>
+  </div><div class="st-differences" v-if="selected!=='current'"><span><Icon name="grid"/>白色导航与清晰分组</span><span><Icon name="table"/>紧凑工作表与轻量工具栏</span><span><Icon name="phone"/>手机双列入口</span><span><Icon name="sparkles"/>统一图标与组件层级</span></div>
+  <div class="st-apply"><div><b>{{current.name}}</b><p>选择下方页面查看效果，满意后应用到整个系统。</p></div><button class="cw-btn primary" :disabled="busy||!version||selected===active||!auth.can('branding:write')" @click="apply">{{busy?'正在处理…':selected===active?'当前正在使用':'应用到整个系统'}}</button></div>
+  <p v-if="error" class="cw-error" role="alert">{{error}} <button class="cw-btn" :disabled="busy" @click="load">重新加载配置</button></p>
+  <section class="st-preview" :class="{expanded}">
+   <header class="st-preview-toolbar"><div class="st-surfaces" role="group" aria-label="预览客户端"><button v-for="s in surfaces" :key="s.id" :aria-pressed="surface===s.id" @click="surface=s.id"><Icon :name="s.icon"/>{{s.name}}</button></div><div class="st-preview-tools"><el-select v-model="path" filterable aria-label="预览页面" placeholder="搜索页面"><el-option v-for="m in pages" :key="m.path!" :value="m.path!" :label="m.name"/></el-select><div class="st-segment"><button :aria-pressed="!dark" @click="dark=false">浅色</button><button :aria-pressed="dark" @click="dark=true">深色</button></div><button class="cw-btn st-expand" @click="expanded=!expanded">{{expanded?'收起预览':'放大预览'}}</button></div></header>
+   <div ref="stage" class="st-stage" :class="{mobile,dark}"><p v-if="!src" class="st-status">请先在部署配置中设置该客户端地址。</p><p v-else-if="slow&&!ready" class="st-status">预览尚未就绪，请确认对应客户端已启动，且使用同一域名登录。</p><p v-else-if="!ready" class="st-status">正在打开真实工作页面…</p><div v-if="src" class="st-device" :style="{width:(previewWidth+(mobile?14:0))*previewScale+'px',height:(previewHeight+(mobile?14:0))*previewScale+'px'}"><iframe ref="frame" :style="{width:previewWidth+'px',height:previewHeight+'px',transform:`scale(${previewScale})`}" :key="src" :src="src" :title="'系统主题只读预览 — '+surfaces.find(s=>s.id===surface)?.name" :class="{mobile}"/></div></div>
+   <footer><span>真实页面 · 当前账号权限 · 只读预览</span><span>业务配置与数据继续由原有引擎管理</span></footer>
+  </section>
+ </div>
+</template>
+<style scoped>
+.system-theme-library{max-width:1660px;margin:auto}.st-live{align-self:center;display:flex;align-items:center;gap:10px;font-size:11px;color:#849096}.st-live i{width:7px;height:7px;border-radius:50%;background:#3b9479}.st-live b{display:block;color:#4b666b;font-size:12px;margin-top:5px}.st-options{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}.st-options>button{text-align:left;border:1px solid #e0e6ea;border-radius:18px;background:#fff;padding:23px 25px;color:#293b47;cursor:pointer;font:inherit}.st-options>button.selected{border-color:#729bf3;box-shadow:0 0 0 3px #356be812}.st-card-top{display:flex;gap:10px;align-items:center}.st-colors{display:flex;margin-right:auto}.st-colors i{width:25px;height:25px;border:2px solid white;border-radius:50%;margin-right:-5px;box-shadow:0 0 0 1px #e2e8eb}.st-badge{font-size:10px;color:#356be8;background:#edf3ff;border-radius:20px;padding:5px 10px}.st-card-top>.icon{width:17px;color:#356be8}.st-options h2{font-size:19px;font-weight:600;margin:18px 0 9px}.st-options p{font-size:12px;line-height:1.8;color:#76818d;margin:0}.st-card-foot{display:flex;gap:15px;font-size:10px;color:#85929e;margin-top:16px}.st-card-foot>span{margin-left:auto;white-space:nowrap}.st-mini{display:flex;height:110px;margin-top:20px;gap:10px;background:#f0f3f9;border:1px solid #e5e9f0;border-radius:8px;overflow:hidden;padding:10px}.st-mini aside{width:55px;background:#213655;border-radius:4px;padding:10px 6px}.st-mini i{display:block;height:5px;border-radius:4px;background:#c0d3ee;margin-bottom:9px}.st-mini>div{flex:1}.st-mini header{height:10px;background:#c9d8f0;width:38%;border-radius:4px;margin:3px 0 12px}.st-mini section{display:flex;gap:8px}.st-mini section i{flex:1;height:27px;background:#fff;border-radius:4px}.st-mini footer{background:white;padding:5px 10px;border-radius:4px}.st-mini footer i{height:3px;background:#e4eaf4;margin:5px 0}.st-mini.clarity{background:#f5f7fb;border-color:#e3eaf5;gap:16px}.st-mini.clarity aside{background:#fff;width:66px}.st-mini.clarity aside i{background:#d8e4fa}.st-mini.clarity aside i:first-child{background:#aac3f7;height:12px}.st-mini.clarity header{background:#bfd1f8}.st-mini.clarity section i{border-radius:8px}.st-mini.clarity section i:first-child{background:#e9f0ff}.st-mini.clarity section i:nth-child(2){background:#e4e8f6}.st-mini.clarity footer{border-radius:7px}.st-apply{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 22px;padding:4px 2px}.st-apply b{font-size:14px}.st-apply p{font-size:12px;color:#84929a;margin:7px 0 0}.st-apply .cw-btn{padding:11px 20px;white-space:nowrap}.st-preview{border:1px solid #e0e6ec;border-radius:18px;overflow:hidden;background:#fff}.st-preview-toolbar{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.st-surfaces{display:flex;gap:3px;flex-wrap:wrap}.st-surfaces button{background:transparent;color:#7c8b92;border:0;border-radius:8px;padding:10px;display:flex;align-items:center;gap:6px;font:inherit;font-size:12px;cursor:pointer}.st-surfaces button[aria-pressed=true]{background:#edf3ff;color:#356be8}.st-surfaces svg{width:15px;height:15px}.st-preview-tools{display:flex;gap:10px;align-items:center}.st-preview-tools select{padding:8px;border:1px solid #e0e6ec;border-radius:8px;background:#fff;color:#5e6e7a;font-size:12px;max-width:240px}.st-segment{display:flex;background:#f0f3f5;border-radius:8px;padding:3px}.st-segment button{border:0;background:none;color:#81909b;border-radius:6px;padding:7px 10px;font:inherit;font-size:11px;cursor:pointer}.st-segment button[aria-pressed=true]{background:#fff;color:#30494b;box-shadow:0 1px 3px #15373513}.st-stage{background:#e9edef;padding:16px;position:relative}.st-device{position:relative;margin:auto}.st-stage iframe{position:absolute;left:0;top:0;transform-origin:top left;border:0;border-radius:10px;background:#f5f6f8;display:block;margin:auto;box-shadow:0 4px 22px #203e5012}.st-stage.mobile{padding:27px 12px}.st-stage iframe.mobile{border:7px solid #25323b;border-radius:30px;box-sizing:content-box}.st-stage.dark{background:#202b33}.st-status{color:#546f75;text-align:center;font-size:12px;margin:0 0 12px}.st-preview>footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:14px 22px;color:#8a96a0;font-size:10px}.system-theme-library button:focus-visible{outline:2px solid #356be8;outline-offset:3px}html[data-theme=dark] :is(.st-options>button,.st-preview){background:#1c2931;border-color:#34414a;color:#e5edef}html[data-theme=dark] .st-live b{color:#c3ddd6}@media(max-width:780px){.st-options{grid-template-columns:1fr}.st-stage{padding:8px}.st-live{display:none}.st-apply{align-items:start}.st-card-foot{flex-wrap:wrap}}
+
+.st-preview-tools .el-select{width:200px}.st-preview.expanded{position:fixed;inset:14px;z-index:1800;display:flex;flex-direction:column;box-shadow:0 0 0 30px #20323877}.st-preview.expanded .st-stage{flex:1;min-height:0;overflow:auto}.st-expand{font-size:11px;min-height:32px}.st-preview.expanded>footer{flex-shrink:0}
+</style>
+
+<style scoped>.st-preview-tools :deep(.el-select__input){border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-height:0!important}.st-preview-tools :deep(.el-select__selected-item){font-size:12px}</style>
+
+<style scoped>.st-differences{display:flex;gap:20px;flex-wrap:wrap;margin:0 2px 24px;padding:12px 0;border-bottom:1px solid #e3eaf5;color:#6c7b92;font-size:11px}.st-differences span{display:flex;align-items:center;gap:7px}.st-differences .icon{width:15px;height:15px}</style>

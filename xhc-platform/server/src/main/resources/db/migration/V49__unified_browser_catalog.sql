@@ -1,0 +1,104 @@
+-- Stable source catalog; existing custom releases remain immutable.
+ALTER TABLE model_browser ADD COLUMN source_kind varchar(12) NOT NULL DEFAULT 'CUSTOM' CHECK(source_kind IN ('SYSTEM','CUSTOM'));
+ALTER TABLE model_browser ADD COLUMN source_key varchar(80);
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_person','企业通讯录人员',1,true,NULL,'SYSTEM','DIRECTORY:person');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_person',1,'{"sourceType": "DIRECTORY", "sourceKey": "person", "labelField": "name", "columns": ["name", "department", "position_names", "employee_no"], "fields": [{"key": "name", "label": "姓名", "type": "text"}, {"key": "department", "label": "所属部门", "type": "department"}, {"key": "position_names", "label": "岗位", "type": "text"}, {"key": "employee_no", "label": "工号", "type": "text"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_person:use','企业通讯录人员 · 使用浏览框','FUNCTION','directory:select');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_person:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_department','组织与部门',1,true,NULL,'SYSTEM','DIRECTORY:department');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_department',1,'{"sourceType": "DIRECTORY", "sourceKey": "department", "labelField": "name", "columns": ["name", "kind", "parent"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "kind", "label": "组织类型", "type": "text"}, {"key": "parent", "label": "上级组织", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_department:use','组织与部门 · 使用浏览框','FUNCTION','directory:select');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_department:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_position','岗位',1,true,NULL,'SYSTEM','DIRECTORY:position');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_position',1,'{"sourceType": "DIRECTORY", "sourceKey": "position", "labelField": "name", "columns": ["name", "department"], "fields": [{"key": "name", "label": "岗位", "type": "text"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_position:use','岗位 · 使用浏览框','FUNCTION','directory:select');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_position:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_role','角色',1,true,NULL,'SYSTEM','DIRECTORY:role');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_role',1,'{"sourceType": "DIRECTORY", "sourceKey": "role", "labelField": "name", "columns": ["name", "description"], "fields": [{"key": "name", "label": "角色", "type": "text"}, {"key": "description", "label": "说明", "type": "text"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_role:use','角色 · 使用浏览框','FUNCTION','permissions:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_role:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_customers','客户管理',1,true,NULL,'SYSTEM','CRM:customers');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_customers',1,'{"sourceType": "CRM", "sourceKey": "customers", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_customers:use','客户管理 · 使用浏览框','FUNCTION','crm:customers:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_customers:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_contacts','联系人',1,true,NULL,'SYSTEM','CRM:contacts');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_contacts',1,'{"sourceType": "CRM", "sourceKey": "contacts", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_contacts:use','联系人 · 使用浏览框','FUNCTION','crm:contacts:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_contacts:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_leads','线索管理',1,true,NULL,'SYSTEM','CRM:leads');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_leads',1,'{"sourceType": "CRM", "sourceKey": "leads", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_leads:use','线索管理 · 使用浏览框','FUNCTION','crm:leads:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_leads:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_opportunities','商机管理',1,true,NULL,'SYSTEM','CRM:opportunities');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_opportunities',1,'{"sourceType": "CRM", "sourceKey": "opportunities", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_opportunities:use','商机管理 · 使用浏览框','FUNCTION','crm:opportunities:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_opportunities:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_activities','跟进与拜访',1,true,NULL,'SYSTEM','CRM:activities');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_activities',1,'{"sourceType": "CRM", "sourceKey": "activities", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_activities:use','跟进与拜访 · 使用浏览框','FUNCTION','crm:activities:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_activities:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_products','产品与价格',1,true,NULL,'SYSTEM','CRM:products');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_products',1,'{"sourceType": "CRM", "sourceKey": "products", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_products:use','产品与价格 · 使用浏览框','FUNCTION','crm:products:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_products:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_quotes','报价管理',1,true,NULL,'SYSTEM','CRM:quotes');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_quotes',1,'{"sourceType": "CRM", "sourceKey": "quotes", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_quotes:use','报价管理 · 使用浏览框','FUNCTION','crm:quotes:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_quotes:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_samples','样品与技术协同',1,true,NULL,'SYSTEM','CRM:samples');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_samples',1,'{"sourceType": "CRM", "sourceKey": "samples", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_samples:use','样品与技术协同 · 使用浏览框','FUNCTION','crm:samples:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_samples:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_contracts','合同管理',1,true,NULL,'SYSTEM','CRM:contracts');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_contracts',1,'{"sourceType": "CRM", "sourceKey": "contracts", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_contracts:use','合同管理 · 使用浏览框','FUNCTION','crm:contracts:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_contracts:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_orders','销售订单',1,true,NULL,'SYSTEM','CRM:orders');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_orders',1,'{"sourceType": "CRM", "sourceKey": "orders", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_orders:use','销售订单 · 使用浏览框','FUNCTION','crm:orders:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_orders:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_receivables','回款计划',1,true,NULL,'SYSTEM','CRM:receivables');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_receivables',1,'{"sourceType": "CRM", "sourceKey": "receivables", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_receivables:use','回款计划 · 使用浏览框','FUNCTION','crm:receivables:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_receivables:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_payments','回款登记',1,true,NULL,'SYSTEM','CRM:payments');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_payments',1,'{"sourceType": "CRM", "sourceKey": "payments", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_payments:use','回款登记 · 使用浏览框','FUNCTION','crm:payments:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_payments:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_invoices','开票申请',1,true,NULL,'SYSTEM','CRM:invoices');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_invoices',1,'{"sourceType": "CRM", "sourceKey": "invoices", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_invoices:use','开票申请 · 使用浏览框','FUNCTION','crm:invoices:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_invoices:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_service','售后与客户成功',1,true,NULL,'SYSTEM','CRM:service');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_service',1,'{"sourceType": "CRM", "sourceKey": "service", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_service:use','售后与客户成功 · 使用浏览框','FUNCTION','crm:service:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_service:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_campaigns','市场营销',1,true,NULL,'SYSTEM','CRM:campaigns');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_campaigns',1,'{"sourceType": "CRM", "sourceKey": "campaigns", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_campaigns:use','市场营销 · 使用浏览框','FUNCTION','crm:campaigns:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_campaigns:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_partners','渠道伙伴',1,true,NULL,'SYSTEM','CRM:partners');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_partners',1,'{"sourceType": "CRM", "sourceKey": "partners", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_partners:use','渠道伙伴 · 使用浏览框','FUNCTION','crm:partners:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_partners:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_crm_registrations','渠道商机报备',1,true,NULL,'SYSTEM','CRM:registrations');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_crm_registrations',1,'{"sourceType": "CRM", "sourceKey": "registrations", "labelField": "name", "columns": ["name", "status", "owner", "department"], "fields": [{"key": "name", "label": "名称", "type": "text"}, {"key": "status", "label": "业务状态", "type": "text"}, {"key": "owner", "label": "内部负责人", "type": "person"}, {"key": "department", "label": "所属部门", "type": "department"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_crm_registrations:use','渠道商机报备 · 使用浏览框','FUNCTION','crm:registrations:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_crm_registrations:use','ALL','*');
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key) VALUES ('sys_documents','文档中心',1,true,NULL,'SYSTEM','DOCUMENT:documents');
+INSERT INTO model_browser_release(browser_id,version,definition,created_by) VALUES ('sys_documents',1,'{"sourceType": "DOCUMENT", "sourceKey": "documents", "labelField": "name", "columns": ["name", "revision"], "fields": [{"key": "name", "label": "标题", "type": "text"}, {"key": "revision", "label": "版本", "type": "number"}], "pageSize": 10}'::jsonb,NULL);
+INSERT INTO access_resource(id,name,kind,parent_id) VALUES ('browser:sys_documents:use','文档中心 · 使用浏览框','FUNCTION','documents:read');
+INSERT INTO access_rule(resource_id,subject_type,subject_id) VALUES ('browser:sys_documents:use','ALL','*');
+
+-- Configured business ledgers use the same model provider, pinned to the installed release.
+INSERT INTO model_browser(id,name,version,enabled,updated_by,source_kind,source_key)
+SELECT 'sys_m_'||substr(md5(m.id),1,20),m.name,1,true,NULL,'SYSTEM','MODEL:'||m.id
+FROM business_model m WHERE m.deleted_at IS NULL AND m.published_version>0;
+INSERT INTO model_browser_release(browser_id,version,definition,created_by)
+SELECT b.id,1,jsonb_build_object('modelId',m.id,'modelVersion',m.published_version,'labelField',r.schema->>'titleField','columns',jsonb_build_array(r.schema->>'titleField'),'searchFields',jsonb_build_array(r.schema->>'titleField'),'conditions','[]'::jsonb,'pageSize',10),NULL
+FROM model_browser b JOIN business_model m ON b.source_key='MODEL:'||m.id JOIN model_release r ON r.model_id=m.id AND r.version=m.published_version WHERE b.source_kind='SYSTEM';
+INSERT INTO access_resource(id,name,kind,parent_id)
+SELECT 'browser:'||b.id||':use',left(b.name,80)||' · 使用浏览框','FUNCTION','model:'||m.id||':read'
+FROM model_browser b JOIN business_model m ON b.source_key='MODEL:'||m.id WHERE b.source_kind='SYSTEM';
+INSERT INTO access_rule(resource_id,subject_type,subject_id)
+SELECT 'browser:'||id||':use','ALL','*' FROM model_browser WHERE source_kind='SYSTEM' AND source_key LIKE 'MODEL:%';

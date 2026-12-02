@@ -1,0 +1,361 @@
+{
+  "gap": 16,
+  "name": "人事管理 · 移动工作台",
+  "pages": [
+    {
+      "id": "main",
+      "title": "工作台",
+      "scopeEnabled": false
+    }
+  ],
+  "theme": "blue",
+  "banner": {
+    "note": "",
+    "title": "人事工作台",
+    "motion": true,
+    "density": "slim",
+    "eyebrow": "",
+    "visible": true,
+    "subtitle": "",
+    "textColor": "#ffffff",
+    "decoration": "circuit",
+    "showGreeting": false,
+    "backgroundEnd": "#3a77d1",
+    "backgroundStart": "#193d79"
+  },
+  "columns": 12,
+  "padding": 0,
+  "widgets": [
+    {
+      "id": "module_summary",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "kpi",
+      "query": "",
+      "title": "业务概览",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "analysis": {
+        "chart": "line",
+        "accent": "#367bf5",
+        "metrics": [
+          {
+            "id": "count_hr_services",
+            "unit": "条",
+            "label": "员工服务",
+            "domain": "hr",
+            "target": null,
+            "filters": [],
+            "warning": null,
+            "currency": "CNY",
+            "sourceId": "hr_service",
+            "statuses": [],
+            "timeMode": "snapshot",
+            "dateField": "@created",
+            "direction": "higher",
+            "precision": 0,
+            "scopeMode": "authorized",
+            "scopeNote": "",
+            "sourceType": "model",
+            "valueField": "",
+            "aggregation": "count",
+            "description": "授权范围内当前记录数量",
+            "formulaNote": "",
+            "secondField": "",
+            "snapshotMode": "all",
+            "versionScope": "compatible",
+            "schemaVersion": 1,
+            "scopePersonField": "",
+            "snapshotGroupField": "",
+            "scopeDepartmentField": ""
+          },
+          {
+            "id": "count_hr_hiring",
+            "unit": "条",
+            "label": "招聘需求",
+            "domain": "hr",
+            "target": null,
+            "filters": [],
+            "warning": null,
+            "currency": "CNY",
+            "sourceId": "hr_recruit_request",
+            "statuses": [],
+            "timeMode": "snapshot",
+            "dateField": "@created",
+            "direction": "higher",
+            "precision": 0,
+            "scopeMode": "authorized",
+            "scopeNote": "",
+            "sourceType": "model",
+            "valueField": "",
+            "aggregation": "count",
+            "description": "授权范围内当前记录数量",
+            "formulaNote": "",
+            "secondField": "",
+            "snapshotMode": "all",
+            "versionScope": "compatible",
+            "schemaVersion": 1,
+            "scopePersonField": "",
+            "snapshotGroupField": "",
+            "scopeDepartmentField": ""
+          }
+        ],
+        "dimension": "@status",
+        "kpiLayout": "overview",
+        "stageOrder": []
+      },
+      "audience": [],
+      "sourceId": "",
+      "showHeader": false,
+      "mobileOrder": 0,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "daily_tasks",
+      "mode": "tasks",
+      "span": 12,
+      "tone": "card",
+      "type": "work",
+      "query": "",
+      "title": "待我处理",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "2d9dcb71-8179-4b9d-84c7-25cccc2d9293",
+      "appearance": {
+        "icon": "flow",
+        "accent": "#3567bd",
+        "caption": "当前需要我办理的审批事项",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "showHeader": true,
+      "mobileOrder": 1,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "daily_shortcuts",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "apps",
+      "query": "",
+      "title": "常用办理",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [
+        "menu:custom:1c4c36fbeba24562909383b4723745a5",
+        "menu:custom:6273f49812b74027a143393e3ce7af83",
+        "menu:custom:adb50578ff3c4cfaabdd4e525ce91096",
+        "menu:custom:cbae87e3322b44128b842b3960032180",
+        "menu:custom:2d34b18b2c2b4e7ebd2ede991c31bcde",
+        "menu:custom:166af690939c4be6af57d47b3c9afc3c",
+        "menu:custom:31095111a89648969d0c5a6518ab0cee",
+        "menu:custom:cd856d644118473d91843696c6575419"
+      ],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "icon": "grid",
+        "accent": "#3567bd",
+        "caption": "入口随当前岗位和菜单授权展示",
+        "density": "compact",
+        "emphasis": "standard",
+        "menuIcons": {
+          "menu:custom:166af690939c4be6af57d47b3c9afc3c": "graduation",
+          "menu:custom:1c4c36fbeba24562909383b4723745a5": "addressBook",
+          "menu:custom:2d34b18b2c2b4e7ebd2ede991c31bcde": "attendance",
+          "menu:custom:31095111a89648969d0c5a6518ab0cee": "award",
+          "menu:custom:6273f49812b74027a143393e3ce7af83": "badge",
+          "menu:custom:adb50578ff3c4cfaabdd4e525ce91096": "handshake",
+          "menu:custom:cbae87e3322b44128b842b3960032180": "users",
+          "menu:custom:cd856d644118473d91843696c6575419": "messageSquare"
+        },
+        "appsLayout": "panel",
+        "appsColumns": 4,
+        "shortcutOrder": "selected",
+        "mobileMenuLimit": 8,
+        "mobileMenuLabels": {
+          "menu:custom:1c4c36fbeba24562909383b4723745a5": "企业通讯录",
+          "menu:custom:6273f49812b74027a143393e3ce7af83": "员工档案",
+          "menu:custom:adb50578ff3c4cfaabdd4e525ce91096": "入职办理",
+          "menu:custom:cbae87e3322b44128b842b3960032180": "招聘需求",
+          "menu:custom:2d34b18b2c2b4e7ebd2ede991c31bcde": "考勤核对",
+          "menu:custom:166af690939c4be6af57d47b3c9afc3c": "培训计划",
+          "menu:custom:31095111a89648969d0c5a6518ab0cee": "绩效结果",
+          "menu:custom:cd856d644118473d91843696c6575419": "人事服务"
+        }
+      },
+      "showHeader": true,
+      "mobileOrder": 2,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "hr_services",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "员工服务办理",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "hr_service",
+      "appearance": {
+        "mobilePreviewLimit": 3
+      },
+      "recordView": "main",
+      "showHeader": true,
+      "mobileOrder": 3,
+      "mobileVisible": true,
+      "recordDisplay": {
+        "fields": [],
+        "dueField": "",
+        "dataScope": "AUTHORIZED",
+        "overdueOnly": false,
+        "personField": "",
+        "statusField": "",
+        "closedValues": [],
+        "completedField": ""
+      },
+      "desktopVisible": true
+    },
+    {
+      "id": "hr_hiring",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "招聘需求与编制",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "hr_recruit_request",
+      "appearance": {
+        "mobilePreviewLimit": 3
+      },
+      "recordView": "main",
+      "showHeader": true,
+      "mobileOrder": 4,
+      "mobileVisible": true,
+      "recordDisplay": {
+        "fields": [],
+        "dueField": "",
+        "dataScope": "AUTHORIZED",
+        "overdueOnly": false,
+        "personField": "",
+        "statusField": "",
+        "closedValues": [],
+        "completedField": ""
+      },
+      "desktopVisible": true
+    }
+  ],
+  "audience": [
+    {
+      "id": "ADMIN",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "HR_OPERATOR",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "HR_REVIEW",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "TRAINING_MANAGER",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "PM_OPERATOR",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "PM_REVIEW",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "PM_MANAGER",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "PM_COMMITTEE",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "00b5524c-ae7b-4f18-9e90-76301ff65ff0",
+      "type": "DEPARTMENT",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": true
+    }
+  ],
+  "maxWidth": 1600,
+  "priority": 40,
+  "dashboard": {
+    "enabled": false,
+    "defaultPeriod": "year"
+  },
+  "isDefault": false,
+  "autoAssign": false,
+  "background": "#f4f6fa",
+  "navigation": {
+    "icon": "users",
+    "featured": false,
+    "placement": "sidebar",
+    "sortOrder": 40,
+    "standalone": false,
+    "description": "通讯录、员工服务、招聘与培训，连接员工的每个成长阶段。",
+    "showEntries": false
+  },
+  "layoutStyle": "workplace",
+  "contentStyle": "focus",
+  "mobileLayout": "workspace"
+}

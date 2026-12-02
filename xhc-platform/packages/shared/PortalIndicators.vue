@@ -1,0 +1,24 @@
+<script setup lang="ts">
+import {useRouter} from 'vue-router'
+import {usePortalPreview} from './portal-preview'
+const router=useRouter(),preview=usePortalPreview()
+function showCard(c:any){
+ if(c.path)preview({title:c.name,section:props.widget.title,fields:[{label:'记录数',value:c.value},{label:'统计口径',value:c.note}],open:()=>router.push(c.path)})
+}
+import {ref,computed,watch,onBeforeUnmount} from 'vue'
+import {api,formatDate} from './api'
+import {useAuth} from './auth'
+import Icon from './Icon.vue'
+const props=defineProps<{widget:any;mobile?:boolean}>(),auth=useAuth(),summary=ref<any>(),error=ref(''),loadedAt=ref(''),busy=ref(false)
+const source=computed(()=>props.widget.sourceId),canSales=computed(()=>auth.can('crm:overview:read')||auth.can('crm:analytics:read'))
+const pending:Record<string,string[]>={finance:['财务营收','贡献毛利','毛利率','财务应收余额'],research:['在研项目','阶段门通过率','转量产周期','研发投入'],supply:['库存占用','待交付订单','滞销库存','采购到货']}
+const sales=[{kind:'customers',name:'客户档案'},{kind:'opportunities',name:'销售商机'},{kind:'orders',name:'销售订单'},{kind:'receivables',name:'应收业务'}]
+const cards=computed(()=>source.value==='sales'?sales.map(c=>{const count=summary.value?.counts?.find((r:any)=>r.kind===c.kind);return {...c,value:count?.total??(auth.can('crm:'+c.kind+':read')&&summary.value?0:'—'),note:!canSales.value||!auth.can('crm:'+c.kind+':read')?'无此指标查看权限':'当前授权范围 · 未归档数量',path:canSales.value&&auth.can('crm:'+c.kind+':read')?auth.user?.menus.find(m=>m.pageKey==='crm-'+c.kind)?.path:undefined}}):(pending[source.value]||[]).map(name=>({kind:name,name,value:'—',note:'待接入权威业务数据',path:undefined})))
+let seq=0,controller:AbortController|undefined
+watch([source,canSales],async()=>{const n=++seq;controller?.abort();controller=new AbortController();summary.value=undefined;error.value='';loadedAt.value='';busy.value=false;if(source.value!=='sales'||!canSales.value)return;busy.value=true;try{const result=await api('/crm/summary',{signal:controller.signal});if(n===seq){summary.value=result;loadedAt.value=new Date().toISOString()}}catch(e){if(n===seq&&!controller.signal.aborted)error.value=(e as Error).message}finally{if(n===seq)busy.value=false}},{immediate:true})
+onBeforeUnmount(()=>{seq++;controller?.abort()})
+</script>
+<template><section class="pi" :class="{mobile}" :aria-busy="busy"><header v-if="widget.showHeader!==false"><div><Icon name="chart"/><h2>{{widget.title}}</h2></div><span :class="{connected:source==='sales'&&canSales}">{{source==='sales'?'CRM · 按权限汇总':'数据待接入'}}</span></header><p v-if="error" class="pi-error">{{error}}</p><div class="pi-cards"><component :is="c.path?'button':'div'" v-for="c in cards" :key="c.kind" :type="c.path?'button':undefined" @click="showCard(c)" class="pi-card"><span>{{c.name}}<small v-if="c.path">↗</small></span><strong>{{busy?'…':c.value}}<em v-if="source==='sales'&&typeof c.value==='number'">项</em></strong><p>{{c.note}}</p></component></div><footer v-if="source==='sales'">统计口径：当前可见且未归档的 CRM 记录数。{{loadedAt?'读取时间：'+formatDate(loadedAt):'不等同于全公司财务口径。'}}<br>点击指标查看对应业务明细；公司全量范围需要单独授权。</footer><footer v-else>接入公司对应业务模块与确认统计口径后展示；当前不填充演示数字。</footer></section></template>
+<style scoped>.pi{background:var(--widget-background,#fff);border:1px solid var(--widget-border,#e3eaf4);border-radius:10px;overflow:hidden;min-width:0}.pi header{padding:23px 24px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px}.pi header>div{display:flex;align-items:center;gap:9px}.pi header svg{width:17px;height:17px;color:#7592b8}.pi h2{font-size:15px;color:#304b6e;margin:0}.pi header>span{font-size:10px;color:#98a3b6;background:#f3f5f9;padding:5px 9px;border-radius:5px;white-space:nowrap}.pi header>span.connected{color:#5e8d7d;background:#eff7f3}.pi-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:0;padding:15px 12px}.pi-card{padding:10px 20px;text-decoration:none;border-right:1px solid #edf1f7;min-width:0}.pi-card:last-child{border-right:0}.pi-card>span{font-size:12px;color:#8497b1;display:flex;justify-content:space-between}.pi-card strong{display:block;font-size:32px;line-height:1.3;color:#3c5c84;font-weight:600;margin:14px 0}.pi-card em{font-size:11px;font-style:normal;color:#9aabc0;margin-left:8px;font-weight:400}.pi-card p{font-size:10px;color:#a0adc0;line-height:1.7;margin:0}.pi-card[href]:hover{background:#f7faff;border-radius:7px}.pi footer{font-size:10px;color:#99a9bf;line-height:1.8;padding:0 24px 18px}.pi-error{color:#b3696e;padding:0 24px;font-size:12px}.pi.mobile header{padding:18px 17px 7px}.pi.mobile header>span{font-size:9px}.pi.mobile .pi-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}.pi.mobile .pi-card{padding:14px;border:0}.pi.mobile .pi-card strong{font-size:27px}.pi.mobile footer{padding:0 20px 16px}</style>
+
+<style scoped>button.pi-card{font:inherit;color:inherit;text-align:start;cursor:pointer}</style>

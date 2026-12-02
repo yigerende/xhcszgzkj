@@ -1,0 +1,335 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流程与建模引擎 · 泛微对照与增强设计</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.85 "Microsoft YaHei","Segoe UI",sans-serif;color:#26354b;background:#f3f6fb}header{background:#11233f;color:white;padding:44px max(5vw,28px);border-bottom:4px solid #4c85ef}header small{color:#a9c5ee;letter-spacing:2px}header h1{font-size:30px;line-height:1.5;margin:10px 0}header p{color:#c4d0e2;margin:0}main{display:grid;grid-template-columns:248px minmax(0,1fr);gap:26px;max-width:1440px;margin:28px auto;padding:0 28px}nav{position:sticky;top:20px;align-self:start;padding:20px;background:white;border:1px solid #dfe7f1;border-radius:10px;font-size:13px;max-height:90vh;overflow:auto}nav ul{padding-left:16px}nav>div>ul{padding-left:0;list-style:none}nav a{text-decoration:none;color:#456181}nav li{margin:9px 0}article{min-width:0;background:#fff;border:1px solid #dfe7f1;border-radius:10px;padding:34px 40px;overflow-wrap:anywhere}article>h1{display:none}h2{font-size:23px;border-top:1px solid #e6edf5;padding-top:26px;margin-top:32px;color:#153c73}h2:first-of-type{border:0;margin-top:0;padding-top:0}h3{font-size:17px;color:#245193}p{margin:14px 0}table{width:100%;border-collapse:collapse;font-size:13px;margin:22px 0}th{background:#edf3fc;text-align:left;color:#214e85}td,th{border:1px solid #dfe7f1;padding:11px 13px;vertical-align:top}tbody tr:nth-child(even){background:#fafcfe}a{color:#2465bc}code{font-family:Consolas,monospace;font-size:.9em;background:#f1f5fb;border-radius:3px;padding:2px 4px}pre{background:#11233f;color:#dbeafe;border-radius:8px;padding:22px;overflow:auto;line-height:1.7}pre code{background:none;padding:0}blockquote{margin:20px 0;padding:12px 20px;background:#eef5ff;border-left:4px solid #4c85ef}footer{text-align:center;color:#748299;padding:20px 25px 40px;font-size:12px}@media(max-width:900px){main{grid-template-columns:1fr;padding:0 14px}nav{position:static;max-height:none}article{padding:22px}header{padding:28px 22px}header h1{font-size:25px}table{font-size:12px}td,th{padding:7px}}@media print{nav{display:none}main{display:block;margin:0;padding:0}header{background:white;color:#11233f;padding:10px}header p,header small{color:#456181}article{border:0;padding:0}h2{break-after:avoid}tr{break-inside:avoid}body{background:white}}</style><header><small>XINHUACHAO · PLATFORM ENGINEERING</small><h1>流程与建模引擎 · 泛微对照与增强设计</h1><p>动态审批来源 / 每节点独立模板 / 条件联动 / 事件与 JS 扩展 · 原始调研与设计基线，保留历史描述</p></header><div style="margin:20px 28px;padding:16px 22px;background:#eaf2ff;border-left:4px solid #4c85ef;color:#254e83">2026-10-22：主要增强能力已落入 V14–V19 工程。本文“当前没有/尚未实现”是调研时基线；准确功能、使用方式与边界请看 <a href="引擎增强落地与使用说明.html">引擎增强落地与使用说明</a>。</div><main><nav><strong>文档导航</strong><div class="toc">
+<ul>
+<li><a href="#_2">结论</a></li>
+<li><a href="#_3">一、查到的能力与我们的差距</a></li>
+<li><a href="#_4">二、审批来源：按公司常用场景补齐</a></li>
+<li><a href="#_5">三、每个节点独立表单模板</a></li>
+<li><a href="#_6">四、可视化联动和事件</a></li>
+<li><a href="#js">五、自定义 JS 要保留，但做成正式的扩展能力</a></li>
+<li><a href="#_7">六、建模与流程共用，业务按钮也要可配置</a></li>
+<li><a href="#_8">七、如何落到当前工程</a></li>
+<li><a href="#_9">八、建议开发顺序与验收</a></li>
+<li><a href="#_10">本机只读证据索引</a></li>
+</ul>
+</div>
+</nav><article><h1 id="_1">流程与建模引擎 · 泛微对照与增强设计</h1>
+<p>2026-10-22 · 芯华超 · 需求与设计稿，以下新增能力尚未实现。</p>
+<h2 id="_2">结论</h2>
+<p>当前系统已经有真实台账、Flowable 审批、逐节点字段权限、版本与审计，但还不是完整的企业流程配置平台。用户指出的动态选人、节点独立模板、字段联动、页面和按钮事件、模板 JS 扩展，都是需要纳入的核心能力，不能只通过增加几个下拉选项解决。</p>
+<p>本次只读检查本机 <code>D:/WEAVER/ecology</code> 的 JSP、E9 前端源码映射和实际 API 调用点，没有连接泛微生产数据库，也没有复制其实现到新工程。结论反映这份安装包可见的配置逻辑，不代表已验证泛微最新商业版本的全部行为。</p>
+<p>建议继续保留 Vue 3 + TypeScript + Java + Flowable + PostgreSQL + Redis。把目前混在 schema 中的内容拆成 <strong>业务数据定义、表单视图、字段策略、联动规则、事件扩展、审批人解析</strong>。流程与建模共享这些能力，每个节点绑定自己的配置版本。</p>
+<h2 id="_3">一、查到的能力与我们的差距</h2>
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th>本机泛微证据</th>
+<th>当前系统</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>审批人</td>
+<td>人员/部门/岗位/角色，表单人员及经理，创建人及经理，节点操作者，项目/客户等负责人，矩阵，自定义接口</td>
+<td>仅固定员工、角色、岗位、部门</td>
+<td>增加关系型与数据驱动来源，统一解析与预览</td>
+</tr>
+<tr>
+<td>节点模板</td>
+<td><code>workflow_nodehtmllayout</code> 保存 workflow/node/layout/version/active，节点选择表单或其他节点模板</td>
+<td>共享模型布局；节点已有隐藏、只读、编辑、必填</td>
+<td>同一份数据可有多个独立节点视图，支持继承、复制和单独发布</td>
+</tr>
+<tr>
+<td>属性联动</td>
+<td>节点 + 触发字段/值 + 目标字段 + 显示属性；有复制配置</td>
+<td>仅静态字段权限和简单数值计算</td>
+<td>可视化条件规则，控制显示、只读、必填、选项、值与提示</td>
+</tr>
+<tr>
+<td>数据带出</td>
+<td>字段触发配置、主表/明细字段映射；关联来源</td>
+<td>浏览框选 ID 与名称，尚无任意映射联动</td>
+<td>浏览框选择后受控带出，支持明细行与来源权限</td>
+</tr>
+<tr>
+<td>脚本扩展</td>
+<td>节点/布局代码块；<code>WfForm</code> 字段变更和提交前事件</td>
+<td>没有模板脚本执行</td>
+<td>必须有高级扩展入口；普通规则可视化，复杂交互使用版本化 SDK</td>
+</tr>
+<tr>
+<td>节点动作</td>
+<td>节点前后、表单 Action/ESB 参数与返回映射</td>
+<td>少量内置校验和状态动作</td>
+<td>本地业务命令与外部连接器分层，记录执行状态</td>
+</tr>
+<tr>
+<td>建模页面</td>
+<td>独立布局、查询列表、按钮链接/页面扩展/JS 方法</td>
+<td>可配置表单和台账列表，按钮固定</td>
+<td>共用视图/规则/扩展引擎，增加受控自定义按钮与动作</td>
+</tr>
+</tbody>
+</table>
+<p><strong>需要纠正：现有节点字段权限并非完全统一，已经能逐节点设置；不足在于独立布局、动态权限规则和事件扩展。</strong></p>
+<h2 id="_4">二、审批来源：按公司常用场景补齐</h2>
+<p>界面改成“来源分类 → 选择关系/字段 → 限定范围 → 预览解析结果”，支持多个来源组合，并展示为什么选到这个人。</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>配置与例子</th>
+<th>先决条件 / 优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指定人员、角色、岗位、部门</td>
+<td>财务审核岗；采购部指定岗位；角色限定申请人部门</td>
+<td>现有能力增强，角色/岗位增加组织范围，首批</td>
+</tr>
+<tr>
+<td>发起人本人</td>
+<td>退回补充材料、本人确认</td>
+<td>首批；与审批自审限制分开</td>
+</tr>
+<tr>
+<td>发起人的直属上级 / 第 N 级上级</td>
+<td>销售员 → 销售主管 → 销售负责人</td>
+<td>人员维护直属上级，检查循环、停用和空缺，首批</td>
+</tr>
+<tr>
+<td>发起人部门负责人 / 上级部门负责人</td>
+<td>各部门申请由本部门经理审批</td>
+<td>部门维护负责人；不能把“部门全员”当负责人，首批</td>
+</tr>
+<tr>
+<td>表单人员字段</td>
+<td>研发申请中的项目负责人、销售单中的商务负责人</td>
+<td>字段必须是人员类型；支持主表单人/多人，首批</td>
+</tr>
+<tr>
+<td>表单人员的上级 / 所在部门负责人</td>
+<td>代他人填单时，按实际申请人找主管</td>
+<td>明确依据哪个字段，首批</td>
+</tr>
+<tr>
+<td>表单部门字段的负责人 / 岗位</td>
+<td>选择采购归口部门后派给该部门采购岗</td>
+<td>部门字段、负责人及岗位范围，首批</td>
+</tr>
+<tr>
+<td>指定历史节点实际办理人 / 其上级</td>
+<td>技术审核人再次确认、退回原办理人</td>
+<td>指定节点和本轮/最近一次实际决定；未经过时明示空结果，首批</td>
+</tr>
+<tr>
+<td>关联台账中的负责人字段</td>
+<td>客户台账的客户经理、项目台账的项目经理</td>
+<td>浏览框引用 + 来源字段白名单 + 服务端权限语义，第二批</td>
+</tr>
+<tr>
+<td>审批矩阵</td>
+<td>部门 × 单据类型 × 金额区间 → 审批人/岗位</td>
+<td>版本化决策表，命中优先级、重叠和空档校验，第二批</td>
+</tr>
+<tr>
+<td>受控自定义解析器</td>
+<td>特殊项目或跨系统责任人</td>
+<td>后台登记解析器，输入/输出契约、超时、审计，第二批</td>
+</tr>
+</tbody>
+</table>
+<p>不急于复制文档所有者、资产管理员、客户门户联系人等全部专用选项；公司有真实业务时通过关联负责人或解析器扩展。</p>
+<p>必须一起定义的规则：</p>
+<ul>
+<li><strong>人员来源与办理方式分开。</strong> 多个候选人不等于会签。另设或签、依次审批、全部会签；会签需要 Flowable 多实例任务及退回/拒绝/完成规则，不能复用当前“任意一人通过即结束”冒充。</li>
+<li><strong>空结果</strong>：默认阻断并说明缺哪项组织关系；可以配置明确的候补人。不得无提示自动通过或默认交给超级管理员。</li>
+<li><strong>本人和重复人</strong>：显式配置是否排除发起人、连续节点同人是否仍需审批；默认保留审批，不自动跳过。</li>
+<li><strong>组合</strong>：多个来源取并集、指定组织范围取交集，再应用排除；去重后解析有效员工及当前审批权限。</li>
+<li><strong>时点</strong>：预览只是预估，进入节点时服务端解析并保存候选快照和解析依据；办理时再检查有效账号、授权和当前任务。组织改变不悄悄向已存在任务加人，转办或受控重算留痕；既有明确转办人不被模板更新覆盖。</li>
+<li><strong>表单选人不扩权</strong>：员工选了谁不代表谁自动有全部台账权限；候选审批只获得该任务允许的视图和办理能力。</li>
+</ul>
+<h2 id="_5">三、每个节点独立表单模板</h2>
+<p>结构应当是：一张业务单据的数据模型 → 多个表单视图版本 → 各节点绑定自己的视图。字段仍用稳定字段键，页面调整不复制业务数据、不产生多套台账。</p>
+<p>模板配置包括字段顺序、自由列数与宽度、分组/页签/折叠、标题与说明、标签位置、金额和日期格式、明细列及汇总位置、按钮区。样式以企业主题、组件属性和受控样式变量配置，支持节点自己的 PC/H5 布局和打印视图，H5 不加载 PC 设计器。</p>
+<p>默认继承基础模板，可“复制为本节点模板”，再独立修改；也可以显式复用一个公共模板的确切版本。修改公共模板先展示影响范围，不能保存一次就悄悄改掉所有节点。</p>
+<table>
+<thead>
+<tr>
+<th>销售订单节点</th>
+<th>视图与字段示例</th>
+<th>联动示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务员填单</td>
+<td>客户、交付、产品明细在前；付款约定可编辑；成本隐藏</td>
+<td>选择客户带出开票资料；选择账期则信用说明必填</td>
+</tr>
+<tr>
+<td>销售主管</td>
+<td>客户信用和订单金额置顶；价格只读；折扣说明可编辑</td>
+<td>折扣超过阈值时提示并要求说明</td>
+</tr>
+<tr>
+<td>财务审核</td>
+<td>付款条件、税率、信用额度在前；技术说明折叠</td>
+<td>付款方式为预付款时要求预收凭证</td>
+</tr>
+<tr>
+<td>研发确认</td>
+<td>产品技术信息和图纸在前；交期可按授权调整；财务字段隐藏</td>
+<td>选择需要打样时展示样品数量与预计完成日</td>
+</tr>
+</tbody>
+</table>
+<p><strong>字段策略和排版是两件事。</strong> 布局没有放某字段不等于它没有访问权限；真正不可见的数据由服务端剔除。有效能力取模型字段权限、节点权限上限和当前动态规则的交集。节点本来只读的字段，脚本不能偷偷升级为可写。</p>
+<p>“当前条件下只读/必填”必须服务端再次计算。只读字段更新、隐藏字段提交、过期数据和绕过浏览器直接调用 API，都要拒绝或按明确规则处理。必填但不可见/不可编辑的矛盾应在发布校验时提示；条件不成立默认不清空原值，确需清空必须配置并说明影响。</p>
+<h2 id="_6">四、可视化联动和事件</h2>
+<p>规则编辑器采用“什么时候 → 满足哪些条件 → 做哪些事情 → 不满足时怎么恢复”。支持 AND/OR、相等/包含/空值/数值/日期比较、主表字段与当前明细行，使用统一受控表达式，避免配置管理员必须手写 JS。</p>
+<p>常用动作：显示/折叠、只读/可写范围内启用、必填、赋值/清空、过滤下拉/浏览框、关联带出、计算、校验提示、受控按钮可用性。计算字段在服务端重算，浏览框映射逐字段检查源可读与目标可写。</p>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>适合做什么</th>
+<th>执行语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>页面数据加载完成</td>
+<td>当前人/部门默认值、提示、只读数据查询</td>
+<td>每次打开可能发生；有值不覆盖；不得发起付款/写库等副作用</td>
+</tr>
+<tr>
+<td>字段改变 / 浏览框选择完成</td>
+<td>A 改变后更新 B 的显示、选项、带出值</td>
+<td>按依赖增量执行，处理请求取消和旧响应；防止 A↔B 循环</td>
+</tr>
+<tr>
+<td>明细新增 / 删除 / 行字段改变</td>
+<td>行默认值、价格计算、主表合计</td>
+<td>指定当前行与整表作用域，不全表逐格发接口</td>
+</tr>
+<tr>
+<td>暂存前</td>
+<td>草稿合法性校验</td>
+<td>允许业务必填暂缺，不能保存非法引用与越权字段</td>
+</tr>
+<tr>
+<td>提交 / 同意 / 退回 / 拒绝前</td>
+<td>完整校验、业务提示、当前动作确认</td>
+<td>区分按钮动作，有限超时；校验失败阻止本次命令，不挂死页面</td>
+</tr>
+<tr>
+<td>保存/提交成功后</td>
+<td>提示、跳转、刷新关联区域</td>
+<td>只响应服务端已提交结果；不能代替事务内关键业务动作</td>
+</tr>
+<tr>
+<td>节点进入 / 节点完成 / 流程结束</td>
+<td>解析审批人、本地领域动作、登记外部任务</td>
+<td>服务端事件，绑定运行/节点执行标识与幂等键</td>
+</tr>
+</tbody>
+</table>
+<p>页面打开和流程进入节点必须分开：一个节点可以被多人打开很多次，不能每打开一次就重复执行节点业务动作。</p>
+<h2 id="js">五、自定义 JS 要保留，但做成正式的扩展能力</h2>
+<p>用户明确需要每节点、每模板可写代码控制字段，不能把“所有脚本永远禁止”当最终产品要求。建议提供懒加载的高级代码编辑器、字段提示、事件选择、运行日志、版本差异、测试预览、发布和回滚，使用自己的 <code>FormSDK</code>，不依赖泛微的 <code>field123</code> 或 Vue 私有 DOM。</p>
+<p>拟议接口（设计示意，当前工程没有该 API）：</p>
+<pre><code class="language-js">export function onFieldChange(ctx, event) {
+  if (event.field !== 'paymentMode') return;
+  ctx.ui.setRequired('creditReason', ctx.values.get('paymentMode') === 'CREDIT');
+}
+
+export function beforeSubmit(ctx) {
+  if (ctx.values.get('paymentMode') === 'CREDIT' &amp;&amp; !ctx.values.get('creditReason')) {
+    return { ok: false, errors: [{ field: 'creditReason', message: '请填写账期说明' }] };
+  }
+  return { ok: true };
+}
+</code></pre>
+<p>同一业务必填规则还要发布到服务端规则中，不能只靠这段前端代码保证。高级脚本主要负责复杂交互；库存、财务过账、关键校验和权限由后端领域能力执行。</p>
+<p>执行设计优先验证隔离的 QuickJS/WASM 运行时，放入可终止 Worker，只暴露已脱敏的当前表单快照与白名单 SDK；Worker 本身不构成安全沙箱，也不能把 <code>eval</code>/<code>new Function</code>/Node vm 当隔离保障。脚本无 DOM、Cookie、存储或直接网络访问；查询通过宿主受控能力桥接并再鉴权。若需要定制复杂 UI，走登记的 Vue 组件扩展，不让脚本任意修改整个系统页面。</p>
+<p>设置时间/内存/调用次数限额，返回受校验的字段变更命令。发布明确脚本作者、版本和适用节点；失败有可理解的提示。校验脚本失败默认阻止相应提交，非关键展示脚本失败可降级并记录。表单代码编辑器及运行时均按需加载；是否采用 QuickJS 和具体依赖版本须通过兼容性、维护性与真机测试后确定。</p>
+<h2 id="_7">六、建模与流程共用，业务按钮也要可配置</h2>
+<p>建模新增/编辑/详情/列表分别绑定视图和事件，流程节点直接复用这些视图能力。自定义按钮可放列表工具栏、行操作或单据详情；配置显示条件、可执行权限、确认内容、参数映射与执行结果。</p>
+<p>按钮动作优先支持打开详情/关联台账、发起流程、调用登记的本地业务命令或外部连接器。按钮可见不代表允许执行，服务端逐条检查数据范围、状态和版本；批量按钮规定上限及全成全败或逐条结果，不模糊失败。</p>
+<p>外部接口定义认证、字段映射、超时、有限重试、幂等和结果回写。凭据留在服务端，浏览器只引用连接器编号。外部写操作通过事务内登记的可靠任务执行，状态包括待发送、执行中、成功、失败、待核对；不在审批事务里等待远端几十秒。</p>
+<h2 id="_8">七、如何落到当前工程</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>演进方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型</td>
+<td>继续保留不可变 schema 与 record-pinned 版本，补独立 form_view 草稿/发布快照</td>
+</tr>
+<tr>
+<td>流程定义</td>
+<td>节点新增 viewRef、participantPolicy、ruleSetRef、eventBindings；旧定义自动使用原有默认视图</td>
+</tr>
+<tr>
+<td>发布清单</td>
+<td>固定模型、模板、规则、脚本、审批矩阵、连接器版本；校验字段引用和依赖完整</td>
+</tr>
+<tr>
+<td>运行快照</td>
+<td>保存实际模板/规则版本、选人依据与候选结果；实例历史可解释</td>
+</tr>
+<tr>
+<td>前端</td>
+<td>扩展共享 ModelFields 渲染器和设计器；PC/H5 两种视图共用字段逻辑与 API</td>
+</tr>
+<tr>
+<td>后端</td>
+<td>ParticipantResolver、FormPolicyEvaluator、EventDispatcher 等模块接口；不另建业务状态机</td>
+</tr>
+<tr>
+<td>权限</td>
+<td>模板设计、脚本编辑/发布、连接器管理、矩阵管理独立资源；复用六类对象和安全等级</td>
+</tr>
+<tr>
+<td>审计</td>
+<td>配置修改/发布/回滚、规则拒绝、选人解析、动作执行和外部结果留痕；不记录原始敏感表单值</td>
+</tr>
+</tbody>
+</table>
+<p>继续遵守两种版本发布：新版本只影响新申请；修订原版本要预检影响实例与模板/规则兼容性，追加技术修订，兼容未完成实例才迁移；已完成实例和历史视图不改写。纯模板更新也不能绕过版本与影响预检。</p>
+<h2 id="_9">八、建议开发顺序与验收</h2>
+<ol>
+<li><strong>组织关系 + 动态审批人。</strong> 直属上级、部门负责人、人员/部门字段、历史办理人、候选预览、空结果和自审规则。确认确切办理方式，扩展会签/依次审批。</li>
+<li><strong>节点独立模板 + 可视化联动。</strong> 基础/节点视图、复制继承、布局/格式、字段策略、关联带出、条件必填、页面/字段/提交事件，服务端一致校验。</li>
+<li><strong>高级扩展 + 审批矩阵 + 业务按钮。</strong> 代码编辑与隔离 SDK、试运行/日志、连接器和参数映射、版本回滚与受控动作任务。</li>
+</ol>
+<p>三部分是一套引擎增强路线，不拆成互不兼容的页面。实施时按可验证闭环逐步合入，不能把几个未接后端的编辑框标成已完成。</p>
+<p>验收至少覆盖：三个节点三种视图但同一单据；条件联动撤销后恢复正确；数据隐藏和 UI 折叠区别；H5 相同业务校验；无主管/主管停用/空候选；转办后的候选保护；并发审批；重复打开页面不重复写业务；脚本死循环可终止；外部回执未知不盲重试；新版本/原版本修订的差异；全部配置与执行有审计。50 人混合负载下继续核对页面、审批与审计性能。</p>
+<h2 id="_10">本机只读证据索引</h2>
+<p>以下路径用于复核产品逻辑，不作为新工程依赖：</p>
+<ul>
+<li><code>D:/WEAVER/ecology/workflow/workflow/addoperatorgroup_inner.jsp:236</code>：表单人员本人、经理、岗位和部门等来源。</li>
+<li><code>D:/WEAVER/ecology/workflow/workflow/addoperatorgroup_inner2.jsp:394</code>：创建人关系；<code>:653</code> 节点操作者；<code>:723</code> 相关负责人矩阵。</li>
+<li><code>D:/WEAVER/ecology/workflow/workflow/editOperatorGroupMatrix.jsp:22</code>：矩阵值字段与条件字段映射。</li>
+<li><code>D:/WEAVER/ecology/workflow/workflow/operatorgroupContent.jsp:54</code>：旧入口跳转 E9 操作者配置，证明未只看旧 JSP。</li>
+<li><code>D:/WEAVER/ecology/spa/workflow/static4engine/engine.js.map</code>：原始源 <code>pc4backstage/workflow/components/pathSet/nodeSet/OperatorSet.js</code> 的条件、签署次序、自定义接口和模板复用；只读查看源码映射。</li>
+<li><code>D:/WEAVER/ecology/workflow/exceldesign/chooseHtmlTemplate.jsp:26</code>：按表单/节点、布局类型、版本、启用状态选模板。</li>
+<li><code>D:/WEAVER/ecology/workflow/workflow/edithtmlnodefield.jsp:214</code>：逐节点显示、编辑、必填、单独占行和字段顺序。</li>
+<li><code>D:/WEAVER/ecology/workflow/workflow/LinkageViewAttr.jsp:169</code>：节点/触发字段/值/目标字段/属性联动。</li>
+<li><code>D:/WEAVER/ecology/workflow/workflow/fieldTriggerEntry.jsp:66</code>：字段触发与主/明细字段选择。</li>
+<li><code>D:/WEAVER/ecology/workflow/exceldesign/editE9Scripts.jsp:6</code>：按 nodeid/layouttype 读取代码块，保存至 submitSaveScript。</li>
+<li><code>D:/WEAVER/ecology/workflow/request/ext4e9/HrmCustomEvection_e9.jsp:217</code>：字段变化、明细变化、提交与确认前检查。</li>
+<li><code>D:/WEAVER/ecology/workflow/action/ESBFormActionEditSet.jsp:33</code>：节点后动作与接口参数/返回映射配置。</li>
+<li><code>D:/WEAVER/ecology/formmode/exceldesign/excelLayoutSave.jsp:22</code>：建模的独立布局标识。</li>
+<li><code>D:/WEAVER/ecology/formmode/exceldesign/setCustomAttr.jsp:85</code>：布局样式属性。</li>
+<li><code>D:/WEAVER/ecology/formmode/search/CustomSearchButtonAdd.jsp:32</code>：建模按钮的 JS 方法、参数和方法体；链接与打开方式配置。</li>
+</ul>
+<p>当前实现对照：<code>xhc-platform/docs/workflow-engine.md</code>、<code>docs/model-engine.md</code>、<code>docs/business-enhancement-progress.md</code>，以及 <code>FlowParticipants.java</code>、<code>FlowDefinition.java</code>、<code>FlowService.java</code>、<code>apps/admin/src/views/Workflows.vue</code>。本稿新增设计与本轮已实现的 V12 消息/业务增强分别记录。</p></article></main><footer>芯华超 · 自研 Agent 全供应链系统 ｜ 2026-10-22 ｜ 以工程实现与具体验证记录为准</footer></html>

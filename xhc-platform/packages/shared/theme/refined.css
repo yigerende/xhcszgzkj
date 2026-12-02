@@ -1,0 +1,66 @@
+/* REJECTED 2026-11-10. Historical reference only. Not imported; user requested the original system style. Do not re-enable. */
+@media screen{
+html[data-interface=refined]{--ui-canvas:#f5f5f7;--ui-surface:#fff;--ui-text:#202633;--ui-muted:#77808f;--ui-line:#e6e8ed;--ui-soft:#f7f8fa;--ui-accent:#3563e9;--ui-hero:#202938}
+html[data-interface=refined][data-theme=dark]{--ui-canvas:#101319;--ui-surface:#1b2029;--ui-text:#e7eaf0;--ui-muted:#9aA4b4;--ui-line:#303742;--ui-soft:#232a35;--ui-accent:#86aaff;--ui-hero:#252e3f}
+html[data-interface=refined] :is(body,.ep-mode,.m-shell,.assistant-client){--bg:var(--ui-canvas);--white:var(--ui-surface);--surface:var(--ui-surface);--ink:var(--ui-text);--text:var(--ui-text);--muted:var(--ui-muted);--line:var(--ui-line);--el-border-radius-base:8px;--el-text-color-primary:var(--ui-text);--el-text-color-regular:var(--ui-text);--el-border-color:var(--ui-line);--el-table-header-bg-color:var(--ui-soft);--el-table-row-hover-bg-color:var(--ui-soft)}
+html[data-interface=refined] body{background:var(--ui-canvas);color:var(--ui-text);-webkit-font-smoothing:antialiased}
+html[data-interface=refined] :is(.ep-portal-page,.pd-mobile,.m-shell,.portal-canvas){background:var(--ui-canvas)!important;--focus-ink:var(--ui-text);--focus-muted:var(--ui-muted);--focus-border:var(--ui-line);--portal-card-surface:var(--ui-surface);--portal-card-border:var(--ui-line);--portal-soft-surface:var(--ui-soft)}
+html[data-interface=refined] :is(.ep-topbar,.ep-portal-topbar,.m-topbar){border-color:var(--ui-line);box-shadow:0 1px 0 #17203304}
+html[data-interface=refined] :is(.ep-sidebar,.ep-side,.sidebar){background:var(--ui-surface);border-color:var(--ui-line)}
+html[data-interface=refined] :is(h1,h2,h3,.cw h1,.cw h2,.cw h3,.ep-page-head h1,.crm-page h1,.portal-section-title h2,.workplace-heading h1,.pocket-heading h1){color:var(--ui-text)}
+html[data-interface=refined] :is(.cw-header>div>p,.cw-note,.muted,.portal-section-title p,.cw-field>span,.page-bar){color:var(--ui-muted)}
+html[data-interface=refined] :is(.cw-panel,.ep-data-panel,.panel,.el-card,.crm-table-wrap,.mw-table){border-color:var(--ui-line);border-radius:12px;box-shadow:0 2px 6px #202a3603}
+html[data-interface=refined] :is(.cw-table th,.el-table th.el-table__cell){background:var(--ui-soft);font-weight:550;color:var(--ui-muted);border-color:var(--ui-line)}
+html[data-interface=refined] :is(.cw-table td,.el-table td.el-table__cell){border-color:var(--ui-line);color:var(--ui-text)}
+html[data-interface=refined] :is(.cw-btn,.el-button){border-radius:8px}
+html[data-interface=refined] :is(.cw-btn.primary,.el-button--primary){box-shadow:0 2px 3px #214ad214}
+html[data-interface=refined] :is(.cw input:not([type=checkbox]),.cw textarea,.cw select){color:var(--ui-text);border-color:var(--ui-line);border-radius:8px}
+html[data-interface=refined] :is(.cw-field>span,.model-input-label){font-weight:500}
+html[data-interface=refined] :is(.el-dialog,.cw-modal){border-radius:16px;box-shadow:0 24px 80px #11182729}
+html[data-interface=refined] .workplace-heading{margin-bottom:16px}
+html[data-interface=refined] .workplace-heading h1{font-size:27px;letter-spacing:-.7px;font-weight:650}
+html[data-interface=refined] .workplace-overline{letter-spacing:1.6px;font-size:9px;color:var(--ui-muted)}
+html[data-interface=refined] .workplace-welcome[data-presentation=editorial]{background:transparent!important;color:var(--ui-text)!important;min-height:0;border-radius:0;box-shadow:none;margin:0 0 22px;border-bottom:1px solid var(--ui-line)}
+html[data-interface=refined] .workplace-welcome[data-presentation=editorial] .workplace-welcome-copy{max-width:100%;padding:0 0 18px}
+html[data-interface=refined] .workplace-welcome[data-presentation=editorial] h2{font-size:16px;letter-spacing:0;margin:0 0 6px;color:var(--ui-text)}
+html[data-interface=refined] .workplace-welcome[data-presentation=editorial] p{font-size:12px;color:var(--ui-muted);opacity:1}
+html[data-interface=refined] .workplace-welcome[data-presentation=editorial] :is(.workplace-art,.workplace-brandline,.workplace-welcome-note){display:none}
+html[data-interface=refined] .workplace-welcome[data-presentation=executive]{background:linear-gradient(110deg,#202938,#344258)!important;color:white!important;min-height:106px;border-radius:14px;box-shadow:none}
+html[data-interface=refined] .workplace-welcome[data-presentation=executive] h2{color:white;font-size:23px}
+html[data-interface=refined] .workplace-welcome[data-presentation=executive] .workplace-art{opacity:.26}
+html[data-interface=refined] .pd-focus :is(.portal-widget,.pew,.pa,.company-timeline){border-color:var(--ui-line);box-shadow:0 2px 8px #1b243006;border-radius:14px}
+html[data-interface=refined] .pd-focus :is(.portal-widget,.pew,.pa)[data-emphasis=primary]:not(.kpi){border-top:1px solid var(--ui-line)}
+html[data-interface=refined] .pd-focus [data-emphasis=primary]>header{background:linear-gradient(90deg,var(--ui-soft),var(--ui-surface));border-bottom:1px solid var(--ui-line);margin-bottom:12px}
+html[data-interface=refined] .pd-focus :is(.portal-widget,.pew,.pa)>header{padding:18px 22px;min-height:0}
+html[data-interface=refined] .pd-focus .portal-section-symbol{width:31px;height:31px;border-radius:8px;background:var(--ui-soft);color:var(--widget-accent,#3563e9)}
+html[data-interface=refined] .pd-focus .portal-section-title h2{font-size:15px;letter-spacing:0;font-weight:600;color:var(--ui-text)}
+html[data-interface=refined] .pd-focus .portal-section-title p{font-size:11px;line-height:1.6;color:var(--ui-muted)}
+html[data-interface=refined] .pd-focus :is(.pw-row b,.pew-list b){color:var(--ui-text);font-size:13px}
+html[data-interface=refined] .pd-focus :is(.pw-empty,.cw-empty,.pa-chart-empty span,.pa-no-groups>span){color:var(--ui-muted)}
+html[data-interface=refined] .pd-focus .pa.kpi .pa-kpis{gap:14px;padding:0}
+html[data-interface=refined] .pd-focus .pa.kpi .pa-kpi{padding:22px 23px;border-color:var(--ui-line);border-radius:13px;box-shadow:none;background:var(--ui-surface)}
+html[data-interface=refined] .pd-focus .pa.kpi .pa-kpi:before{display:none}
+html[data-interface=refined] .pd-focus .pa.kpi .pa-number{font-size:36px;font-weight:600;letter-spacing:-1.1px;color:var(--ui-text)}
+html[data-interface=refined] .pd-focus .pa.kpi .pa-label{color:var(--ui-muted);font-size:12px}
+html[data-interface=refined] .pd-focus .pa.kpi[data-emphasis=primary] .pa-kpi:first-child{background:var(--ui-hero);border-color:var(--ui-hero)}
+html[data-interface=refined] .pd-focus .pa.kpi[data-emphasis=primary] .pa-kpi:first-child :is(.pa-number,.pa-label,.pa-number small,.pa-comparison,.pa-formula-note,.pa-label a){color:#eef2f8}
+html[data-interface=refined] .pd-focus .pa>footer{background:var(--ui-soft);border-color:var(--ui-line);color:var(--ui-muted)}
+html[data-interface=refined] .pd-focus .pa.kpi>footer{background:transparent}
+html[data-interface=refined] .pd-focus .pw-shortcuts-strip{box-shadow:none;border-color:var(--ui-line)}
+html[data-interface=refined] .pd-focus .pw-shortcuts-strip .pw-apps b{color:var(--ui-text);font-weight:500}
+html[data-interface=refined] .pd-focus :is(.pw-list,.pew-list){min-height:80px}
+html[data-interface=refined] .pd-focus [data-empty=true]>.page-bar{display:none}
+html[data-interface=refined] .pd-pages{border-bottom:1px solid var(--ui-line);padding-bottom:8px}
+html[data-interface=refined] .pd-pages button{border-radius:8px;color:var(--ui-muted);font-weight:500}
+html[data-interface=refined] .pd-pages button.active{background:var(--ui-surface);color:var(--ui-text);box-shadow:0 1px 4px #1926350c}
+html[data-interface=refined] .pm-company .portal-widget-apps[style]{background:transparent!important;border-color:transparent!important}
+html[data-interface=refined] .company-carousel h2{color:inherit}
+html[data-interface=refined] :is(.start-sheet,.request-sheet,.model-input-scroll){color:var(--ui-text)}
+@media(max-width:700px){
+ html[data-interface=refined] .pd-focus :is(.portal-widget,.pew,.pa)>header{padding:15px 16px}
+ html[data-interface=refined] .pd-focus .pa.kpi .pa-kpi{padding:17px 16px}
+ html[data-interface=refined] .pd-focus .pa.kpi .pa-number{font-size:29px}
+ html[data-interface=refined] .pd-focus .pw-shortcuts-strip>header{padding:8px 0}
+ html[data-interface=refined] .pd-focus .portal-section-title h2{font-size:14px}
+}
+}

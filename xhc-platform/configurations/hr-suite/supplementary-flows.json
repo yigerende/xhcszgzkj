@@ -1,0 +1,152 @@
+[
+  {
+    "id": "hr_contract_approval",
+    "name": "劳动合同签订审批",
+    "definition": {
+      "modelId": "hr_contract",
+      "modelVersion": 1,
+      "nodes": [
+        {
+          "id": "nreview",
+          "name": "人事复核",
+          "approver": {
+            "type": "ROLE",
+            "id": "HR_REVIEW",
+            "includeDescendants": false
+          },
+          "approverPolicy": {
+            "self": "EXCLUDE"
+          },
+          "fields": {
+            "title": "READ",
+            "person": "READ",
+            "contract_no": "READ",
+            "kind": "READ",
+            "start": "READ",
+            "end": "READ",
+            "status": "READ",
+            "sign_date": "READ",
+            "notice_date": "READ",
+            "attachments": "READ",
+            "note": "READ"
+          },
+          "condition": null,
+          "before": [
+            "VALIDATE_FORM"
+          ],
+          "after": [
+            "RECORD_CHECKPOINT"
+          ],
+          "approvalMode": "ANY"
+        }
+      ],
+      "beforeSubmit": [
+        "VALIDATE_FORM"
+      ],
+      "afterComplete": [
+        "WRITE_STATUS"
+      ]
+    }
+  },
+  {
+    "id": "hr_training_plan_approval",
+    "name": "培训计划审批",
+    "definition": {
+      "modelId": "hr_training_plan",
+      "modelVersion": 1,
+      "nodes": [
+        {
+          "id": "nreview",
+          "name": "人事复核",
+          "approver": {
+            "type": "ROLE",
+            "id": "HR_REVIEW",
+            "includeDescendants": false
+          },
+          "approverPolicy": {
+            "self": "EXCLUDE"
+          },
+          "fields": {
+            "title": "READ",
+            "course": "READ",
+            "start": "READ",
+            "end": "READ",
+            "location": "READ",
+            "owner": "READ",
+            "capacity": "READ",
+            "budget": "READ",
+            "status": "READ",
+            "note": "READ"
+          },
+          "condition": null,
+          "before": [
+            "VALIDATE_FORM"
+          ],
+          "after": [
+            "RECORD_CHECKPOINT"
+          ],
+          "approvalMode": "ANY"
+        }
+      ],
+      "beforeSubmit": [
+        "VALIDATE_FORM"
+      ],
+      "afterComplete": [
+        "WRITE_STATUS"
+      ]
+    }
+  },
+  {
+    "id": "hr_attendance_month_approval",
+    "name": "月度考勤核对审批",
+    "definition": {
+      "modelId": "hr_attendance_month",
+      "modelVersion": 1,
+      "nodes": [
+        {
+          "id": "nreview",
+          "name": "人事复核",
+          "approver": {
+            "type": "ROLE",
+            "id": "HR_REVIEW",
+            "includeDescendants": false
+          },
+          "approverPolicy": {
+            "self": "EXCLUDE"
+          },
+          "fields": {
+            "title": "READ",
+            "person": "READ",
+            "period": "READ",
+            "scheduled_days": "READ",
+            "actual_days": "READ",
+            "absence_hours": "READ",
+            "leave_hours": "READ",
+            "ot_work": "READ",
+            "ot_rest": "READ",
+            "ot_holiday": "READ",
+            "source": "READ",
+            "source_ref": "READ",
+            "status": "READ",
+            "evidence": "READ",
+            "attachments": "READ"
+          },
+          "condition": null,
+          "before": [
+            "VALIDATE_FORM"
+          ],
+          "after": [
+            "RECORD_CHECKPOINT"
+          ],
+          "approvalMode": "ANY"
+        }
+      ],
+      "beforeSubmit": [
+        "VALIDATE_FORM"
+      ],
+      "afterComplete": [
+        "WRITE_STATUS"
+      ]
+    }
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "themes": {
+    "OCEAN": {
+      "name": "芯海蓝",
+      "start": "#153b8c",
+      "end": "#087fa3",
+      "accent": "#7ce4ed",
+      "ink": "#3567f5"
+    },
+    "ROYAL": {
+      "name": "科技靛蓝",
+      "start": "#252761",
+      "end": "#5755bc",
+      "accent": "#beb5ff",
+      "ink": "#7557c9"
+    },
+    "GRAPHITE": {
+      "name": "曜石银",
+      "start": "#192b40",
+      "end": "#49617b",
+      "accent": "#c1d9eb",
+      "ink": "#506680"
+    }
+  },
+  "marks": {
+    "SPARK_X": {
+      "name": "星芒 X",
+      "paths": [
+        {
+          "d": "M28 10 35.5 24.5 50 32 35.5 39.5 28 54 20.5 39.5 6 32 20.5 24.5Z",
+          "stroke": true,
+          "opacity": 1
+        },
+        {
+          "d": "M48 7v12M42 13h12",
+          "stroke": true,
+          "opacity": 0.8
+        },
+        {
+          "d": "M23 25.5 33 38.5M33 25.5 23 38.5",
+          "stroke": true,
+          "opacity": 1
+        }
+      ]
+    },
+    "CHIP": {
+      "name": "XHC 芯片",
+      "paths": [
+        {
+          "d": "M20 9v5m8-5v5m8-5v5m8-5v5M20 50v5m8-5v5m8-5v5m8-5v5M9 20h5m-5 8h5m-5 8h5m-5 8h5M50 20h5m-5 8h5m-5 8h5m-5 8h5",
+          "stroke": true,
+          "opacity": 0.45
+        },
+        {
+          "d": "M20 15h24a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5V20a5 5 0 0 1 5-5Z",
+          "stroke": true,
+          "opacity": 0.5
+        },
+        {
+          "d": "M21 21h7l8 10-8 10h-7l8-10Z",
+          "opacity": 1
+        },
+        {
+          "d": "M37 21h7l-8 10 8 10h-7l-8-10Z",
+          "opacity": 0.55
+        }
+      ]
+    },
+    "MONOGRAM": {
+      "name": "芯华超 X 标识",
+      "paths": [
+        {
+          "d": "M12 14h11l12 18-12 18H12l12-18Z",
+          "opacity": 1
+        },
+        {
+          "d": "M39 14h12L39 32l12 18H39L27 32Z",
+          "opacity": 0.58
+        }
+      ]
+    },
+    "XIN": {
+      "name": "芯 · 企业印记",
+      "paths": []
+    },
+    "AI": {
+      "name": "AI 助手",
+      "paths": [
+        {
+          "d": "M13 45 24 19 35 45 M17 36H31",
+          "stroke": true,
+          "opacity": 1
+        },
+        {
+          "d": "M45 20V44 M40 20H50 M40 44H50",
+          "stroke": true,
+          "opacity": 1
+        }
+      ]
+    }
+  }
+}

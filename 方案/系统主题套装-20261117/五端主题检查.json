@@ -1,0 +1,92 @@
+[
+  {
+    "surface": "员工 PC",
+    "appearance": "浅色",
+    "background": "rgb(244, 246, 247)",
+    "scrollWidth": 1366,
+    "suite": "clarity",
+    "theme": "light",
+    "width": 1366
+  },
+  {
+    "surface": "员工 PC",
+    "appearance": "深色",
+    "background": "rgb(18, 27, 34)",
+    "scrollWidth": 1366,
+    "suite": "clarity",
+    "theme": "dark",
+    "width": 1366
+  },
+  {
+    "surface": "员工手机",
+    "appearance": "浅色",
+    "background": "rgb(244, 246, 247)",
+    "scrollWidth": 390,
+    "suite": "clarity",
+    "theme": "light",
+    "width": 390
+  },
+  {
+    "surface": "员工手机",
+    "appearance": "深色",
+    "background": "rgb(18, 27, 34)",
+    "scrollWidth": 390,
+    "suite": "clarity",
+    "theme": "dark",
+    "width": 390
+  },
+  {
+    "surface": "管理后台",
+    "appearance": "浅色",
+    "background": "rgb(244, 246, 247)",
+    "scrollWidth": 1366,
+    "suite": "clarity",
+    "theme": "light",
+    "width": 1366
+  },
+  {
+    "surface": "管理后台",
+    "appearance": "深色",
+    "background": "rgb(18, 27, 34)",
+    "scrollWidth": 1366,
+    "suite": "clarity",
+    "theme": "dark",
+    "width": 1366
+  },
+  {
+    "surface": "Agent PC",
+    "appearance": "浅色",
+    "background": "rgb(244, 246, 247)",
+    "scrollWidth": 1366,
+    "suite": "clarity",
+    "theme": "light",
+    "width": 1366
+  },
+  {
+    "surface": "Agent PC",
+    "appearance": "深色",
+    "background": "rgb(18, 27, 34)",
+    "scrollWidth": 1366,
+    "suite": "clarity",
+    "theme": "dark",
+    "width": 1366
+  },
+  {
+    "surface": "Agent 手机",
+    "appearance": "浅色",
+    "background": "rgb(244, 246, 247)",
+    "scrollWidth": 390,
+    "suite": "clarity",
+    "theme": "light",
+    "width": 390
+  },
+  {
+    "surface": "Agent 手机",
+    "appearance": "深色",
+    "background": "rgb(18, 27, 34)",
+    "scrollWidth": 390,
+    "suite": "clarity",
+    "theme": "dark",
+    "width": 390
+  }
+]

@@ -1,0 +1,4084 @@
+{
+  "3a998f10-4288-4d88-9d4c-4a509bbbbeab": {
+    "gap": 16,
+    "name": "研发门户",
+    "pages": [
+      {
+        "id": "main",
+        "title": "工作首页",
+        "scopeEnabled": false
+      }
+    ],
+    "theme": "teal",
+    "banner": {
+      "note": "我的工作 · 岗位协同",
+      "title": "研发工作台",
+      "motion": true,
+      "density": "slim",
+      "eyebrow": "XINHUACHAO / 数字工作空间",
+      "visible": true,
+      "subtitle": "推进我的研发任务，处理变更，按期交付。",
+      "textColor": "#ffffff",
+      "decoration": "circuit",
+      "showGreeting": false,
+      "backgroundEnd": "#3a77d1",
+      "backgroundStart": "#193d79"
+    },
+    "columns": 12,
+    "padding": 0,
+    "widgets": [
+      {
+        "id": "daily_shortcuts",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "常用办理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:workflow:start",
+          "menu:custom:76dddbf003d54399abc4da865061e617",
+          "menu:custom:b735cd44e53545c5963aad140c4328bc",
+          "menu:custom:f9c2c530603341b6b3da79bd7633ef38",
+          "menu:custom:b70a9f9de66a4acb8ccd2ca4acd4dba1",
+          "menu:custom:a4f3bbbd0fd549978377c7b18ad75457"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "grid",
+          "accent": "#3567bd",
+          "caption": "入口随当前岗位和菜单授权展示",
+          "density": "compact",
+          "emphasis": "standard",
+          "appsLayout": "panel",
+          "appsColumns": 3,
+          "shortcutOrder": "selected",
+          "mobileMenuLimit": 8
+        },
+        "showHeader": true,
+        "mobileOrder": 0,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_tasks",
+        "mode": "tasks",
+        "span": 8,
+        "tone": "card",
+        "type": "work",
+        "query": "",
+        "title": "我的待办",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "flow",
+          "accent": "#3567bd",
+          "caption": "当前需要我办理的审批事项",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 1,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_calendar",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "calendar",
+        "query": "",
+        "title": "我的工作安排",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "calendar",
+          "accent": "#3567bd",
+          "caption": "未来七天的工作日程",
+          "density": "compact",
+          "emphasis": "standard",
+          "calendarStyle": "agenda"
+        },
+        "showHeader": true,
+        "mobileOrder": 2,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_tasks",
+        "mode": "",
+        "span": 8,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的研发任务",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "rd_task",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 3,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "project",
+            "task_type"
+          ],
+          "dueField": "plan_end",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "assignee",
+          "statusField": "status",
+          "closedValues": [
+            "已完成"
+          ],
+          "completedField": "actual_end"
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_changes",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我负责的变更与整改",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "rd_change",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 4,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "project",
+            "change_type"
+          ],
+          "dueField": "due_date",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [
+            "已关闭"
+          ],
+          "completedField": "closed_on"
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_hours",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的工时登记",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "rd_hours",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 5,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "work_date",
+            "hours"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "person",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_deliveries",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我提交的交付资料",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "rd_delivery",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 6,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "project",
+            "deliverable_type"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "submitted_by",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_validation",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的客户验证跟进",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "rd_validation",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 7,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "project",
+            "result"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_scores",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的积分记录",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "rd_score",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 8,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "awarded_points",
+            "confirmed_on"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "person",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "team_projects",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "项目推进与排期",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "RD_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "rd_project",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 9,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "customer",
+            "manager",
+            "priority"
+          ],
+          "dueField": "plan_end",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "status",
+          "closedValues": [
+            "项目完成"
+          ],
+          "completedField": "actual_end"
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "team_overdue",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "延期任务跟进",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "RD_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "rd_task",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 10,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "project",
+            "assignee"
+          ],
+          "dueField": "plan_end",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": true,
+          "personField": "",
+          "statusField": "status",
+          "closedValues": [
+            "已完成"
+          ],
+          "completedField": "actual_end"
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_acceptance",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "分配给我的验收",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "RD_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "rd_task",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 11,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "project",
+            "assignee"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "reviewer",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      }
+    ],
+    "audience": [
+      {
+        "id": "ADMIN",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "RD_MEMBER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "RD_MANAGER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "RD_SALES",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "RD_FINANCE",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "RD_EXECUTIVE",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "966d881f-83fa-46c4-a061-e93e9675fa0d",
+        "type": "DEPARTMENT",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": true
+      }
+    ],
+    "maxWidth": 1600,
+    "priority": 10,
+    "dashboard": {
+      "enabled": false,
+      "defaultPeriod": "year"
+    },
+    "isDefault": false,
+    "autoAssign": false,
+    "background": "#f4f6fa",
+    "navigation": {
+      "icon": "chip",
+      "featured": true,
+      "placement": "sidebar",
+      "sortOrder": 20,
+      "standalone": true,
+      "description": "聚焦电源方案研发，统筹项目、任务、验证与交付节奏。",
+      "showEntries": true
+    },
+    "layoutStyle": "workplace",
+    "contentStyle": "focus",
+    "mobileLayout": "workbench"
+  },
+  "70bc5537-9720-47a6-b8f3-e260adcb35ff": {
+    "gap": 16,
+    "name": "营销门户",
+    "pages": [
+      {
+        "id": "main",
+        "title": "工作首页",
+        "scopeEnabled": false
+      }
+    ],
+    "theme": "blue",
+    "banner": {
+      "note": "我的工作 · 岗位协同",
+      "title": "营销工作台",
+      "motion": true,
+      "density": "slim",
+      "eyebrow": "XINHUACHAO / 数字工作空间",
+      "visible": true,
+      "subtitle": "跟进客户与商机，推动报价、订单和需求协同。",
+      "textColor": "#ffffff",
+      "decoration": "circuit",
+      "showGreeting": false,
+      "backgroundEnd": "#3a77d1",
+      "backgroundStart": "#193d79"
+    },
+    "columns": 12,
+    "padding": 0,
+    "widgets": [
+      {
+        "id": "daily_shortcuts",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "常用办理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:crm:customers",
+          "menu:crm:opportunities",
+          "menu:crm:quotes",
+          "menu:crm:orders",
+          "menu:custom:5adf289683ca44279b5e7fd8d2925634",
+          "menu:custom:a069eb5049c34220ad6bfd465dcbe540"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "grid",
+          "accent": "#3567bd",
+          "caption": "入口随当前岗位和菜单授权展示",
+          "density": "compact",
+          "emphasis": "standard",
+          "appsLayout": "panel",
+          "appsColumns": 3,
+          "shortcutOrder": "selected",
+          "mobileMenuLimit": 8
+        },
+        "showHeader": true,
+        "mobileOrder": 0,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_tasks",
+        "mode": "tasks",
+        "span": 8,
+        "tone": "card",
+        "type": "work",
+        "query": "",
+        "title": "我的待办",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "flow",
+          "accent": "#3567bd",
+          "caption": "当前需要我办理的审批事项",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 1,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_calendar",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "calendar",
+        "query": "",
+        "title": "我的工作安排",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "calendar",
+          "accent": "#3567bd",
+          "caption": "未来七天的工作日程",
+          "density": "compact",
+          "emphasis": "standard",
+          "calendarStyle": "agenda"
+        },
+        "showHeader": true,
+        "mobileOrder": 2,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_followups",
+        "mode": "mine",
+        "span": 8,
+        "tone": "card",
+        "type": "crmRecords",
+        "query": "",
+        "title": "我的客户跟进",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "activities",
+        "appearance": {
+          "icon": "briefcase",
+          "accent": "#3567bd",
+          "caption": "仅本人负责",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 3,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_customers",
+        "mode": "mine",
+        "span": 6,
+        "tone": "card",
+        "type": "crmRecords",
+        "query": "",
+        "title": "我的客户",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "customers",
+        "appearance": {
+          "icon": "briefcase",
+          "accent": "#3567bd",
+          "caption": "仅本人负责",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 4,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_opportunities",
+        "mode": "mine",
+        "span": 6,
+        "tone": "card",
+        "type": "crmRecords",
+        "query": "",
+        "title": "我的商机",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "opportunities",
+        "appearance": {
+          "icon": "briefcase",
+          "accent": "#3567bd",
+          "caption": "仅本人负责",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 5,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_quotes",
+        "mode": "mine",
+        "span": 6,
+        "tone": "card",
+        "type": "crmRecords",
+        "query": "",
+        "title": "我的报价",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "quotes",
+        "appearance": {
+          "icon": "briefcase",
+          "accent": "#3567bd",
+          "caption": "仅本人负责",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 6,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_orders",
+        "mode": "mine",
+        "span": 6,
+        "tone": "card",
+        "type": "crmRecords",
+        "query": "",
+        "title": "我的订单",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "orders",
+        "appearance": {
+          "icon": "briefcase",
+          "accent": "#3567bd",
+          "caption": "仅本人负责",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 7,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_demands",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的客户需求",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "mk_demand",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 8,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "customer",
+            "manager"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_samples",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的送样协同",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "mk_sample",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 9,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "customer",
+            "manager"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "team_customers",
+        "mode": "all",
+        "span": 6,
+        "tone": "card",
+        "type": "crmRecords",
+        "query": "",
+        "title": "授权团队客户",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "MK_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "7ace4e1a-58a9-43db-8ce5-c21cd890407c",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "c9d4514d-b026-4716-898f-99c92c673ab9",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "d83506f5-d235-412a-b180-6f655675bc5a",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "7d68ed61-ffc6-48aa-8113-6ed64490f02d",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "customers",
+        "appearance": {
+          "icon": "briefcase",
+          "accent": "#3567bd",
+          "caption": "按当前业务授权范围",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 10,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "team_opportunities",
+        "mode": "all",
+        "span": 6,
+        "tone": "card",
+        "type": "crmRecords",
+        "query": "",
+        "title": "授权团队商机",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "MK_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "7ace4e1a-58a9-43db-8ce5-c21cd890407c",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "c9d4514d-b026-4716-898f-99c92c673ab9",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "d83506f5-d235-412a-b180-6f655675bc5a",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "7d68ed61-ffc6-48aa-8113-6ed64490f02d",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "opportunities",
+        "appearance": {
+          "icon": "briefcase",
+          "accent": "#3567bd",
+          "caption": "按当前业务授权范围",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 11,
+        "mobileVisible": true,
+        "desktopVisible": true
+      }
+    ],
+    "audience": [
+      {
+        "id": "ADMIN",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "MK_SALES",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "MK_MANAGER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "MK_EXECUTIVE",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "28eee879-b64e-43e1-b2bc-acfb603ba0f6",
+        "type": "DEPARTMENT",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": true
+      },
+      {
+        "id": "58fefe1b-b94d-4879-80fc-4af67786b92a",
+        "type": "DEPARTMENT",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": true
+      }
+    ],
+    "maxWidth": 1600,
+    "priority": 10,
+    "dashboard": {
+      "enabled": false,
+      "defaultPeriod": "year"
+    },
+    "isDefault": false,
+    "autoAssign": false,
+    "background": "#f4f6fa",
+    "navigation": {
+      "icon": "briefcase",
+      "featured": true,
+      "placement": "sidebar",
+      "sortOrder": 30,
+      "standalone": true,
+      "description": "客户结构、商机进展与跟进协同。",
+      "showEntries": true
+    },
+    "layoutStyle": "workplace",
+    "contentStyle": "focus",
+    "mobileLayout": "workbench"
+  },
+  "ea2e2fe3-f9db-479d-9939-42f847ba3a79": {
+    "gap": 16,
+    "name": "财务门户",
+    "pages": [
+      {
+        "id": "main",
+        "title": "工作首页",
+        "scopeEnabled": false
+      }
+    ],
+    "theme": "blue",
+    "banner": {
+      "note": "我的工作 · 岗位协同",
+      "title": "财务工作台",
+      "motion": true,
+      "density": "slim",
+      "eyebrow": "XINHUACHAO / 数字工作空间",
+      "visible": true,
+      "subtitle": "按岗位办理核算、复核、发放及财务资料。",
+      "textColor": "#ffffff",
+      "decoration": "circuit",
+      "showGreeting": false,
+      "backgroundEnd": "#3a77d1",
+      "backgroundStart": "#193d79"
+    },
+    "columns": 12,
+    "padding": 0,
+    "widgets": [
+      {
+        "id": "daily_shortcuts",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "常用办理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:workflow:start",
+          "menu:custom:7527e0d7a3be41608bc5ab1ac35acc7d",
+          "menu:custom:d04616c119c34285b86c65d378393c29",
+          "menu:custom:43e3d359f47d424e8d0a4e135df0fcc8",
+          "menu:custom:7fd8ab3a63014d0788969b18c8b78ca7",
+          "menu:custom:dbfb4a8fa47e4e47b345b8181b8b84bf"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "grid",
+          "accent": "#3567bd",
+          "caption": "入口随当前岗位和菜单授权展示",
+          "density": "compact",
+          "emphasis": "standard",
+          "appsLayout": "panel",
+          "appsColumns": 3,
+          "shortcutOrder": "selected",
+          "mobileMenuLimit": 8
+        },
+        "showHeader": true,
+        "mobileOrder": 0,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_tasks",
+        "mode": "tasks",
+        "span": 8,
+        "tone": "card",
+        "type": "work",
+        "query": "",
+        "title": "我的待办",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "flow",
+          "accent": "#3567bd",
+          "caption": "当前需要我办理的审批事项",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 1,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_calendar",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "calendar",
+        "query": "",
+        "title": "我的工作安排",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "calendar",
+          "accent": "#3567bd",
+          "caption": "未来七天的工作日程",
+          "density": "compact",
+          "emphasis": "standard",
+          "calendarStyle": "agenda"
+        },
+        "showHeader": true,
+        "mobileOrder": 2,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "batches",
+        "mode": "",
+        "span": 8,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "核算批次办理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PAYROLL_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PAYROLL_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "pay_batch",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 3,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "period",
+            "status"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "payment",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "发放登记与核对",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PAYROLL_CASHIER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PAYROLL_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "pay_payment",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 4,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "person",
+            "period",
+            "paid_on"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "calculations",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "工资单核算与复核",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PAYROLL_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PAYROLL_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "pay_calculation",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 5,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "person",
+            "period"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "payroll_batches",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "批次进度与关账",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PAYROLL_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PAYROLL_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "pay_batch",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 6,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "period",
+            "status",
+            "expected_count"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "profit",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "经营损益填报与核对",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "FINANCE_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "FINANCE_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "53a80930-22cb-4747-ae80-98de8197bf8d",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "c0276b36-6a6c-4754-867d-9a18aaf91b86",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "fin_profit",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 7,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "period"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "position",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "资产负债资料核对",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "FINANCE_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "FINANCE_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "53a80930-22cb-4747-ae80-98de8197bf8d",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "c0276b36-6a6c-4754-867d-9a18aaf91b86",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "fin_position",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 8,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "as_of"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      }
+    ],
+    "audience": [
+      {
+        "id": "ADMIN",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "PAYROLL_OPERATOR",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "PAYROLL_REVIEW",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "PAYROLL_CASHIER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "FINANCE_OPERATOR",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "FINANCE_REVIEW",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "53a80930-22cb-4747-ae80-98de8197bf8d",
+        "type": "POSITION",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "c0276b36-6a6c-4754-867d-9a18aaf91b86",
+        "type": "POSITION",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "71979a05-ce46-4dce-92e2-100793bcc2a3",
+        "type": "DEPARTMENT",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": true
+      }
+    ],
+    "maxWidth": 1600,
+    "priority": 40,
+    "dashboard": {
+      "enabled": false,
+      "defaultPeriod": "year"
+    },
+    "isDefault": false,
+    "autoAssign": false,
+    "background": "#f4f6fa",
+    "navigation": {
+      "icon": "wallet",
+      "featured": true,
+      "placement": "sidebar",
+      "sortOrder": 35,
+      "standalone": true,
+      "description": "聚焦工资核算、付款与费用，保持每一笔业务可追溯。",
+      "showEntries": true
+    },
+    "layoutStyle": "workplace",
+    "contentStyle": "focus",
+    "mobileLayout": "workbench"
+  },
+  "502c2f64-4b60-44b8-8514-ea88d20aa17a": {
+    "gap": 16,
+    "name": "人事门户",
+    "pages": [
+      {
+        "id": "main",
+        "title": "工作首页",
+        "scopeEnabled": false
+      }
+    ],
+    "theme": "blue",
+    "banner": {
+      "note": "我的工作 · 岗位协同",
+      "title": "人事工作台",
+      "motion": true,
+      "density": "slim",
+      "eyebrow": "XINHUACHAO / 数字工作空间",
+      "visible": true,
+      "subtitle": "处理人员事务、考勤培训与绩效组织工作。",
+      "textColor": "#ffffff",
+      "decoration": "circuit",
+      "showGreeting": false,
+      "backgroundEnd": "#3a77d1",
+      "backgroundStart": "#193d79"
+    },
+    "columns": 12,
+    "padding": 0,
+    "widgets": [
+      {
+        "id": "daily_shortcuts",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "常用办理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:workflow:start",
+          "menu:custom:4fac723f970c46f4afdc2757d87eff45",
+          "menu:custom:2d34b18b2c2b4e7ebd2ede991c31bcde",
+          "menu:custom:21e869fffffe4720a60d78ede75cc4d4",
+          "menu:custom:9adbbb8d57c0475fb4fa6c84d9a8ec1e",
+          "menu:custom:3c9c41f7d4cd4e559a4ecef8c0243d94"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "grid",
+          "accent": "#3567bd",
+          "caption": "入口随当前岗位和菜单授权展示",
+          "density": "compact",
+          "emphasis": "standard",
+          "appsLayout": "panel",
+          "appsColumns": 3,
+          "shortcutOrder": "selected",
+          "mobileMenuLimit": 8
+        },
+        "showHeader": true,
+        "mobileOrder": 0,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_tasks",
+        "mode": "tasks",
+        "span": 8,
+        "tone": "card",
+        "type": "work",
+        "query": "",
+        "title": "我的待办",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "flow",
+          "accent": "#3567bd",
+          "caption": "当前需要我办理的审批事项",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 1,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_calendar",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "calendar",
+        "query": "",
+        "title": "我的工作安排",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "calendar",
+          "accent": "#3567bd",
+          "caption": "未来七天的工作日程",
+          "density": "compact",
+          "emphasis": "standard",
+          "calendarStyle": "agenda"
+        },
+        "showHeader": true,
+        "mobileOrder": 2,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "attendance",
+        "mode": "",
+        "span": 8,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "考勤核对办理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "HR_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "HR_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "hr_attendance_month",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 3,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "person",
+            "period",
+            "status"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_training",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我负责的培训计划",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "TRAINING_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "HR_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "HR_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "hr_training_plan",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 4,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "course",
+            "start",
+            "end"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "profiles",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "员工档案办理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "HR_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "HR_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "hr_profile",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 5,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "person"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "training_plans",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "培训组织与跟进",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "TRAINING_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "HR_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "HR_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "hr_training_plan",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 6,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "course",
+            "owner",
+            "start",
+            "end"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "pm_goals",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "目标责任书跟进",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_COMMITTEE",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "pm_goal",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 7,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "person",
+            "manager"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "pm_reviews",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "分配给我的评价",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_COMMITTEE",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "pm_review",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "team",
+        "showHeader": true,
+        "mobileOrder": 8,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "person"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "manager",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "pm_calibration",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "校准与发布办理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_COMMITTEE",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "pm_calibration",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 9,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "person"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "pm_appeals",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "申诉处理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_COMMITTEE",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "pm_appeal",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 10,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "person",
+            "manager"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "pm_improvement",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "绩效改进跟进",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_OPERATOR",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_REVIEW",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "PM_COMMITTEE",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "pm_improvement",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 11,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "person",
+            "manager"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      }
+    ],
+    "audience": [
+      {
+        "id": "ADMIN",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "HR_OPERATOR",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "HR_REVIEW",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "TRAINING_MANAGER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "PM_OPERATOR",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "PM_REVIEW",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "PM_MANAGER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "PM_COMMITTEE",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "00b5524c-ae7b-4f18-9e90-76301ff65ff0",
+        "type": "DEPARTMENT",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": true
+      }
+    ],
+    "maxWidth": 1600,
+    "priority": 40,
+    "dashboard": {
+      "enabled": false,
+      "defaultPeriod": "year"
+    },
+    "isDefault": false,
+    "autoAssign": false,
+    "background": "#f4f6fa",
+    "navigation": {
+      "icon": "users",
+      "featured": true,
+      "placement": "sidebar",
+      "sortOrder": 40,
+      "standalone": true,
+      "description": "人事办理、组织档案、培训与考勤，一处协同。",
+      "showEntries": true
+    },
+    "layoutStyle": "workplace",
+    "contentStyle": "focus",
+    "mobileLayout": "workbench"
+  },
+  "3a8c40af-05b8-4e56-8a09-a4657132487d": {
+    "gap": 16,
+    "name": "采购门户",
+    "pages": [
+      {
+        "id": "main",
+        "title": "工作首页",
+        "scopeEnabled": false
+      }
+    ],
+    "theme": "blue",
+    "banner": {
+      "note": "我的工作 · 岗位协同",
+      "title": "采购工作台",
+      "motion": true,
+      "density": "slim",
+      "eyebrow": "XINHUACHAO / 数字工作空间",
+      "visible": true,
+      "subtitle": "跟踪我负责的采购、交期、缺料与供应协同。",
+      "textColor": "#ffffff",
+      "decoration": "circuit",
+      "showGreeting": false,
+      "backgroundEnd": "#3a77d1",
+      "backgroundStart": "#193d79"
+    },
+    "columns": 12,
+    "padding": 0,
+    "widgets": [
+      {
+        "id": "daily_shortcuts",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "常用办理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:custom:ae059ce63f5a42a593dd0cf905cc8d14",
+          "menu:custom:b820babca06e440e9e1be919850c566f",
+          "menu:custom:fb146515770a4647bba0fe6585c488c1",
+          "menu:custom:18470e2ec9154d74b1de0712e1d7f447",
+          "menu:custom:3f16c49edca245309fe027d0d34dcd52",
+          "menu:workflow:start"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "grid",
+          "accent": "#3567bd",
+          "caption": "入口随当前岗位和菜单授权展示",
+          "density": "compact",
+          "emphasis": "standard",
+          "appsLayout": "panel",
+          "appsColumns": 3,
+          "shortcutOrder": "selected",
+          "mobileMenuLimit": 8
+        },
+        "showHeader": true,
+        "mobileOrder": 0,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_tasks",
+        "mode": "tasks",
+        "span": 8,
+        "tone": "card",
+        "type": "work",
+        "query": "",
+        "title": "我的待办",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "flow",
+          "accent": "#3567bd",
+          "caption": "当前需要我办理的审批事项",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 1,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_calendar",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "calendar",
+        "query": "",
+        "title": "我的工作安排",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "calendar",
+          "accent": "#3567bd",
+          "caption": "未来七天的工作日程",
+          "density": "compact",
+          "emphasis": "standard",
+          "calendarStyle": "agenda"
+        },
+        "showHeader": true,
+        "mobileOrder": 2,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_delivery",
+        "mode": "",
+        "span": 8,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的交期与催交",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "sc_delivery",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 3,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "order",
+            "material"
+          ],
+          "dueField": "promised_date",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [
+            "已到货",
+            "已关闭"
+          ],
+          "completedField": "actual_date"
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_shortage",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的缺料处理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "sc_shortage",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 4,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "material",
+            "shortage_qty"
+          ],
+          "dueField": "required_date",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [
+            "已消缺"
+          ],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_requests",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的采购申请",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "sc_request",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 5,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "owner"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_orders",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的采购订单协同",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "sc_order",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 6,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "owner"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "team_delivery",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "团队交期跟进",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "SC_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "sc_delivery",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 7,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "order",
+            "material",
+            "owner"
+          ],
+          "dueField": "promised_date",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": true,
+          "personField": "",
+          "statusField": "status",
+          "closedValues": [
+            "已到货",
+            "已关闭"
+          ],
+          "completedField": "actual_date"
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "team_shortage",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "缺料分工与推进",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "SC_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "sc_shortage",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 8,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "material",
+            "owner",
+            "shortage_qty"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      }
+    ],
+    "audience": [
+      {
+        "id": "ADMIN",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "SC_BUYER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "SC_PLANNER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "SC_MANAGER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "dc8dc0ae-c28e-47d4-95c4-d27620912e19",
+        "type": "POSITION",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "8fe0c490-7072-4fac-ac5e-880f24ac9fb5",
+        "type": "DEPARTMENT",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": true
+      }
+    ],
+    "maxWidth": 1600,
+    "priority": 60,
+    "dashboard": {
+      "enabled": false,
+      "defaultPeriod": "year"
+    },
+    "isDefault": false,
+    "autoAssign": false,
+    "background": "#f4f6fa",
+    "navigation": {
+      "icon": "cart",
+      "featured": true,
+      "placement": "sidebar",
+      "sortOrder": 60,
+      "standalone": true,
+      "description": "从需求、采购到催交，把握物料供应的每个环节。",
+      "showEntries": true
+    },
+    "layoutStyle": "workplace",
+    "contentStyle": "focus",
+    "mobileLayout": "workbench"
+  },
+  "2b606d48-df56-40d4-8f61-7d8bbbc0349f": {
+    "gap": 16,
+    "name": "运营门户",
+    "pages": [
+      {
+        "id": "main",
+        "title": "工作首页",
+        "scopeEnabled": false
+      }
+    ],
+    "theme": "teal",
+    "banner": {
+      "note": "我的工作 · 岗位协同",
+      "title": "运营工作台",
+      "motion": true,
+      "density": "slim",
+      "eyebrow": "XINHUACHAO / 数字工作空间",
+      "visible": true,
+      "subtitle": "围绕订单交付、客户服务和跨部门协同开展工作。",
+      "textColor": "#ffffff",
+      "decoration": "circuit",
+      "showGreeting": false,
+      "backgroundEnd": "#3a77d1",
+      "backgroundStart": "#193d79"
+    },
+    "columns": 12,
+    "padding": 0,
+    "widgets": [
+      {
+        "id": "daily_shortcuts",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "常用办理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:crm:orders",
+          "menu:crm:service",
+          "menu:custom:fb146515770a4647bba0fe6585c488c1",
+          "menu:custom:18470e2ec9154d74b1de0712e1d7f447",
+          "menu:workflow:start",
+          "menu:home:documents"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "grid",
+          "accent": "#3567bd",
+          "caption": "入口随当前岗位和菜单授权展示",
+          "density": "compact",
+          "emphasis": "standard",
+          "appsLayout": "panel",
+          "appsColumns": 3,
+          "shortcutOrder": "selected",
+          "mobileMenuLimit": 8
+        },
+        "showHeader": true,
+        "mobileOrder": 0,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_tasks",
+        "mode": "tasks",
+        "span": 8,
+        "tone": "card",
+        "type": "work",
+        "query": "",
+        "title": "我的待办",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "flow",
+          "accent": "#3567bd",
+          "caption": "当前需要我办理的审批事项",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 1,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_calendar",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "calendar",
+        "query": "",
+        "title": "我的工作安排",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "calendar",
+          "accent": "#3567bd",
+          "caption": "未来七天的工作日程",
+          "density": "compact",
+          "emphasis": "standard",
+          "calendarStyle": "agenda"
+        },
+        "showHeader": true,
+        "mobileOrder": 2,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_orders",
+        "mode": "mine",
+        "span": 8,
+        "tone": "card",
+        "type": "crmRecords",
+        "query": "",
+        "title": "我负责的订单协同",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "orders",
+        "appearance": {
+          "icon": "briefcase",
+          "accent": "#3567bd",
+          "caption": "仅本人负责",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 3,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_service",
+        "mode": "mine",
+        "span": 6,
+        "tone": "card",
+        "type": "crmRecords",
+        "query": "",
+        "title": "我负责的服务工单",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "service",
+        "appearance": {
+          "icon": "briefcase",
+          "accent": "#3567bd",
+          "caption": "仅本人负责",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 4,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_delivery",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的交期跟进",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "sc_delivery",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 5,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "order",
+            "material"
+          ],
+          "dueField": "promised_date",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [
+            "已到货",
+            "已关闭"
+          ],
+          "completedField": "actual_date"
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_shortage",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的缺料协调",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "sc_shortage",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 6,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "material",
+            "shortage_qty"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "authorized_orders",
+        "mode": "all",
+        "span": 6,
+        "tone": "card",
+        "type": "crmRecords",
+        "query": "",
+        "title": "授权订单交付",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "MK_LOGISTICS",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "SC_PLANNER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "MK_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "6986b263-5642-44ef-ba8f-99cb281c1535",
+            "type": "DEPARTMENT",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": true
+          },
+          {
+            "id": "bb402042-4624-4b5d-9d69-5218815ad745",
+            "type": "DEPARTMENT",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": true
+          }
+        ],
+        "sourceId": "orders",
+        "appearance": {
+          "icon": "briefcase",
+          "accent": "#3567bd",
+          "caption": "按当前业务授权范围",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 7,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "authorized_service",
+        "mode": "all",
+        "span": 6,
+        "tone": "card",
+        "type": "crmRecords",
+        "query": "",
+        "title": "授权客户服务",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "MK_LOGISTICS",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "SC_PLANNER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "MK_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "6986b263-5642-44ef-ba8f-99cb281c1535",
+            "type": "DEPARTMENT",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": true
+          },
+          {
+            "id": "bb402042-4624-4b5d-9d69-5218815ad745",
+            "type": "DEPARTMENT",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": true
+          }
+        ],
+        "sourceId": "service",
+        "appearance": {
+          "icon": "briefcase",
+          "accent": "#3567bd",
+          "caption": "按当前业务授权范围",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 8,
+        "mobileVisible": true,
+        "desktopVisible": true
+      }
+    ],
+    "audience": [
+      {
+        "id": "ADMIN",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "MK_LOGISTICS",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "SC_PLANNER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "MK_MANAGER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "6986b263-5642-44ef-ba8f-99cb281c1535",
+        "type": "DEPARTMENT",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": true
+      },
+      {
+        "id": "bb402042-4624-4b5d-9d69-5218815ad745",
+        "type": "DEPARTMENT",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": true
+      }
+    ],
+    "maxWidth": 1600,
+    "priority": 10,
+    "dashboard": {
+      "enabled": false,
+      "defaultPeriod": "year"
+    },
+    "isDefault": false,
+    "autoAssign": false,
+    "background": "#f4f6fa",
+    "navigation": {
+      "icon": "kanban",
+      "featured": false,
+      "placement": "sidebar",
+      "sortOrder": 65,
+      "standalone": true,
+      "description": "围绕订单、交付和客户服务，掌握协作进度。",
+      "showEntries": true
+    },
+    "layoutStyle": "workplace",
+    "contentStyle": "focus",
+    "mobileLayout": "workbench"
+  },
+  "597be896-c79d-49d1-916f-58fc31bb426b": {
+    "gap": 16,
+    "name": "仓库门户",
+    "pages": [
+      {
+        "id": "main",
+        "title": "工作首页",
+        "scopeEnabled": false
+      }
+    ],
+    "theme": "blue",
+    "banner": {
+      "note": "我的工作 · 岗位协同",
+      "title": "仓库工作台",
+      "motion": true,
+      "density": "slim",
+      "eyebrow": "XINHUACHAO / 数字工作空间",
+      "visible": true,
+      "subtitle": "处理收发货、调拨、盘点和库存异常。",
+      "textColor": "#ffffff",
+      "decoration": "circuit",
+      "showGreeting": false,
+      "backgroundEnd": "#3a77d1",
+      "backgroundStart": "#193d79"
+    },
+    "columns": 12,
+    "padding": 0,
+    "widgets": [
+      {
+        "id": "daily_shortcuts",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "apps",
+        "query": "",
+        "title": "常用办理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [
+          "menu:custom:2b3ac5c7646d4ee98f3b20f417563844",
+          "menu:custom:73e64e5b1fec4819a2599f50c0e88642",
+          "menu:custom:325354017f3849c49f690935cdaa712b",
+          "menu:custom:daa2c58313644ccfb6fd4b5bfd810446",
+          "menu:custom:3c4b6de7c5ce44af851665e18ee3a146",
+          "menu:custom:3cf747cee66140739f75b6c5380c49a7"
+        ],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "grid",
+          "accent": "#3567bd",
+          "caption": "入口随当前岗位和菜单授权展示",
+          "density": "compact",
+          "emphasis": "standard",
+          "appsLayout": "panel",
+          "appsColumns": 3,
+          "shortcutOrder": "selected",
+          "mobileMenuLimit": 8
+        },
+        "showHeader": true,
+        "mobileOrder": 0,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_tasks",
+        "mode": "tasks",
+        "span": 8,
+        "tone": "card",
+        "type": "work",
+        "query": "",
+        "title": "我的待办",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "flow",
+          "accent": "#3567bd",
+          "caption": "当前需要我办理的审批事项",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "showHeader": true,
+        "mobileOrder": 1,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "daily_calendar",
+        "mode": "",
+        "span": 4,
+        "tone": "card",
+        "type": "calendar",
+        "query": "",
+        "title": "我的工作安排",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "",
+        "appearance": {
+          "icon": "calendar",
+          "accent": "#3567bd",
+          "caption": "未来七天的工作日程",
+          "density": "compact",
+          "emphasis": "standard",
+          "calendarStyle": "agenda"
+        },
+        "showHeader": true,
+        "mobileOrder": 2,
+        "mobileVisible": true,
+        "desktopVisible": true
+      },
+      {
+        "id": "my_receipts",
+        "mode": "",
+        "span": 8,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的入库执行",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "sc_receipt",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 3,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "owner"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_issues",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的出库执行",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "sc_issue",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 4,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "owner",
+            "recipient"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_arrivals",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的到货登记",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "sc_arrival",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 5,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "owner"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_transfers",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的调拨任务",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "sc_transfer",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 6,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "owner"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "my_counts",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "我的盘点任务",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [],
+        "sourceId": "sc_count",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "mine",
+        "showHeader": true,
+        "mobileOrder": 7,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "owner"
+          ],
+          "dueField": "",
+          "dataScope": "SELF",
+          "overdueOnly": false,
+          "personField": "owner",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "aging",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "库龄与呆滞处理",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "SC_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "sc_aging",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 8,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      },
+      {
+        "id": "returns",
+        "mode": "",
+        "span": 6,
+        "tone": "card",
+        "type": "records",
+        "query": "",
+        "title": "退货与质量协同",
+        "blocks": [],
+        "height": 0,
+        "pageId": "main",
+        "imageId": "",
+        "menuIds": [],
+        "audience": [
+          {
+            "id": "ADMIN",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "SC_STOREKEEPER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "SC_MANAGER",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "4695df5b-6344-4ec4-ace2-b1e05317190a",
+            "type": "POSITION",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          },
+          {
+            "id": "SC_QUALITY",
+            "type": "ROLE",
+            "maxLevel": 100,
+            "minLevel": 0,
+            "descendants": false
+          }
+        ],
+        "sourceId": "sc_return",
+        "appearance": {
+          "icon": "clipboardCheck",
+          "accent": "#3567bd",
+          "caption": "",
+          "density": "compact",
+          "emphasis": "standard"
+        },
+        "recordView": "main",
+        "showHeader": true,
+        "mobileOrder": 9,
+        "mobileVisible": true,
+        "recordDisplay": {
+          "fields": [
+            "owner"
+          ],
+          "dueField": "",
+          "dataScope": "AUTHORIZED",
+          "overdueOnly": false,
+          "personField": "",
+          "statusField": "status",
+          "closedValues": [],
+          "completedField": ""
+        },
+        "desktopVisible": true
+      }
+    ],
+    "audience": [
+      {
+        "id": "ADMIN",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "SC_STOREKEEPER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "SC_MANAGER",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "4695df5b-6344-4ec4-ace2-b1e05317190a",
+        "type": "POSITION",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "SC_QUALITY",
+        "type": "ROLE",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": false
+      },
+      {
+        "id": "f5daae3c-8a1a-4a01-8b83-63a63cbde5a4",
+        "type": "DEPARTMENT",
+        "maxLevel": 100,
+        "minLevel": 0,
+        "descendants": true
+      }
+    ],
+    "maxWidth": 1600,
+    "priority": 60,
+    "dashboard": {
+      "enabled": false,
+      "defaultPeriod": "year"
+    },
+    "isDefault": false,
+    "autoAssign": false,
+    "background": "#f4f6fa",
+    "navigation": {
+      "icon": "warehouse",
+      "featured": true,
+      "placement": "sidebar",
+      "sortOrder": 70,
+      "standalone": true,
+      "description": "聚焦到货、出入库、盘点与库龄，提升仓储协作效率。",
+      "showEntries": true
+    },
+    "layoutStyle": "workplace",
+    "contentStyle": "focus",
+    "mobileLayout": "workbench"
+  }
+}

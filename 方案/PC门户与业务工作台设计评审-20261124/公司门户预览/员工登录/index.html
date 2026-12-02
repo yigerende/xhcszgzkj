@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>芯华超 · 员工登录设计预览</title>
+<link rel="preload" href="brand-title.woff?v=xhc4" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="login.css?v=mist6"><script defer src="login.js?v=mist6"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><img src="xhc-mark.svg" width="36" height="36" alt=""><strong>芯华超</strong></div>
+  <span>企业协同平台</span>
+</header>
+<main>
+  <section class="showcase" aria-labelledby="intro">
+    <div class="hero">
+      <div class="copy"><h1 id="intro"><span class="display-name" lang="en">XHC</span><span class="system-name">业务管理系统</span></h1><p>订单跟进 · 研发协作 · 采购审批</p></div>
+      <div class="water-scene">
+        <div class="orb" aria-hidden="true"><img src="login-water.webp" alt=""><video muted playsinline loop preload="none" poster="login-water.webp"><source src="login-water.webm" type="video/webm"></video></div>
+        <div class="scene-card calendar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h3M14 14h3"/></svg>工作日历</span><p><time id="day"></time><small id="weekday"></small></p></div><div class="scene-card crm"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M17 13a5 5 0 0 1 4 5v2"/><circle cx="9.5" cy="6.5" r="3.5"/><path d="M17 3a3.5 3.5 0 0 1 0 7"/></svg>销售协同</span><p><strong>CRM</strong><small>客户管理</small></p></div><div class="scene-card stock"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 6 3v7l-6 3-6-3V5l6-3Zm0 6v7M6 5l6 3 6-3M6 12l-5 3v5l6 3 5-3m0-5 6-3 5 3v5l-5 3-6-3M1 15l6 3v5m11 0v-5l5-3"/></svg>供应链</span><p><strong>进销存</strong></p></div><div class="scene-card flow"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><path d="M6 8v8M18 8c0 7-12 1-12 8"/></svg>流程审批</span><p>发起 <i>→</i> 审批 <i>→</i> 归档</p></div>
+      </div>
+    </div>
+    <section class="power-panel" aria-labelledby="power-title">
+      <header class="power-header"><h2 id="power-title">快充方案</h2><span>USB PD 示例</span></header>
+      <div class="power-options" role="group" aria-label="选择快充方案功率">
+          <button type="button" data-watt="20" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 18h2"/></svg>
+            <span><b>20<small> W</small></b><span>手机快充</span></span>
+          </button>
+          <button type="button" data-watt="30" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 18h4"/></svg>
+            <span><b>30<small> W</small></b><span>平板快充</span></span>
+          </button>
+          <button type="button" data-watt="65" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12.5" rx="1.4"/><path d="m3.5 17-1.8 3h20.6l-1.8-3"/></svg>
+            <span><b>65<small> W</small></b><span>笔记本供电</span></span>
+          </button>
+      </div>
+      <div class="readouts">
+        <figure>
+          <figcaption>最高功率组合</figcaption>
+          <p id="pair" class="pair"></p>
+          <div id="meter" class="meter"></div><div class="scale"><span>0 W</span><span>65 W</span></div>
+        </figure>
+        <figure>
+          <figcaption>固定输出档位</figcaption>
+          <div class="plot">
+        <svg viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="voltage-fill" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#88d6d1" stop-opacity=".6"/><stop offset="1" stop-color="#a1d9eb" stop-opacity=".12"/></linearGradient>
+            <path id="voltage-line" pathLength="100"/>
+          </defs>
+          <path id="voltage-area" fill="url(#voltage-fill)"/>
+          <use href="#voltage-line" class="voltage-track"/>
+          <use href="#voltage-line" class="current-trail"/>
+        </svg>
+        <div id="volt-labels"></div>
+      </div>
+        </figure>
+      </div>
+    </section>
+  </section>
+  <section class="login" aria-labelledby="login-title">
+    <div class="brand-icon" aria-hidden="true"><img src="xhc-mark.svg" width="36" height="36" alt=""></div><h2 id="login-title">员工登录</h2>
+    <div class="fields"><label>企业账号<input readonly placeholder="请输入企业账号" aria-label="企业账号（设计预览）"></label><label>登录密码<input type="password" readonly placeholder="请输入登录密码" aria-label="登录密码（设计预览）"></label></div>
+    <button class="primary" data-entry="账号登录">登录工作空间 <span aria-hidden="true">→</span></button>
+    <button class="secondary" data-entry="飞书扫码登录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 13v4h4v4h3m0-8v3m-7 4v1"/></svg>飞书扫码登录</button>
+    <div id="notice" role="status" hidden></div>
+  </section>
+</main>
+<footer>芯华超科技 · 企业数字工作空间</footer>
+</body></html>

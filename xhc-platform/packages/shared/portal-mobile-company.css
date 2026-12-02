@@ -1,0 +1,37 @@
+/* Explicit mobileLayout=company, shared by any configured corporate portal. */
+.pm-company.pd-mobile.pd-focus .pd-grid{gap:14px!important}
+.pm-company .pocket-heading{margin-bottom:16px;align-items:center}
+.pm-company .pocket-heading-copy>span{font-size:10px;letter-spacing:.4px;color:#8391a6;margin-bottom:4px}
+.pm-company .pocket-heading h1{font-size:24px;letter-spacing:-.5px;line-height:1.35}
+.pm-company .pocket-heading-actions .portal-switcher-trigger{height:44px;padding:0 12px;border:1px solid #dee6f1;background:#fff;border-radius:22px}
+.pm-company .pocket-refresh{width:44px;height:44px}
+.pm-company.pd-mobile.pd-focus .portal-widget-apps.pw-shortcuts-strip{border:0;background:transparent;box-shadow:none;padding:0}
+.pm-company.pd-mobile.pd-focus .portal-widget-apps.pw-shortcuts-strip>header{padding:0 1px;min-height:32px}
+.pm-company.pd-mobile.pd-focus .portal-widget-apps .portal-section-title h2{font-size:13px;color:#687b96;font-weight:500}
+.pm-company.pd-mobile.pd-focus .pw-more-services{min-height:44px;padding:0 5px;font-size:11px}
+.pm-company.pd-mobile.pd-focus .portal-widget-apps.pw-shortcuts-strip .pw-apps{padding:4px 0 4px;gap:16px 4px}
+.pm-company.pd-mobile.pd-focus .pw-apps a{min-height:72px;gap:8px}
+.pm-company.pd-mobile.pd-focus .pw-apps a>span{width:48px;height:48px;background:#e7efff;color:#4479d9;border:1px solid #dbe6fb;border-radius:16px;box-shadow:0 4px 8px #31538a06}
+.pm-company.pd-mobile.pd-focus .pw-apps a:nth-child(4n+2)>span{background:#e8f4f1;color:#32958d;border-color:#d8eae4}
+.pm-company.pd-mobile.pd-focus .pw-apps a:nth-child(4n+3)>span{background:#fff2e2;color:#bf8749;border-color:#f1e5d5}
+.pm-company.pd-mobile.pd-focus .pw-apps a:nth-child(4n)>span{background:#eeeafa;color:#8570c9;border-color:#e5def4}
+.pm-company.pd-mobile.pd-focus .pw-apps a>span svg{width:22px;height:22px}
+.pm-company.pd-mobile.pd-focus .pw-apps b{font-size:12px;font-weight:500;color:#3c506c}
+.pm-company.pd-mobile.pd-focus :is(.portal-widget,.pew){border-radius:16px;box-shadow:0 4px 18px #233b5c04}
+.pm-company.pd-mobile.pd-focus :is(.portal-widget,.pew)>header{padding:16px 16px 8px}
+.pm-company.pd-mobile.pd-focus :is(.pw-list,.pew-list){min-height:0}
+.pm-company.pd-mobile.pd-focus :is(.pw-empty,.cw-empty){padding:17px 0 23px;margin:0;font-size:12px;color:#8b9ab0;line-height:1.8;text-align:center}
+/* Empty content has no page navigation; populated lists retain server pagination. */
+.pm-company.pd-mobile.pd-focus :is(.portal-widget,.pew)[data-empty=true]>.page-bar{display:none}
+.pm-company.pd-mobile.pd-focus .pw-tabs{margin:2px 16px 0;padding:0;gap:14px}
+.pm-company.pd-mobile.pd-focus .pw-tabs button{min-height:44px;font-size:11px}
+.pm-company.pd-mobile.pd-focus .pw-tabs>a{font-size:10px;padding:10px 0}
+.pm-company.pd-mobile.pd-focus .page-bar button{min-height:44px;min-width:38px}
+.pm-company.pd-mobile.pd-focus .page-bar select{min-height:44px}
+.pm-company .company-timeline header{padding:16px 16px 6px}
+.pm-company .company-timeline header small{display:none}
+.pm-company .company-timeline h2{margin:0;font-size:15px;font-weight:650}
+.pm-company .company-timeline-empty{min-height:108px;gap:7px}
+.pm-company .company-timeline-empty>.icon{display:none}
+.pm-company .company-timeline-empty b{font-size:12px}
+.pm-company .company-empty-track{inset-inline:16px}

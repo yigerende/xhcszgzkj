@@ -1,0 +1,338 @@
+{
+  "id": "marketing-personal",
+  "name": "业务员个人经营",
+  "roles": {
+    "MK_SALES": "营销业务员",
+    "MK_MANAGER": "营销主管",
+    "MK_EXECUTIVE": "营销经营管理"
+  },
+  "models": [
+    {
+      "id": "mk_responsibility_stock",
+      "name": "业务员责任库存",
+      "description": "后台菜单、权限、流程、建模与门户配置应用。",
+      "group": "目标与经营",
+      "schema": {
+        "titleField": "title",
+        "columns": 3,
+        "fields": [
+          {
+            "key": "title",
+            "label": "业务员责任库存名称",
+            "type": "text",
+            "required": true,
+            "width": 3,
+            "options": []
+          },
+          {
+            "key": "owner",
+            "label": "责任业务员",
+            "type": "person",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "allocation_id",
+            "label": "责任分配明细 ID",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "material",
+            "label": "物料",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "sc_material"
+            }
+          },
+          {
+            "key": "warehouse",
+            "label": "仓库",
+            "type": "reference",
+            "required": true,
+            "width": 1,
+            "options": [],
+            "config": {
+              "source": "MODEL",
+              "target": "sc_warehouse"
+            }
+          },
+          {
+            "key": "batch",
+            "label": "批号",
+            "type": "text",
+            "required": false,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "unit",
+            "label": "计量单位",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "quantity",
+            "label": "责任库存数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "reserved",
+            "label": "已占用数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "available",
+            "label": "可用数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "idle",
+            "label": "呆滞数量",
+            "type": "number",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "value",
+            "label": "责任库存金额",
+            "type": "money",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "currency",
+            "label": "币种",
+            "type": "select",
+            "required": true,
+            "width": 1,
+            "options": [
+              "CNY",
+              "USD",
+              "EUR",
+              "HKD"
+            ]
+          },
+          {
+            "key": "as_of",
+            "label": "来源核对日期",
+            "type": "date",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "source_id",
+            "label": "金蝶源记录 ID",
+            "type": "text",
+            "required": true,
+            "width": 1,
+            "options": []
+          },
+          {
+            "key": "note",
+            "label": "责任归属说明",
+            "type": "textarea",
+            "required": false,
+            "width": 3,
+            "options": []
+          }
+        ],
+        "view": {
+          "columns": [
+            {
+              "field": "title",
+              "width": 160
+            },
+            {
+              "field": "material",
+              "width": 160
+            },
+            {
+              "field": "warehouse",
+              "width": 160
+            },
+            {
+              "field": "quantity",
+              "width": 160
+            },
+            {
+              "field": "reserved",
+              "width": 160
+            },
+            {
+              "field": "available",
+              "width": 160
+            },
+            {
+              "field": "idle",
+              "width": 160
+            },
+            {
+              "field": "value",
+              "width": 160
+            },
+            {
+              "field": "as_of",
+              "width": 160
+            }
+          ],
+          "filters": [
+            "currency"
+          ],
+          "sort": "updated_at",
+          "direction": "DESC",
+          "detailLinks": [
+            "title",
+            "material"
+          ]
+        },
+        "constraints": [
+          {
+            "type": "CREATION_ACTION",
+            "actions": [
+              "external_source_import"
+            ],
+            "hookOnly": true,
+            "message": "外部来源尚未接通，请在集成配置完成后导入经核对的数据。"
+          },
+          {
+            "type": "RANGE",
+            "field": "quantity",
+            "min": 0,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "RANGE",
+            "field": "reserved",
+            "min": 0,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "RANGE",
+            "field": "available",
+            "min": 0,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "RANGE",
+            "field": "idle",
+            "min": 0,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          },
+          {
+            "type": "RANGE",
+            "field": "value",
+            "min": 0,
+            "max": 1000000000,
+            "message": "数值超出允许范围，请核对。"
+          }
+        ],
+        "presentation": {
+          "columns": 3,
+          "density": "comfortable",
+          "horizontalPadding": 32,
+          "mobileHorizontalPadding": 16,
+          "rules": []
+        },
+        "workspace": {
+          "eyebrow": "业务员个人经营",
+          "subtitle": "单据、进度与责任统一管理",
+          "createLabel": "新增业务员责任库存",
+          "views": [
+            {
+              "id": "mine",
+              "name": "我的责任库存",
+              "type": "LIST",
+              "columns": [
+                "title",
+                "material",
+                "warehouse",
+                "quantity",
+                "reserved",
+                "available",
+                "idle",
+                "value",
+                "as_of"
+              ],
+              "userField": "owner"
+            }
+          ],
+          "relations": [],
+          "metrics": [
+            {
+              "id": "source",
+              "label": "来源数据",
+              "source": "SELF",
+              "op": "COUNT",
+              "icon": "warehouse",
+              "unit": "条",
+              "pendingSource": "金蝶云星空责任库存分配"
+            }
+          ],
+          "summaryFields": [
+            "title",
+            "material",
+            "warehouse",
+            "quantity",
+            "reserved",
+            "available"
+          ],
+          "appearance": {
+            "icon": "warehouse",
+            "accent": "blue",
+            "density": "comfortable",
+            "secondaryFields": [],
+            "showCounts": true,
+            "columnStyles": []
+          },
+          "ownerField": "owner",
+          "sourceNotice": "按责任业务员及分配明细 ID 核对，区分现存、占用、可用、呆滞和金额；不同物料计量单位不得直接相加。金蝶云星空尚未对接，当前不代表实时库存。"
+        }
+      },
+      "readRoles": [
+        "ADMIN",
+        "MK_SALES",
+        "MK_MANAGER",
+        "MK_EXECUTIVE"
+      ],
+      "writeRoles": [
+        "ADMIN"
+      ],
+      "readAllRoles": [
+        "ADMIN"
+      ],
+      "personalFields": [
+        "owner"
+      ]
+    }
+  ],
+  "actions": [],
+  "flows": [],
+  "menus": [],
+  "portals": []
+}

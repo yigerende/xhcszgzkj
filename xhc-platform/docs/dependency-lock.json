@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-20",
+  "frontend": {
+    "vue": "3.5.44",
+    "vue-router": "4.6.4",
+    "pinia": "3.0.4",
+    "element-plus": "2.14.7",
+    "@element-plus/icons-vue": "2.3.2",
+    "@form-create/element-ui": "3.3.5",
+    "@form-create/designer": "3.5.0"
+  },
+  "frontendBuild": {
+    "typescript": "5.9.3",
+    "vite": "8.3.4",
+    "@vitejs/plugin-vue": "6.0.10",
+    "vue-tsc": "3.3.13",
+    "@types/node": "24.19.2"
+  },
+  "java": "21.0.12.1",
+  "node": "24.22.0",
+  "maven": "3.9.11",
+  "springBoot": "4.1.1",
+  "flowable": "8.0.0",
+  "mybatisStarter": "4.0.1",
+  "database": "PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35223, 64-bit",
+  "apiContract": "contracts/openapi.json",
+  "runtime": "local Windows, loopback only",
+  "agent": "not configured",
+  "redis": {
+    "localRuntime": "Memurai 4.1.2",
+    "compatibleApi": "7.2.5",
+    "port": 16379,
+    "uses": [
+      "Spring Session",
+      "login rate limits"
+    ],
+    "namespace": "xhc:dev"
+  }
+}

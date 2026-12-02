@@ -1,0 +1,435 @@
+{
+  "name": "我的营销业绩",
+  "theme": "blue",
+  "layoutStyle": "workplace",
+  "contentStyle": "focus",
+  "mobileLayout": "workbench",
+  "autoAssign": false,
+  "isDefault": false,
+  "priority": 10,
+  "columns": 12,
+  "gap": 18,
+  "audience": [
+    {
+      "type": "ROLE",
+      "id": "ADMIN",
+      "minLevel": 0,
+      "maxLevel": 100,
+      "descendants": false
+    },
+    {
+      "type": "ROLE",
+      "id": "MK_SALES",
+      "minLevel": 0,
+      "maxLevel": 100,
+      "descendants": false
+    },
+    {
+      "type": "ROLE",
+      "id": "MK_MANAGER",
+      "minLevel": 0,
+      "maxLevel": 100,
+      "descendants": false
+    },
+    {
+      "type": "ROLE",
+      "id": "MK_EXECUTIVE",
+      "minLevel": 0,
+      "maxLevel": 100,
+      "descendants": false
+    }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "我的业绩"
+    }
+  ],
+  "banner": {
+    "visible": true,
+    "showGreeting": false,
+    "title": "我的营销业绩",
+    "subtitle": "销售、责任库存、应收与绩效 · 每一项都对应自己的业务",
+    "density": "slim",
+    "decoration": "circuit"
+  },
+  "dashboard": {
+    "enabled": true,
+    "defaultPeriod": "year"
+  },
+  "navigation": {
+    "placement": "sidebar",
+    "standalone": false,
+    "featured": false,
+    "showEntries": false,
+    "description": "业务员个人经营",
+    "icon": "chart",
+    "sortOrder": 30
+  },
+  "widgets": [
+    {
+      "id": "personal_kpis",
+      "type": "kpi",
+      "title": "我的经营概览",
+      "span": 12,
+      "pageId": "main",
+      "mobileVisible": true,
+      "desktopVisible": true,
+      "mobileOrder": 0,
+      "appearance": {
+        "density": "compact",
+        "icon": "chart",
+        "caption": "仅本人归属 · 实时授权"
+      },
+      "analysis": {
+        "metrics": [
+          {
+            "id": "order",
+            "label": "本期已审订单额",
+            "sourceType": "crm",
+            "sourceId": "orders",
+            "domain": "sales",
+            "aggregation": "sum",
+            "valueField": "amount",
+            "scopeMode": "currentUser",
+            "scopePersonField": "@owner",
+            "currency": "CNY",
+            "unit": "元",
+            "precision": 2,
+            "timeMode": "period",
+            "dateField": "@created",
+            "statuses": [
+              "已通过",
+              "待交付",
+              "部分交付",
+              "已交付"
+            ],
+            "description": "本人负责、当前已审及交付状态的 CRM 订单含税金额；按订单创建日期统计。不是金蝶确认销售收入。"
+          },
+          {
+            "id": "receivable",
+            "label": "我的回款计划余额",
+            "sourceType": "crm",
+            "sourceId": "receivables",
+            "domain": "sales",
+            "aggregation": "difference",
+            "valueField": "amount",
+            "scopeMode": "currentUser",
+            "scopePersonField": "@owner",
+            "currency": "CNY",
+            "unit": "元",
+            "precision": 2,
+            "timeMode": "snapshot",
+            "dateField": "@created",
+            "secondField": "received",
+            "statuses": [
+              "未到期",
+              "待回款",
+              "部分回款"
+            ],
+            "description": "本人负责的有效回款计划金额减已登记回款；当前未结清余额。不是金蝶已过账应收。"
+          },
+          {
+            "id": "stock",
+            "label": "责任库存金额",
+            "sourceType": "pending",
+            "sourceId": "mk_responsibility_stock",
+            "domain": "warehouse",
+            "aggregation": "sum",
+            "valueField": "value",
+            "scopeMode": "currentUser",
+            "scopePersonField": "owner",
+            "currency": "CNY",
+            "unit": "元",
+            "precision": 2,
+            "timeMode": "snapshot",
+            "dateField": "@created",
+            "description": "归属本人责任／已分配的库存金额；金蝶尚未对接。数量按物料及计量单位查看，不混加。"
+          },
+          {
+            "id": "performance",
+            "label": "最近发布绩效",
+            "sourceType": "model",
+            "sourceId": "pm_result",
+            "domain": "performance",
+            "aggregation": "avg",
+            "valueField": "final_score",
+            "scopeMode": "currentUser",
+            "scopePersonField": "person",
+            "currency": "CNY",
+            "unit": "分",
+            "precision": 2,
+            "timeMode": "snapshot",
+            "dateField": "release_on",
+            "schemaVersion": 1,
+            "filters": [
+              {
+                "field": "status",
+                "value": "已发布"
+              }
+            ],
+            "snapshotMode": "latest",
+            "snapshotGroupField": "person",
+            "description": "本人截至所选期间结束日期最近一次已发布绩效结果。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "financial_sources",
+      "type": "kpi",
+      "title": "财务确认口径",
+      "span": 12,
+      "pageId": "main",
+      "mobileVisible": true,
+      "desktopVisible": true,
+      "mobileOrder": 1,
+      "appearance": {
+        "density": "compact",
+        "icon": "chart",
+        "caption": "仅本人归属 · 实时授权"
+      },
+      "analysis": {
+        "kpiLayout": "rows",
+        "metrics": [
+          {
+            "id": "recognized_sales",
+            "label": "金蝶确认销售额",
+            "sourceType": "pending",
+            "sourceId": "",
+            "domain": "sales",
+            "aggregation": "sum",
+            "valueField": "amount",
+            "scopeMode": "currentUser",
+            "scopePersonField": "@owner",
+            "currency": "CNY",
+            "unit": "元",
+            "precision": 2,
+            "timeMode": "period",
+            "dateField": "@created",
+            "description": "待接金蝶云星空已审核销售收入、退货与折让，按真实业务员归属和会计期间核对。"
+          },
+          {
+            "id": "financial_ar",
+            "label": "金蝶账面应收",
+            "sourceType": "pending",
+            "sourceId": "",
+            "domain": "finance",
+            "aggregation": "sum",
+            "valueField": "amount",
+            "scopeMode": "currentUser",
+            "scopePersonField": "@owner",
+            "currency": "CNY",
+            "unit": "元",
+            "precision": 2,
+            "timeMode": "snapshot",
+            "dateField": "@created",
+            "description": "待接金蝶云星空应收明细，按真实业务员归属、币种和截止日期核对。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "personal_links",
+      "type": "apps",
+      "title": "个人工作入口",
+      "span": 12,
+      "pageId": "main",
+      "mobileVisible": true,
+      "desktopVisible": true,
+      "mobileOrder": 2,
+      "appearance": {
+        "density": "compact",
+        "icon": "chart",
+        "caption": "仅本人归属 · 实时授权"
+      },
+      "menuIds": [
+        "menu:custom:141da73df0bf438f913006e41f61d13d",
+        "menu:custom:0da19e888d3348e1b37827e372b81999"
+      ]
+    },
+    {
+      "id": "my_orders",
+      "type": "crmRecords",
+      "title": "我的销售订单",
+      "span": 6,
+      "pageId": "main",
+      "mobileVisible": true,
+      "desktopVisible": true,
+      "mobileOrder": 3,
+      "appearance": {
+        "density": "compact",
+        "icon": "chart",
+        "caption": "仅本人归属 · 实时授权"
+      },
+      "sourceId": "orders",
+      "mode": "mine",
+      "height": 400
+    },
+    {
+      "id": "my_receivables",
+      "type": "crmRecords",
+      "title": "我的应收与回款计划",
+      "span": 6,
+      "pageId": "main",
+      "mobileVisible": true,
+      "desktopVisible": true,
+      "mobileOrder": 4,
+      "appearance": {
+        "density": "compact",
+        "icon": "chart",
+        "caption": "仅本人归属 · 实时授权"
+      },
+      "sourceId": "receivables",
+      "mode": "mine",
+      "height": 400
+    },
+    {
+      "id": "order_trend",
+      "type": "trend",
+      "title": "本人订单趋势",
+      "span": 6,
+      "pageId": "main",
+      "mobileVisible": true,
+      "desktopVisible": true,
+      "mobileOrder": 5,
+      "appearance": {
+        "density": "compact",
+        "icon": "chart",
+        "caption": "仅本人归属 · 实时授权"
+      },
+      "analysis": {
+        "chart": "area",
+        "metrics": [
+          {
+            "id": "order_trend",
+            "label": "本期已审订单额",
+            "sourceType": "crm",
+            "sourceId": "orders",
+            "domain": "sales",
+            "aggregation": "sum",
+            "valueField": "amount",
+            "scopeMode": "currentUser",
+            "scopePersonField": "@owner",
+            "currency": "CNY",
+            "unit": "元",
+            "precision": 2,
+            "timeMode": "period",
+            "dateField": "@created",
+            "statuses": [
+              "已通过",
+              "待交付",
+              "部分交付",
+              "已交付"
+            ],
+            "description": "本人负责、当前已审及交付状态的 CRM 订单含税金额；按订单创建日期统计。不是金蝶确认销售收入。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "my_inventory",
+      "type": "records",
+      "title": "我的责任库存明细",
+      "span": 6,
+      "pageId": "main",
+      "mobileVisible": true,
+      "desktopVisible": true,
+      "mobileOrder": 6,
+      "appearance": {
+        "density": "compact",
+        "icon": "chart",
+        "caption": "仅本人归属 · 实时授权"
+      },
+      "sourceId": "mk_responsibility_stock",
+      "recordView": "mine",
+      "recordDisplay": {
+        "fields": [
+          "quantity",
+          "reserved",
+          "available",
+          "idle"
+        ]
+      },
+      "height": 400
+    },
+    {
+      "id": "my_performance",
+      "type": "records",
+      "title": "我的绩效结果",
+      "span": 6,
+      "pageId": "main",
+      "mobileVisible": true,
+      "desktopVisible": true,
+      "mobileOrder": 7,
+      "appearance": {
+        "density": "compact",
+        "icon": "chart",
+        "caption": "仅本人归属 · 实时授权"
+      },
+      "sourceId": "pm_result",
+      "recordView": "mine",
+      "recordDisplay": {
+        "fields": [
+          "period",
+          "final_score",
+          "grade",
+          "coefficient"
+        ],
+        "statusField": "status"
+      },
+      "height": 360
+    },
+    {
+      "id": "my_target",
+      "type": "records",
+      "title": "我的销售目标",
+      "span": 6,
+      "pageId": "main",
+      "mobileVisible": true,
+      "desktopVisible": true,
+      "mobileOrder": 8,
+      "appearance": {
+        "density": "compact",
+        "icon": "chart",
+        "caption": "仅本人归属 · 实时授权"
+      },
+      "sourceId": "mk_person_target",
+      "recordView": "mine",
+      "recordDisplay": {
+        "fields": [
+          "period",
+          "order_target",
+          "order_actual",
+          "receipt_actual"
+        ]
+      },
+      "height": 360
+    },
+    {
+      "id": "source_note",
+      "type": "text",
+      "title": "数据口径",
+      "span": 12,
+      "pageId": "main",
+      "mobileVisible": true,
+      "desktopVisible": true,
+      "mobileOrder": 9,
+      "appearance": {
+        "density": "compact",
+        "icon": "chart",
+        "caption": "仅本人归属 · 实时授权"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "只展示登录员工本人负责的业务。销售订单、回款计划读取 CRM；绩效读取人事管理已发布结果。管理员进入此页同样限定本人。"
+        },
+        {
+          "type": "paragraph",
+          "text": "责任库存按“业务员责任／已分配库存”核对，按物料、仓库、批号和计量单位查看现存、占用、可用、呆滞；金蝶云星空未实际连接，相关财务与库存口径显示待接入。"
+        }
+      ]
+    }
+  ]
+}

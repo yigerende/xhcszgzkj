@@ -1,0 +1,1 @@
+CREATE TABLE crm_import(actor varchar(64) NOT NULL REFERENCES app_user(username),request_key uuid NOT NULL,fingerprint varchar(64) NOT NULL,result jsonb NOT NULL,created_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(actor,request_key));

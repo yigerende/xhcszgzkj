@@ -1,0 +1,367 @@
+{
+  "gap": 16,
+  "name": "研发管理 · 移动工作台",
+  "pages": [
+    {
+      "id": "main",
+      "title": "工作台",
+      "scopeEnabled": false
+    }
+  ],
+  "theme": "teal",
+  "banner": {
+    "note": "",
+    "title": "研发工作台",
+    "motion": true,
+    "density": "slim",
+    "eyebrow": "",
+    "visible": true,
+    "subtitle": "",
+    "textColor": "#ffffff",
+    "decoration": "circuit",
+    "showGreeting": false,
+    "backgroundEnd": "#3a77d1",
+    "backgroundStart": "#193d79"
+  },
+  "columns": 12,
+  "padding": 0,
+  "widgets": [
+    {
+      "id": "module_summary",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "kpi",
+      "query": "",
+      "title": "业务概览",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "analysis": {
+        "chart": "line",
+        "accent": "#367bf5",
+        "metrics": [
+          {
+            "id": "count_my_tasks",
+            "unit": "条",
+            "label": "研发任务",
+            "domain": "research",
+            "target": null,
+            "filters": [],
+            "warning": null,
+            "currency": "CNY",
+            "sourceId": "rd_task",
+            "statuses": [],
+            "timeMode": "snapshot",
+            "dateField": "@created",
+            "direction": "higher",
+            "precision": 0,
+            "scopeMode": "currentUser",
+            "scopeNote": "",
+            "sourceType": "model",
+            "valueField": "",
+            "aggregation": "count",
+            "description": "授权范围内当前记录数量",
+            "formulaNote": "",
+            "secondField": "",
+            "snapshotMode": "all",
+            "versionScope": "compatible",
+            "schemaVersion": 4,
+            "scopePersonField": "assignee",
+            "snapshotGroupField": "",
+            "scopeDepartmentField": ""
+          },
+          {
+            "id": "count_my_changes",
+            "unit": "条",
+            "label": "变更与整改",
+            "domain": "research",
+            "target": null,
+            "filters": [],
+            "warning": null,
+            "currency": "CNY",
+            "sourceId": "rd_change",
+            "statuses": [],
+            "timeMode": "snapshot",
+            "dateField": "@created",
+            "direction": "higher",
+            "precision": 0,
+            "scopeMode": "currentUser",
+            "scopeNote": "",
+            "sourceType": "model",
+            "valueField": "",
+            "aggregation": "count",
+            "description": "授权范围内当前记录数量",
+            "formulaNote": "",
+            "secondField": "",
+            "snapshotMode": "all",
+            "versionScope": "compatible",
+            "schemaVersion": 3,
+            "scopePersonField": "owner",
+            "snapshotGroupField": "",
+            "scopeDepartmentField": ""
+          }
+        ],
+        "dimension": "@status",
+        "kpiLayout": "overview",
+        "stageOrder": []
+      },
+      "audience": [],
+      "sourceId": "",
+      "showHeader": false,
+      "mobileOrder": 0,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "daily_tasks",
+      "mode": "tasks",
+      "span": 12,
+      "tone": "card",
+      "type": "work",
+      "query": "",
+      "title": "待我处理",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "c6108ab0-d1ab-44ac-8f15-0d3077f018fb",
+      "appearance": {
+        "icon": "flow",
+        "accent": "#3567bd",
+        "caption": "当前需要我办理的审批事项",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "showHeader": true,
+      "mobileOrder": 1,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "daily_shortcuts",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "apps",
+      "query": "",
+      "title": "常用办理",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [
+        "menu:custom:64edd97c1162450dbf3918df0a84d2eb",
+        "menu:custom:e4581381aaaf4a0fa5cb76c72c7271f9",
+        "menu:custom:0ad36a1c43864afc9207d19fbf260605",
+        "menu:custom:80a138120c7c447dbde504bd070ac550",
+        "menu:custom:f9c2c530603341b6b3da79bd7633ef38",
+        "menu:custom:b70a9f9de66a4acb8ccd2ca4acd4dba1",
+        "menu:custom:6353a24ea4424472a112262c147c05a8",
+        "menu:custom:a4f3bbbd0fd549978377c7b18ad75457"
+      ],
+      "audience": [],
+      "sourceId": "",
+      "appearance": {
+        "icon": "grid",
+        "accent": "#3567bd",
+        "caption": "入口随当前岗位和菜单授权展示",
+        "density": "compact",
+        "emphasis": "standard",
+        "menuIcons": {
+          "menu:custom:0ad36a1c43864afc9207d19fbf260605": "form",
+          "menu:custom:6353a24ea4424472a112262c147c05a8": "handshake",
+          "menu:custom:64edd97c1162450dbf3918df0a84d2eb": "chip",
+          "menu:custom:80a138120c7c447dbde504bd070ac550": "clock",
+          "menu:custom:a4f3bbbd0fd549978377c7b18ad75457": "bookOpen",
+          "menu:custom:b70a9f9de66a4acb8ccd2ca4acd4dba1": "folderOpen",
+          "menu:custom:e4581381aaaf4a0fa5cb76c72c7271f9": "clipboardCheck",
+          "menu:custom:f9c2c530603341b6b3da79bd7633ef38": "gitBranch"
+        },
+        "appsLayout": "panel",
+        "appsColumns": 4,
+        "shortcutOrder": "selected",
+        "mobileMenuLimit": 8,
+        "mobileMenuLabels": {
+          "menu:custom:64edd97c1162450dbf3918df0a84d2eb": "研发项目",
+          "menu:custom:e4581381aaaf4a0fa5cb76c72c7271f9": "任务台账",
+          "menu:custom:0ad36a1c43864afc9207d19fbf260605": "项目立项",
+          "menu:custom:80a138120c7c447dbde504bd070ac550": "工时管理",
+          "menu:custom:f9c2c530603341b6b3da79bd7633ef38": "变更整改",
+          "menu:custom:b70a9f9de66a4acb8ccd2ca4acd4dba1": "交付资料",
+          "menu:custom:6353a24ea4424472a112262c147c05a8": "客户验证",
+          "menu:custom:a4f3bbbd0fd549978377c7b18ad75457": "方案资料"
+        }
+      },
+      "showHeader": true,
+      "mobileOrder": 2,
+      "mobileVisible": true,
+      "desktopVisible": true
+    },
+    {
+      "id": "my_tasks",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "我的研发任务",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "rd_task",
+      "appearance": {
+        "icon": "clipboardCheck",
+        "accent": "#3567bd",
+        "caption": "",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "recordView": "mine",
+      "showHeader": true,
+      "mobileOrder": 3,
+      "mobileVisible": true,
+      "recordDisplay": {
+        "fields": [
+          "project",
+          "task_type"
+        ],
+        "dueField": "plan_end",
+        "dataScope": "SELF",
+        "overdueOnly": false,
+        "personField": "assignee",
+        "statusField": "status",
+        "closedValues": [
+          "已完成"
+        ],
+        "completedField": "actual_end"
+      },
+      "desktopVisible": true
+    },
+    {
+      "id": "my_changes",
+      "mode": "",
+      "span": 12,
+      "tone": "card",
+      "type": "records",
+      "query": "",
+      "title": "我负责的变更与整改",
+      "blocks": [],
+      "height": 0,
+      "pageId": "main",
+      "imageId": "",
+      "menuIds": [],
+      "audience": [],
+      "sourceId": "rd_change",
+      "appearance": {
+        "icon": "clipboardCheck",
+        "accent": "#3567bd",
+        "caption": "",
+        "density": "compact",
+        "emphasis": "standard",
+        "mobilePreviewLimit": 3
+      },
+      "recordView": "main",
+      "showHeader": true,
+      "mobileOrder": 4,
+      "mobileVisible": true,
+      "recordDisplay": {
+        "fields": [
+          "project",
+          "change_type"
+        ],
+        "dueField": "due_date",
+        "dataScope": "SELF",
+        "overdueOnly": false,
+        "personField": "owner",
+        "statusField": "status",
+        "closedValues": [
+          "已关闭"
+        ],
+        "completedField": "closed_on"
+      },
+      "desktopVisible": true
+    }
+  ],
+  "audience": [
+    {
+      "id": "ADMIN",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "RD_MEMBER",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "RD_MANAGER",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "RD_SALES",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "RD_FINANCE",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "RD_EXECUTIVE",
+      "type": "ROLE",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": false
+    },
+    {
+      "id": "966d881f-83fa-46c4-a061-e93e9675fa0d",
+      "type": "DEPARTMENT",
+      "maxLevel": 100,
+      "minLevel": 0,
+      "descendants": true
+    }
+  ],
+  "maxWidth": 1600,
+  "priority": 10,
+  "dashboard": {
+    "enabled": false,
+    "defaultPeriod": "year"
+  },
+  "isDefault": false,
+  "autoAssign": false,
+  "background": "#f4f6fa",
+  "navigation": {
+    "icon": "chip",
+    "featured": false,
+    "placement": "sidebar",
+    "sortOrder": 20,
+    "standalone": false,
+    "description": "项目任务、研发变更与交付进度，随时查看、随手办理。",
+    "showEntries": false
+  },
+  "layoutStyle": "workplace",
+  "contentStyle": "focus",
+  "mobileLayout": "workspace"
+}

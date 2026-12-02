@@ -1,0 +1,14 @@
+FROM maven:3.9.11-eclipse-temurin-21 AS build
+WORKDIR /build
+COPY server/pom.xml ./pom.xml
+RUN mvn -B -ntp dependency:go-offline
+COPY server/src ./src
+RUN mvn -B -ntp package && mkdir -p /output && cd /output && jar xf /build/target/xhc-server.jar
+
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /output/BOOT-INF/classes ./classes
+COPY --from=build /output/BOOT-INF/lib ./lib
+USER 10001:10001
+EXPOSE 18080
+ENTRYPOINT ["java", "-Xms128m", "-Xmx768m", "-cp", "/app/classes:/app/lib/*", "com.xinhuachao.platform.PlatformApplication"]

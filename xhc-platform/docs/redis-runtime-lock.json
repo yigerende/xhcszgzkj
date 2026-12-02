@@ -1,0 +1,12 @@
+{
+  "local": {
+    "runtime": "Memurai Developer",
+    "version": "Memurai server v=4.1.2 API v=7.2.5 malloc=jemalloc-3.6.0 bits=64 build=b83a3704e7e1ba87",
+    "sha256": "c9d6f5e5a4c34b772d2e1b1f9a7c346562e16155d1adc9e5469c96d19d400629",
+    "scope": "local development only"
+  },
+  "linuxTemplate": {
+    "image": "redis:7.2.16",
+    "executedOnThisHost": false
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全系统体验与节点分端同步-验收报告-20261117</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#26374e;font:15px/1.9 "Microsoft YaHei",sans-serif}main{max-width:1040px;margin:48px auto;background:white;padding:44px 52px;border:1px solid #e2e9f4;border-radius:20px;box-shadow:0 10px 40px #23446a08}h1{font-size:28px;line-height:1.5;margin:0 0 20px;color:#1a3152}h2{font-size:19px;margin:32px 0 12px;border-left:4px solid #3979ed;padding-left:12px}p{margin:12px 0;color:#4c617b}li{padding:4px 0;color:#4c617b}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td{border:1px solid #e3eaf3;padding:12px;vertical-align:top}tr:first-child{font-weight:600;background:#f0f5ff}code{background:#f1f5fb;padding:2px 5px;border-radius:4px}.stamp{font-size:12px;letter-spacing:1px;color:#5e83bb;margin-bottom:14px}@media(max-width:700px){main{margin:12px;padding:22px;border-radius:12px}h1{font-size:22px}}@media print{body{background:#fff}main{border:0;box-shadow:none;margin:0;padding:12px}h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body><main><div class="stamp">XINHUACHAO · ENGINEERING VERIFICATION</div><h1>全系统体验与节点分端同步验收报告</h1>
+<p>执行日期：2026-11-17；2026-11-18依据已保存证据补齐报告。未重新运行或改写原始测试结果。</p>
+<h2>功能范围</h2>
+<p>流程节点表单支持独立PC/手机布局，多选其他节点按仅PC、仅手机或两端同步。仅复制显示快照，保留目标操作人、权限、联动、JS及动作；单端复制不间接覆盖另一端。工作台画布扩大，流程高级设置直接提供条件联动与数据联动。</p>
+<p>手机门户按后台配置将常用办理放在主要内容之后。表单连续显示完整内容，明细一条一行、内部横向滚动，主页面适屏。用户授权研发立项V10出口修复后发布V11，随后管理界面发布仅画布变化的V12，保留V12；不重建基线掩盖差异。</p>
+<h2>验证结果</h2>
+<div class="table"><table>
+<tr><td>项目</td><td>结果与范围</td></tr>
+<tr><td>回归套件</td><td>suite-results.json共72次运行记录，按每套最后一次取结果：35套、1346个通过检查，最终退出码均0。中途失败记录保留。</td></tr>
+<tr><td>页面入口巡检</td><td>PC271、H5271、后台20、Agent PC1、Agent H5 1，共564入口，issues为0。只代表入口加载和检查项，不代表每个业务组合已验收。</td></tr>
+<tr><td>独立员工本地并发</td><td>10个独立员工；20秒预热＋180秒稳态，共2438请求，稳态2200，0失败。</td></tr>
+<tr><td>接口P95</td><td>列表95.64ms、新建201.33ms、保存215.86ms、发起319.03ms、审批310.70ms。</td></tr>
+<tr><td>PC浏览器</td><td>8个冷启动样本，LCP P75 1012ms、就绪P95 1389.37ms、CLS最大0。</td></tr>
+<tr><td>H5限速模拟</td><td>390px、4倍CPU、下行4Mbps/上行1Mbps、80ms时延；8个冷启动样本。LCP P75 3564ms、就绪P95 4803.54ms、CLS最大约0.0255。LCP未达3000ms目标。</td></tr>
+</table></div>
+<h2>测试数据清理</h2>
+<p>67份精确清单对应80模型、137流程、2715记录、432流程运行和68临时身份；清理检查remaining全部为空，49条临时授权已撤销，审计保留。回收/停用遵循原引擎历史保留规则，不把“remaining为空”解释为全部历史物理删除。</p>
+<h2>证据与限制</h2>
+<p>证据根目录：xhc-platform/docs/verification/engines-full-regression-20261117/。</p>
+<ul>
+<li>suite-results.json：每套最终结果及原始运行历史。</li>
+<li>system_surface_sweep/results.json：页面巡检。</li>
+<li>system_concurrency/results.json：并发条件和接口延迟。</li>
+<li>system_browser_performance/results.json：浏览器测量条件及逐次样本。</li>
+<li>final-cleanup-verification.json：清理结果。</li>
+</ul>
+<p>本地10人三分钟稳态不能替代50人长时间生产容量验收；Chromium模拟不代表真实Android/iOS/飞书WebView，测量不等于现场INP。外部金蝶、飞书、Hermes尚未连接；Office多人编辑未完整验收。手机冷启动需要后续继续优化，不能宣称全系统性能全部达标。</p></main></body></html>

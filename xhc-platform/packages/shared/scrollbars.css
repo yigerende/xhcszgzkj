@@ -1,0 +1,18 @@
+/* Hide vertical chrome, not overflow: wheel, touch and keyboard scrolling stay native. */
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none;
+}
+
+/* Chromium/WebKit can hide one axis, preserving draggable horizontal table bars. */
+@supports selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
+  *::-webkit-scrollbar { width: 0 !important; }
+  *::-webkit-scrollbar:vertical { display: none !important; }
+}
+
+/* Element Plus draws its own bars outside the native scroll container. */
+.el-scrollbar__bar.is-vertical { display: none !important; }

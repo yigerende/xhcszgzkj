@@ -1,0 +1,13 @@
+{
+  "id": "hr",
+  "name": "人事管理",
+  "description": "人员、考勤与成长，一站办理人事事务。",
+  "icon": "layers",
+  "menuId": "menu:custom:2458f4ca862b40d0848628c58534b956",
+  "portalId": "bb29aa41-9bf4-49e2-a208-43e7d90b5579",
+  "mode": "WORKBENCH",
+  "targetMenuId": null,
+  "enabled": true,
+  "sortOrder": 80,
+  "version": 1
+}

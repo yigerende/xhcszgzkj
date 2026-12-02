@@ -1,0 +1,13 @@
+{
+  "id": "supply",
+  "name": "采购库存管理",
+  "description": "从采购到入库，让库存流转更清楚。",
+  "icon": "warehouse",
+  "menuId": "menu:custom:104e481d865a45308b5d7b7913ec0d4f",
+  "portalId": "11f19021-0ae8-4ef9-980b-5d8df0ff21a1",
+  "mode": "WORKBENCH",
+  "targetMenuId": null,
+  "enabled": true,
+  "sortOrder": 60,
+  "version": 1
+}

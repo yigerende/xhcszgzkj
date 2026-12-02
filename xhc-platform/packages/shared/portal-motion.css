@@ -1,0 +1,190 @@
+/* Feedback stays local to the content or control being used. */
+@keyframes portal-detail-enter {
+  from { opacity: .82; translate: 0 3px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes portal-chart-enter {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) {
+    --portal-feedback: 140ms ease-out;
+  }
+
+  :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) :is(.pb-metric[open] > .pb-metric-pop, .pb-more[open] > div),
+  .portal-motion-preview:is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) :is(.pd-grid, .portal-canvas-grid) {
+    animation: portal-detail-enter 180ms ease-out;
+  }
+
+  :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) .pa[aria-busy="false"] :is(.pc-trend svg, .pa-bars, .pa-ring-visual, .pb-aging-track, .pa-stage-flow, .pa-plot:has(circle,rect)),
+  .portal-motion-preview:is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) .chart-sketch svg {
+    animation: portal-chart-enter 220ms ease-out;
+  }
+
+  :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) :is(.pw-apps a, .pew-links a, .pw-row, .journal-feed button, .pew-list button, .pb-metric > summary, .pb-more > summary) {
+    transition: background-color var(--portal-feedback), opacity var(--portal-feedback);
+  }
+
+  :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) :is(.pw-apps a, .pew-links a, .pw-row, .journal-feed button, .pew-list button, .pb-metric > summary, .pb-more > summary):active {
+    opacity: .78;
+  }
+
+  :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) :is(.carousel-bolts svg, .studio-chevron, .pew-links a > b) {
+    transition: translate var(--portal-feedback), color var(--portal-feedback), fill var(--portal-feedback);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) .journal-feed button:is(:hover,:focus-visible) .studio-chevron,
+    :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) .pew-links a:is(:hover,:focus-visible) > b {
+      translate: 2px 0;
+    }
+    :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) .journal-cards > button:first-child:has(img) img {
+      transition: scale 200ms ease-out;
+    }
+    :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) .journal-cards > button:first-child:is(:hover,:focus-visible) img {
+      scale: 1.015;
+    }
+    :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) :is(.pb-metric > summary,.pb-more > summary,.pew-list button,.pw-row):hover {
+      background-color: color-mix(in srgb, currentColor 5%, transparent);
+    }
+    :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) .po-record-table tbody tr:has(button) > td {
+      transition: background-color var(--portal-feedback);
+    }
+    :is([data-portal-motion="subtle"],[data-portal-motion="dynamic"]) .po-record-table tbody tr:has(button):is(:hover,:focus-within) > td {
+      background-color: color-mix(in srgb, currentColor 5%, transparent);
+    }
+  }
+}
+
+[data-portal-motion="still"] *,
+[data-portal-motion="still"] *::before,
+[data-portal-motion="still"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-portal-motion] *,
+  [data-portal-motion] *::before,
+  [data-portal-motion] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes portal-section-arrive {
+  from { opacity: .92; translate: 0 3px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes portal-draw-series { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes portal-grow-measure { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes portal-photo-drift { from { scale: 1; } to { scale: 1.045; } }
+@keyframes portal-story-arrive {
+  from { opacity: .35; translate: 0 9px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-portal-motion="dynamic"] [data-portal-seen] {
+    animation: portal-section-arrive 180ms cubic-bezier(.18,.75,.25,1) var(--portal-delay,0ms) backwards;
+  }
+  [data-portal-motion="dynamic"] [data-portal-seen] .portal-series-line {
+    stroke-dasharray: 1;
+    animation: portal-draw-series 320ms ease-out var(--portal-delay,0ms) backwards;
+  }
+  [data-portal-motion="dynamic"] [data-portal-seen] :is(.pa-bar-track > span,.pa-stage-track > i,.pa-progress > span,.pb-aging-track) {
+    transform-origin: left;
+    animation: portal-grow-measure 220ms cubic-bezier(.2,.7,.25,1) var(--portal-delay,0ms) backwards;
+  }
+  [data-portal-motion="dynamic"] [data-portal-seen] :is(.pa-ring-visual,.pa-plot polygon,.pc-trend polygon) {
+    animation: portal-chart-enter 550ms ease-out;
+  }
+  [data-portal-motion="dynamic"] .company-carousel .company-fade-enter-active,
+  [data-portal-motion="dynamic"] .company-carousel .company-fade-leave-active { transition: opacity 420ms ease; }
+  [data-portal-motion="dynamic"] .company-carousel :is(.company-fade-enter-from,.company-fade-leave-to) { transform: none; }
+  [data-portal-motion="dynamic"] .company-carousel .company-fade-leave-active { pointer-events: none; }
+  [data-portal-motion="dynamic"] .company-slide > img {
+    transform-origin: center;
+    animation: portal-photo-drift 8s linear both;
+  }
+  [data-portal-motion="dynamic"] .company-carousel[data-motion-paused="true"] .company-slide > img { animation-play-state: paused; }
+  [data-portal-motion="dynamic"] .company-slide-copy :is(h2,p) {
+    animation: portal-story-arrive 420ms ease-out 70ms backwards;
+  }
+  [data-portal-motion="dynamic"] .company-slide-copy p { animation-delay: 120ms; }
+  [data-portal-motion="dynamic"] .journal-history:has([aria-expanded="true"]) li:nth-child(n+5) {
+    animation: portal-story-arrive 320ms ease-out;
+  }
+}
+
+/* The legend and the figure share the current category, including in reduced motion. */
+[data-portal-motion="dynamic"] .pa-ring-legend > button {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--po-rule, #e7edf5);
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  color: inherit;
+  cursor: pointer;
+}
+[data-portal-motion="dynamic"] .pa-ring-legend > button[aria-pressed="true"] {
+  background: var(--portal-soft-surface, #edf3fb);
+}
+[data-portal-motion="dynamic"] .pa-ring-legend > button:focus-visible {
+  outline: 2px solid var(--pa-accent, #4778bf);
+  outline-offset: -2px;
+}
+[data-portal-motion="dynamic"] .pa-ring-visual .portal-muted-arc { opacity: .23; }
+.pd-mobile[data-portal-motion="dynamic"] .pa-ring-legend > button { min-height: 44px; }
+
+@keyframes portal-playback-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes portal-preview-backdrop { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-portal-motion="dynamic"] .portal-slide-progress {
+    position: absolute;
+    z-index: 4;
+    inset: auto 0 0;
+    height: 3px;
+    pointer-events: none;
+    background: linear-gradient(90deg, #9acbff, #fff);
+    transform-origin: left;
+    animation: portal-playback-progress linear both;
+  }
+
+  [data-portal-motion="dynamic"] .portal-reading,
+  [data-portal-motion="dynamic"] .pdirectory-layout > aside.expanded .pdirectory-organizations,
+  .portal-data-preview[data-portal-motion="dynamic"][open] {
+    animation: portal-detail-enter 160ms ease-out;
+  }
+  .portal-data-preview[data-portal-motion="dynamic"][open]::backdrop {
+    animation: portal-preview-backdrop 150ms ease-out;
+  }
+
+  [data-portal-motion="dynamic"] .pa-ring-visual circle,
+  [data-portal-motion="dynamic"] .pa-ring-legend > button {
+    transition: opacity 160ms ease-out, background-color 160ms ease-out;
+  }
+
+  [data-portal-motion="dynamic"] :is(.pw-apps a > span, .pb-metric-icon, .pdirectory-profile, .carousel-bolts svg) {
+    transition: translate 150ms ease-out, scale 150ms ease-out, color 150ms ease-out;
+  }
+  [data-portal-motion="dynamic"] :is(.pw-apps a, .po-counts button:enabled, .pb-metric summary, .pdirectory-card, .carousel-bolts button):active :is(.icon, svg) {
+    scale: .93;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-portal-motion="dynamic"] .pw-apps a:is(:hover,:focus-visible) > span,
+    [data-portal-motion="dynamic"] :is(.po-counts button:enabled,.pb-metric summary):is(:hover,:focus-visible) .pb-metric-icon {
+      translate: 0 -2px;
+    }
+    [data-portal-motion="dynamic"] .pdirectory-table tbody tr:has(.pdirectory-person-link):is(:hover,:focus-within) {
+      background: color-mix(in srgb, currentColor 5%, transparent);
+    }
+    [data-portal-motion="dynamic"] .pa-ring-legend > button:hover {
+      background-color: color-mix(in srgb, currentColor 6%, transparent);
+    }
+  }
+}

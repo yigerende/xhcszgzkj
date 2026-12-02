@@ -1,0 +1,27 @@
+# Local workspaces and separately sourced reference materials
+/.workbuddy/
+/awesome-design-md/
+/方案文件夹/
+/*.png
+
+# Machine-specific configuration, tools and build output
+node_modules/
+dist/
+target/
+.local/
+.tools/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.log
+
+# Locally captured verification evidence
+/xhc-platform/docs/verification/**/*.png
+/xhc-platform/docs/verification/**/*.jpg
+/xhc-platform/docs/verification/**/*.json
+/xhc-platform/docs/verification/**/*.jsonl
+/xhc-platform/docs/verification/**/*.txt
+/方案/qa/*.zip
+/方案/qa/*.png

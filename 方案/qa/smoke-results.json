@@ -1,0 +1,321 @@
+{
+  "passed": 79,
+  "results": [
+    {
+      "label": "Module renders: dashboard",
+      "pass": true
+    },
+    {
+      "label": "Module renders: finance",
+      "pass": true
+    },
+    {
+      "label": "Module renders: data",
+      "pass": true
+    },
+    {
+      "label": "Module renders: crm",
+      "pass": true
+    },
+    {
+      "label": "Module renders: projects",
+      "pass": true
+    },
+    {
+      "label": "Module renders: quotes",
+      "pass": true
+    },
+    {
+      "label": "Module renders: orders",
+      "pass": true
+    },
+    {
+      "label": "Module renders: supply",
+      "pass": true
+    },
+    {
+      "label": "Module renders: inventory",
+      "pass": true
+    },
+    {
+      "label": "Module renders: org",
+      "pass": true
+    },
+    {
+      "label": "Module renders: performance",
+      "pass": true
+    },
+    {
+      "label": "Module renders: reports",
+      "pass": true
+    },
+    {
+      "label": "Module renders: knowledge",
+      "pass": true
+    },
+    {
+      "label": "Module renders: training",
+      "pass": true
+    },
+    {
+      "label": "Module renders: fleet",
+      "pass": true
+    },
+    {
+      "label": "Module renders: workflow",
+      "pass": true
+    },
+    {
+      "label": "Customer search narrows results",
+      "pass": true
+    },
+    {
+      "label": "Customer search empty state",
+      "pass": true
+    },
+    {
+      "label": "Customer creation visible",
+      "pass": true
+    },
+    {
+      "label": "Customer duplicate prevented",
+      "pass": true
+    },
+    {
+      "label": "Order customer/project mismatch blocked",
+      "pass": true
+    },
+    {
+      "label": "Order enters pending approval",
+      "pass": true
+    },
+    {
+      "label": "Quote margin 20%",
+      "pass": true
+    },
+    {
+      "label": "Zero price rejected",
+      "pass": true
+    },
+    {
+      "label": "Default FCST rounds 7200 to 8000",
+      "pass": true
+    },
+    {
+      "label": "100% scenario gives 10000 pcs",
+      "pass": true
+    },
+    {
+      "label": "8-week scenario gives 17000 pcs",
+      "pass": true
+    },
+    {
+      "label": "FCST draft matches cost",
+      "pass": true
+    },
+    {
+      "label": "FCST cost transferred into workflow",
+      "pass": true
+    },
+    {
+      "label": "Workflow conditional reviewers included",
+      "pass": true
+    },
+    {
+      "label": "Submitted form locked",
+      "pass": true
+    },
+    {
+      "label": "Sync failure exposed",
+      "pass": true
+    },
+    {
+      "label": "Retry waits reconciliation",
+      "pass": true
+    },
+    {
+      "label": "Reconciled status is explicit",
+      "pass": true
+    },
+    {
+      "label": "Payroll formula yields 13400",
+      "pass": true
+    },
+    {
+      "label": "Payroll input invalidates stale result",
+      "pass": true
+    },
+    {
+      "label": "Payroll coefficient changes result",
+      "pass": true
+    },
+    {
+      "label": "Knowledge search scopes docs",
+      "pass": true
+    },
+    {
+      "label": "Knowledge citation version visible",
+      "pass": true
+    },
+    {
+      "label": "Course enrollment visible",
+      "pass": true
+    },
+    {
+      "label": "Vehicle overlap blocked",
+      "pass": true
+    },
+    {
+      "label": "Reversed time blocked",
+      "pass": true
+    },
+    {
+      "label": "Vehicle reservation visible",
+      "pass": true
+    },
+    {
+      "label": "Agent cites sources",
+      "pass": true
+    },
+    {
+      "label": "Human-confirmed task appears",
+      "pass": true
+    },
+    {
+      "label": "Agent input escaped",
+      "pass": true
+    },
+    {
+      "label": "Mobile approval remains pending sync",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: home",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: home",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: apps",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: apps",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: mine",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: mine",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: agent",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: agent",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: crm",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: crm",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: projects",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: projects",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: fcst",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: fcst",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: knowledge",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: knowledge",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: fleet",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: fleet",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: performance",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: performance",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: training",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: training",
+      "pass": true
+    },
+    {
+      "label": "Mobile page control exists: reports",
+      "pass": true
+    },
+    {
+      "label": "Mobile page renders: reports",
+      "pass": true
+    },
+    {
+      "label": "Touch exits mobile focus mode",
+      "pass": true
+    },
+    {
+      "label": "Bridge route renders",
+      "pass": true
+    },
+    {
+      "label": "Target architecture changes E9 boundary",
+      "pass": true
+    },
+    {
+      "label": "AI scenario group: growth",
+      "pass": true
+    },
+    {
+      "label": "AI scenario group: supply",
+      "pass": true
+    },
+    {
+      "label": "AI scenario group: cash",
+      "pass": true
+    },
+    {
+      "label": "AI scenario group: people",
+      "pass": true
+    },
+    {
+      "label": "No external assets required",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+.git
+.tools
+.local
+node_modules
+dist
+server/target
+docs/verification

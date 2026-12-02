@@ -1,0 +1,33 @@
+{
+  "method": "original-threejs-studio-still-life",
+  "resolution": [
+    2000,
+    1200
+  ],
+  "assets": [
+    {
+      "id": "e2815638-aa08-4447-b1d1-a7925a855640",
+      "name": "power-chip",
+      "bytes": 112109,
+      "sha256": "ee6666b5a426d90f4439120af4863e9505aaa02eaceb02bee0c9f71a570a92b5"
+    },
+    {
+      "id": "789f987b-fd94-4cdf-939a-c9f83ce77fef",
+      "name": "power-applications",
+      "bytes": 50305,
+      "sha256": "c938fdfdd78217ec87dd10555193a3b71d662d95009e758cc1011b766fea466b"
+    },
+    {
+      "id": "36102e7b-14c1-4a1d-b0fc-a764943fcfd3",
+      "name": "research-collaboration",
+      "bytes": 106419,
+      "sha256": "2bb5b05fe6cf193f1a90d0209462efd24d6d606d4f00f0f458acc8b9b55128f7"
+    },
+    {
+      "id": "8252a203-9671-4a8a-9125-9fdcd66f7efd",
+      "name": "business-network",
+      "bytes": 100062,
+      "sha256": "c82b10bf072d6b571af9a1a8f9ac2980fa86bb4fae3ffceffcc08200d0c94f28"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "name": "assistant is a full workspace",
+    "passed": true
+  },
+  {
+    "name": "empty send is disabled",
+    "passed": true
+  },
+  {
+    "name": "skill fills draft without sending",
+    "passed": true
+  },
+  {
+    "name": "mode change preserves typed draft",
+    "passed": true
+  },
+  {
+    "name": "customer context attached",
+    "passed": true
+  },
+  {
+    "name": "local attachment metadata shown",
+    "passed": true
+  },
+  {
+    "name": "shift enter does not submit",
+    "passed": true
+  },
+  {
+    "name": "IME enter does not submit",
+    "passed": true
+  },
+  {
+    "name": "enter creates a persistent task",
+    "passed": true
+  },
+  {
+    "name": "reply is linked to current business tasks",
+    "passed": true
+  },
+  {
+    "name": "message retains context metadata",
+    "passed": true
+  },
+  {
+    "name": "attachment file content not stored",
+    "passed": true
+  },
+  {
+    "name": "business drawer opens over assistant",
+    "passed": true
+  },
+  {
+    "name": "closing business drawer preserves conversation",
+    "passed": true
+  },
+  {
+    "name": "new task opens clean composer",
+    "passed": true
+  },
+  {
+    "name": "reopen task restores messages",
+    "passed": true
+  },
+  {
+    "name": "followup adds another turn",
+    "passed": true
+  },
+  {
+    "name": "rename updates title",
+    "passed": true
+  },
+  {
+    "name": "task history search filters",
+    "passed": true
+  },
+  {
+    "name": "search result resumes conversation",
+    "passed": true
+  },
+  {
+    "name": "knowledge document can be attached",
+    "passed": true
+  },
+  {
+    "name": "connector states are explicit",
+    "passed": true
+  },
+  {
+    "name": "skill selection fills composer",
+    "passed": true
+  },
+  {
+    "name": "return restores business shell",
+    "passed": true
+  },
+  {
+    "name": "no runtime errors before reload",
+    "passed": true
+  },
+  {
+    "name": "task history survives refresh",
+    "passed": true
+  },
+  {
+    "name": "conversation fits 900",
+    "passed": true
+  },
+  {
+    "name": "home fits 900",
+    "passed": true
+  },
+  {
+    "name": "conversation fits 760",
+    "passed": true
+  },
+  {
+    "name": "home fits 760",
+    "passed": true
+  },
+  {
+    "name": "conversation fits 390",
+    "passed": true
+  },
+  {
+    "name": "home fits 390",
+    "passed": true
+  },
+  {
+    "name": "mobile hidden sidebar is not focusable",
+    "passed": true
+  },
+  {
+    "name": "mobile task navigation opens",
+    "passed": true
+  },
+  {
+    "name": "mobile escape restores content",
+    "passed": true
+  },
+  {
+    "name": "no assistant runtime errors",
+    "passed": true
+  }
+]
